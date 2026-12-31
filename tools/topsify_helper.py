@@ -11,6 +11,7 @@ from sync_music import (
     DEFAULT_SOURCE_DIR,
     detect_phone_music_dir,
     is_device_connected,
+    list_storage_roots,
     load_config,
     run_adb,
     save_config,
@@ -176,10 +177,28 @@ class TopsifyHelperApp:
         win.transient(self.root)
         win.grab_set()
 
-        start_path = self.dest_var.get().strip() or "/storage"
+        start_path = self.dest_var.get().strip()
+        roots = list_storage_roots()
+        if not start_path:
+            start_path = roots[0][1] if roots else "/sdcard"
         path_var = tk.StringVar(value=start_path)
 
-        tk.Label(win, textvariable=path_var, fg="#B3B3B3", bg="#121212", font=("Segoe UI", 9), anchor="w").pack(fill="x", padx=12, pady=(10, 4))
+        roots_bar = tk.Frame(win, bg="#121212")
+        roots_bar.pack(fill="x", padx=12, pady=(10, 4))
+        for label, rpath in roots:
+            tk.Button(
+                roots_bar,
+                text=label,
+                command=lambda p=rpath: load_dir(p),
+                bg="#282828",
+                fg="#FFFFFF",
+                relief="flat",
+                padx=8,
+                pady=4,
+                font=("Segoe UI", 8),
+            ).pack(side="left", padx=(0, 6))
+
+        tk.Label(win, textvariable=path_var, fg="#B3B3B3", bg="#121212", font=("Segoe UI", 9), anchor="w").pack(fill="x", padx=12, pady=(4, 4))
 
         listbox = tk.Listbox(win, bg="#181818", fg="#FFFFFF", selectbackground="#1ED760", selectforeground="#000000", relief="flat", font=("Segoe UI", 10))
         listbox.pack(fill="both", expand=True, padx=12, pady=4)

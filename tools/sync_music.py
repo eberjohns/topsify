@@ -57,13 +57,38 @@ def is_device_connected() -> bool:
     return any(ln.endswith("\tdevice") or " device" in ln for ln in lines)
 
 
+def list_storage_roots() -> list[tuple[str, str]]:
+    """Return [(friendly_label, android_path), ...] for readable storage roots."""
+    roots: list[tuple[str, str]] = []
+    res = run_adb(["shell", "ls -1 /storage 2>/dev/null"], check=False)
+    for name in res.stdout.splitlines():
+        name = name.strip().rstrip("/")
+        if not name or name in {"emulated", "self"}:
+            continue
+        roots.append((f"SD Card ({name})", f"/storage/{name}"))
+    roots.append(("Internal Storage", "/sdcard"))
+    return roots
+
+
 def detect_phone_music_dir() -> str | None:
     res = run_adb(
-        ["shell", 'for d in /storage/*/Music/Downtify /sdcard/Music/Downtify; do [ -d "$d" ] && echo "$d"; done'],
+        [
+            "shell",
+            'for d in /storage/*/Music/Downtify /storage/*/Music/my_music /storage/*/Music/* /sdcard/Music/Downtify /sdcard/Music/*; '
+            'do [ -d "$d" ] && echo "$d"; done',
+        ],
         check=False,
     )
     candidates = [ln.strip() for ln in res.stdout.splitlines() if ln.strip().startswith("/")]
-    candidates.sort(key=lambda p: (0 if p.startswith("/storage/") and not p.startswith("/storage/emulated") else 1, p))
+    # Ignore system/hidden Music subfolders like .thumbnails
+    candidates = [c for c in candidates if not posixpath.basename(c).startswith(".")]
+    candidates.sort(
+        key=lambda p: (
+            0 if p.startswith("/storage/") and not p.startswith("/storage/emulated") else 1,
+            0 if p.endswith(("/Downtify", "/my_music")) else 1,
+            p,
+        )
+    )
     return candidates[0] if candidates else None
 
 
