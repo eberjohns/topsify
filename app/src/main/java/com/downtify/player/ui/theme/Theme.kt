@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 private val DowntifyDarkColors = darkColorScheme(
-    primary = Color(0xFF1DB954),
+    primary = Color(0xFF1ED760),
     onPrimary = Color(0xFF000000),
     background = Color(0xFF121212),
     onBackground = Color(0xFFFFFFFF),
