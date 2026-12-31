@@ -58,6 +58,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.downtify.player.data.BackupManager
 import com.downtify.player.data.LibraryRepository
+import com.downtify.player.data.RecentSearchItem
+import com.downtify.player.data.RecentSearchType
 import com.downtify.player.data.SettingsStore
 import com.downtify.player.data.db.DowntifyDatabase
 import com.downtify.player.data.db.SongEntity
@@ -275,6 +277,10 @@ private fun DowntifyRoot(
     val currentRoute = backStackEntry?.destination?.route
 
     val playlists by dao.observePlaylists().collectAsState(initial = emptyList())
+    val rawTrackCovers by dao.observeAllPlaylistTrackCovers().collectAsState(initial = emptyList())
+    val playlistTrackCovers = remember(rawTrackCovers) {
+        rawTrackCovers.groupBy({ it.playlistId }, { it.coverPath })
+    }
     val albums by dao.observeAlbums().collectAsState(initial = emptyList())
     val artists by dao.observeArtists().collectAsState(initial = emptyList())
     val artistsByName = remember(artists) { artists.associateBy { it.name } }
@@ -283,6 +289,7 @@ private fun DowntifyRoot(
     val likedCount by dao.observeLikedSongCount().collectAsState(initial = 0)
     val likedSongs by dao.observeLikedSongs().collectAsState(initial = emptyList())
     val recentlyPlayed by dao.observeRecentlyPlayedSongs(15).collectAsState(initial = emptyList())
+    val recentSearches by settings.recentSearches.collectAsState(initial = emptyList())
 
     var songSortOrder by rememberSaveable { mutableStateOf(SongSortOrder.TITLE) }
     val songsFlow = remember(songSortOrder) {
@@ -371,6 +378,7 @@ private fun DowntifyRoot(
                         likedCount = likedCount,
                         recentlyPlayed = recentlyPlayed,
                         playlists = playlists,
+                        playlistTrackCovers = playlistTrackCovers,
                         albums = albums,
                         storageUnavailable = lastScanResult is ScanResult.StorageUnavailable,
                         onOpenSettings = { navController.navigate(Routes.SETTINGS) },
@@ -389,20 +397,81 @@ private fun DowntifyRoot(
                     SearchScreen(
                         query = searchQuery,
                         onQueryChange = { searchQuery = it },
+                        recentSearches = recentSearches,
+                        onRecentClick = { recent ->
+                            when (recent.type) {
+                                RecentSearchType.SONG -> {
+                                    val found = songs.find { it.id == recent.id }
+                                    if (found != null) {
+                                        playbackController.playSongs(listOf(found), 0, rootPath)
+                                    }
+                                }
+                                RecentSearchType.ARTIST -> {
+                                    navController.navigate(Routes.artist(recent.id))
+                                }
+                                RecentSearchType.ALBUM -> {
+                                    val albumName = recent.id.substringBefore('\u0000')
+                                    navController.navigate(Routes.album(albumName, recent.extra))
+                                }
+                            }
+                        },
+                        onRemoveRecent = { item ->
+                            scope.launch { settings.removeRecentSearch(item) }
+                        },
+                        onClearRecents = {
+                            scope.launch { settings.clearRecentSearches() }
+                        },
                         matchedSongs = searchedSongs,
                         matchedArtists = matchedArtists,
                         matchedAlbums = matchedAlbums,
                         currentSongId = playbackState.currentSongId,
                         onSongClick = { list, idx ->
+                            val song = list[idx]
+                            scope.launch {
+                                settings.addRecentSearch(
+                                    RecentSearchItem(
+                                        type = RecentSearchType.SONG,
+                                        id = song.id,
+                                        title = song.title,
+                                        subtitle = "Song • ${song.primaryArtist}",
+                                        coverPath = song.coverPath
+                                    )
+                                )
+                            }
                             playbackController.playSongs(list, idx, rootPath)
                         },
                         onSongMoreClick = { song ->
                             actionPlaylistContext = null
                             actionSong = song
                         },
-                        onArtistClick = { name -> navController.navigate(Routes.artist(name)) },
-                        onAlbumClick = { album, artist ->
-                            navController.navigate(Routes.album(album, artist))
+                        onArtistClick = { artist ->
+                            scope.launch {
+                                settings.addRecentSearch(
+                                    RecentSearchItem(
+                                        type = RecentSearchType.ARTIST,
+                                        id = artist.name,
+                                        title = artist.name,
+                                        subtitle = "Artist",
+                                        coverPath = artist.imagePath
+                                    )
+                                )
+                            }
+                            navController.navigate(Routes.artist(artist.name))
+                        },
+                        onAlbumClick = { album ->
+                            scope.launch {
+                                settings.addRecentSearch(
+                                    RecentSearchItem(
+                                        type = RecentSearchType.ALBUM,
+                                        id = "${album.album}\u0000${album.primaryArtist}",
+                                        title = album.album,
+                                        subtitle = "Album • ${album.primaryArtist}",
+                                        coverPath = album.coverPath,
+                                        extra = album.primaryArtist
+                                    )
+                                )
+                            }
+                            navController.navigate(Routes.album(album.album, album.primaryArtist))
                         }
                     )
                 }
@@ -411,6 +480,7 @@ private fun DowntifyRoot(
                     LibraryScreen(
                         likedCount = likedCount,
                         playlists = playlists,
+                        playlistTrackCovers = playlistTrackCovers,
                         songs = songs,
                         albums = albums,
                         artists = artists,

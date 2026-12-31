@@ -146,6 +146,7 @@ class RescanPreservesLikesTest {
         override fun observeArtistSongs(artistName: String) = emptyFlow<List<SongEntity>>()
         override fun observeLibraryArtistNames() = emptyFlow<List<String>>()
         override fun observePlaylists() = emptyFlow<List<com.downtify.player.data.db.PlaylistSummary>>()
+        override fun observeAllPlaylistTrackCovers() = emptyFlow<List<com.downtify.player.data.db.PlaylistTrackCover>>()
         override fun observePlaylist(id: String) = emptyFlow<PlaylistEntity?>()
         override fun observePlaylistSongs(playlistId: String) = emptyFlow<List<SongEntity>>()
         override fun searchSongs(query: String) = emptyFlow<List<SongEntity>>()

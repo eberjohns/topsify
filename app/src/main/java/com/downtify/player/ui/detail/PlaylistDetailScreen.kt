@@ -48,7 +48,7 @@ import androidx.compose.ui.zIndex
 import com.downtify.player.data.db.PlaylistEntity
 import com.downtify.player.data.db.PlaylistSource
 import com.downtify.player.data.db.SongEntity
-import com.downtify.player.ui.components.CoverArt
+import com.downtify.player.ui.components.PlaylistCoverArt
 import com.downtify.player.ui.components.SongRow
 
 @Composable
@@ -79,7 +79,9 @@ fun PlaylistDetailScreen(
         }
     }
 
-    val coverPath = playlist?.coverPath ?: localSongs.firstOrNull { it.coverPath != null }?.coverPath
+    val trackCovers = remember(localSongs) {
+        localSongs.mapNotNull { it.coverPath }
+    }
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -121,11 +123,12 @@ fun PlaylistDetailScreen(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.Center
                 ) {
-                    CoverArt(
-                        coverPath = coverPath,
+                    PlaylistCoverArt(
+                        coverPath = playlist?.coverPath,
+                        trackCoverPaths = trackCovers,
                         contentDescription = playlist?.name,
-                        modifier = Modifier.size(180.dp),
-                        cornerRadius = 10.dp
+                        modifier = Modifier.size(200.dp),
+                        cornerRadius = 8.dp
                     )
                 }
                 Spacer(Modifier.height(16.dp))

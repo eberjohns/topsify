@@ -1,5 +1,7 @@
 package com.downtify.player.ui.player
 
+import android.graphics.BitmapFactory
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -54,6 +56,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -64,6 +68,8 @@ import com.downtify.player.data.parse.LrcParser
 import com.downtify.player.playback.PlaybackUiState
 import com.downtify.player.ui.components.CoverArt
 import com.downtify.player.ui.components.formatTimeMs
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 
 @Composable
@@ -97,13 +103,23 @@ fun FullPlayerScreen(
         runCatching { LrcParser.parse(file.readText()) }.getOrNull()
     }
 
+    var dominantColor by remember { mutableStateOf(Color(0xFF282828)) }
+    LaunchedEffect(state.coverPath) {
+        dominantColor = extractDominantDarkColor(state.coverPath)
+    }
+    val animatedTopColor by animateColorAsState(targetValue = dominantColor, label = "player_bg")
+
     val durationFloat = state.durationMs.coerceAtLeast(1L).toFloat()
     val displayedPositionMs = if (isSeeking) sliderPosition.toLong() else state.positionMs
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(animatedTopColor, Color(0xFF121212))
+                )
+            )
             .systemBarsPadding()
             .pointerInput(Unit) {
                 detectVerticalDragGestures(
@@ -477,3 +493,40 @@ private fun LyricsView(
         }
     }
 }
+
+private suspend fun extractDominantDarkColor(coverPath: String?): Color =
+    withContext(Dispatchers.IO) {
+        if (coverPath.isNullOrBlank()) return@withContext Color(0xFF282828)
+        runCatching {
+            val opts = BitmapFactory.Options().apply { inSampleSize = 16 }
+            val bmp = BitmapFactory.decodeFile(coverPath, opts) ?: return@withContext Color(0xFF282828)
+            var rSum = 0L
+            var gSum = 0L
+            var bSum = 0L
+            var count = 0L
+            for (y in 0 until bmp.height) {
+                for (x in 0 until bmp.width) {
+                    val pixel = bmp.getPixel(x, y)
+                    val r = (pixel shr 16) and 0xFF
+                    val g = (pixel shr 8) and 0xFF
+                    val b = pixel and 0xFF
+                    if (r + g + b in 40..680) {
+                        rSum += r
+                        gSum += g
+                        bSum += b
+                        count++
+                    }
+                }
+            }
+            bmp.recycle()
+            if (count == 0L) Color(0xFF282828)
+            else {
+                val factor = 0.42f
+                Color(
+                    red = ((rSum / count) * factor).toInt().coerceIn(18, 120),
+                    green = ((gSum / count) * factor).toInt().coerceIn(18, 120),
+                    blue = ((bSum / count) * factor).toInt().coerceIn(18, 120)
+                )
+            }
+        }.getOrDefault(Color(0xFF282828))
+    }

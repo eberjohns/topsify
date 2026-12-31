@@ -23,12 +23,30 @@ data class SavedPlaybackState(
     val repeatMode: Int = 0
 )
 
+@Serializable
+enum class RecentSearchType {
+    SONG,
+    ARTIST,
+    ALBUM
+}
+
+@Serializable
+data class RecentSearchItem(
+    val type: RecentSearchType,
+    val id: String,
+    val title: String,
+    val subtitle: String,
+    val coverPath: String? = null,
+    val extra: String = ""
+)
+
 class SettingsStore(private val context: Context) {
 
     private object Keys {
         val MUSIC_FOLDER_PATH = stringPreferencesKey("music_folder_path")
         val LAST_SCAN_AT = longPreferencesKey("last_scan_at")
         val SAVED_PLAYBACK = stringPreferencesKey("saved_playback")
+        val RECENT_SEARCHES = stringPreferencesKey("recent_searches")
     }
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -62,5 +80,36 @@ class SettingsStore(private val context: Context) {
     suspend fun getSavedPlaybackState(): SavedPlaybackState? {
         val raw = context.dataStore.data.first()[Keys.SAVED_PLAYBACK] ?: return null
         return runCatching { json.decodeFromString<SavedPlaybackState>(raw) }.getOrNull()
+    }
+
+    val recentSearches: Flow<List<RecentSearchItem>> = context.dataStore.data.map { prefs ->
+        val raw = prefs[Keys.RECENT_SEARCHES] ?: return@map emptyList()
+        runCatching { json.decodeFromString<List<RecentSearchItem>>(raw) }.getOrDefault(emptyList())
+    }
+
+    suspend fun addRecentSearch(item: RecentSearchItem) {
+        context.dataStore.edit { prefs ->
+            val current = prefs[Keys.RECENT_SEARCHES]?.let {
+                runCatching { json.decodeFromString<List<RecentSearchItem>>(it) }.getOrNull()
+            }.orEmpty()
+            val updated = (listOf(item) + current.filterNot { it.type == item.type && it.id == item.id }).take(20)
+            prefs[Keys.RECENT_SEARCHES] = json.encodeToString(updated)
+        }
+    }
+
+    suspend fun removeRecentSearch(item: RecentSearchItem) {
+        context.dataStore.edit { prefs ->
+            val current = prefs[Keys.RECENT_SEARCHES]?.let {
+                runCatching { json.decodeFromString<List<RecentSearchItem>>(it) }.getOrNull()
+            }.orEmpty()
+            val updated = current.filterNot { it.type == item.type && it.id == item.id }
+            prefs[Keys.RECENT_SEARCHES] = json.encodeToString(updated)
+        }
+    }
+
+    suspend fun clearRecentSearches() {
+        context.dataStore.edit { prefs ->
+            prefs.remove(Keys.RECENT_SEARCHES)
+        }
     }
 }

@@ -29,6 +29,11 @@ data class PlaylistSummary(
     val songCount: Int
 )
 
+data class PlaylistTrackCover(
+    val playlistId: String,
+    val coverPath: String
+)
+
 @Dao
 interface DowntifyDao {
 
@@ -115,6 +120,17 @@ interface DowntifyDao {
         """
     )
     fun observePlaylists(): Flow<List<PlaylistSummary>>
+
+    @Query(
+        """
+        SELECT pe.playlistId AS playlistId, s.coverPath AS coverPath
+        FROM playlist_entries pe
+        INNER JOIN songs s ON s.id = pe.songId
+        WHERE s.coverPath IS NOT NULL AND s.isMissing = 0
+        ORDER BY pe.position ASC
+        """
+    )
+    fun observeAllPlaylistTrackCovers(): Flow<List<PlaylistTrackCover>>
 
     @Query("SELECT * FROM playlists WHERE id = :id LIMIT 1")
     fun observePlaylist(id: String): Flow<PlaylistEntity?>

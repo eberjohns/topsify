@@ -51,6 +51,7 @@ import com.downtify.player.data.db.PlaylistSource
 import com.downtify.player.data.db.PlaylistSummary
 import com.downtify.player.data.db.SongEntity
 import com.downtify.player.ui.components.CoverArt
+import com.downtify.player.ui.components.PlaylistCoverArt
 import com.downtify.player.ui.components.SongRow
 
 enum class LibraryTab(val label: String) {
@@ -70,6 +71,7 @@ enum class SongSortOrder(val label: String) {
 fun LibraryScreen(
     likedCount: Int,
     playlists: List<PlaylistSummary>,
+    playlistTrackCovers: Map<String, List<String>>,
     songs: List<SongEntity>,
     albums: List<AlbumSummary>,
     artists: List<ArtistSummary>,
@@ -186,8 +188,9 @@ fun LibraryScreen(
                                 .padding(horizontal = 16.dp, vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            CoverArt(
+                            PlaylistCoverArt(
                                 coverPath = playlist.coverPath,
+                                trackCoverPaths = playlistTrackCovers[playlist.id].orEmpty(),
                                 contentDescription = playlist.name,
                                 modifier = Modifier.size(56.dp),
                                 cornerRadius = 6.dp
