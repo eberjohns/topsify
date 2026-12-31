@@ -78,6 +78,8 @@ import com.downtify.player.ui.library.LibraryScreen
 import com.downtify.player.ui.library.SongSortOrder
 import com.downtify.player.ui.player.FullPlayerScreen
 import com.downtify.player.ui.player.MiniPlayer
+import com.downtify.player.ui.player.QueueSheet
+import com.downtify.player.ui.player.SleepTimerDialog
 import com.downtify.player.ui.search.SearchScreen
 import com.downtify.player.ui.settings.SettingsScreen
 import com.downtify.player.ui.theme.DowntifyTheme
@@ -94,7 +96,7 @@ class MainActivity : ComponentActivity() {
         val settings = SettingsStore(applicationContext)
         val scanner = LibraryScanner(db.dao())
         val repository = LibraryRepository(db.dao())
-        playbackController = PlaybackController(applicationContext)
+        playbackController = PlaybackController(applicationContext, db.dao(), settings)
 
         setContent {
             DowntifyTheme {
@@ -254,6 +256,9 @@ private fun DowntifyRoot(
     }
 
     val rootPath = folderPath!!
+    LaunchedEffect(rootPath) {
+        playbackController.restoreIfNeeded(rootPath)
+    }
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
@@ -300,6 +305,8 @@ private fun DowntifyRoot(
     var createWithSongIds by remember { mutableStateOf<List<String>>(emptyList()) }
     var renamePlaylistTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
     var deletePlaylistTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var showQueueSheet by remember { mutableStateOf(false) }
+    var showSleepTimerDialog by remember { mutableStateOf(false) }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
@@ -425,7 +432,7 @@ private fun DowntifyRoot(
                         onBack = { navController.popBackStack() },
                         onPlayAll = { playbackController.playSongs(likedSongs, 0, rootPath) },
                         onShufflePlay = {
-                            playbackController.playSongs(likedSongs.shuffled(), 0, rootPath)
+                            playbackController.playSongs(likedSongs, 0, rootPath, shuffled = true)
                         },
                         onSongClick = { idx ->
                             playbackController.playSongs(likedSongs, idx, rootPath)
@@ -473,7 +480,7 @@ private fun DowntifyRoot(
                         onBack = { navController.popBackStack() },
                         onPlayAll = { playbackController.playSongs(albumSongs, 0, rootPath) },
                         onShufflePlay = {
-                            playbackController.playSongs(albumSongs.shuffled(), 0, rootPath)
+                            playbackController.playSongs(albumSongs, 0, rootPath, shuffled = true)
                         },
                         onSongClick = { idx ->
                             playbackController.playSongs(albumSongs, idx, rootPath)
@@ -502,7 +509,7 @@ private fun DowntifyRoot(
                         onBack = { navController.popBackStack() },
                         onPlayAll = { playbackController.playSongs(playlistSongs, 0, rootPath) },
                         onShufflePlay = {
-                            playbackController.playSongs(playlistSongs.shuffled(), 0, rootPath)
+                            playbackController.playSongs(playlistSongs, 0, rootPath, shuffled = true)
                         },
                         onSongClick = { idx ->
                             playbackController.playSongs(playlistSongs, idx, rootPath)
@@ -572,7 +579,7 @@ private fun DowntifyRoot(
                         onBack = { navController.popBackStack() },
                         onPlayAll = { playbackController.playSongs(artistSongs, 0, rootPath) },
                         onShufflePlay = {
-                            playbackController.playSongs(artistSongs.shuffled(), 0, rootPath)
+                            playbackController.playSongs(artistSongs, 0, rootPath, shuffled = true)
                         },
                         onSongClick = { idx ->
                             playbackController.playSongs(artistSongs, idx, rootPath)
@@ -607,7 +614,30 @@ private fun DowntifyRoot(
                 onSeekTo = { playbackController.seekTo(it) },
                 onSkipNext = { playbackController.skipNext() },
                 onSkipPrevious = { playbackController.skipPrevious() },
+                onToggleShuffle = { playbackController.toggleShuffle() },
+                onCycleRepeat = { playbackController.cycleRepeatMode() },
+                onOpenQueue = { showQueueSheet = true },
+                onOpenSleepTimer = { showSleepTimerDialog = true },
                 onClose = { showFullPlayer = false }
+            )
+        }
+
+        if (showQueueSheet) {
+            QueueSheet(
+                queue = playbackState.queue,
+                currentIndex = playbackState.currentIndex,
+                onPlayIndex = { playbackController.playQueueIndex(it) },
+                onRemoveIndex = { playbackController.removeFromQueue(it) },
+                onMoveItem = { from, to -> playbackController.moveQueueItem(from, to) },
+                onDismiss = { showQueueSheet = false }
+            )
+        }
+
+        if (showSleepTimerDialog) {
+            SleepTimerDialog(
+                remainingMs = playbackState.sleepTimerRemainingMs,
+                onSelectMinutes = { playbackController.setSleepTimerMinutes(it) },
+                onDismiss = { showSleepTimerDialog = false }
             )
         }
 
@@ -625,6 +655,18 @@ private fun DowntifyRoot(
                 },
                 onAddToPlaylist = {
                     pendingPlaylistSongIds = listOf(song.id)
+                },
+                onPlayNext = {
+                    playbackController.playNext(song, rootPath)
+                    scope.launch {
+                        snackbarHostState.showSnackbar("Playing \"${song.title}\" next")
+                    }
+                },
+                onAddToQueue = {
+                    playbackController.addToQueue(song, rootPath)
+                    scope.launch {
+                        snackbarHostState.showSnackbar("Added \"${song.title}\" to queue")
+                    }
                 },
                 onGoToAlbum = {
                     navController.navigate(Routes.album(song.album, song.primaryArtist))

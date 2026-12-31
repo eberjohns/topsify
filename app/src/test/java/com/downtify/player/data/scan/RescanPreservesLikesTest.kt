@@ -72,6 +72,8 @@ class RescanPreservesLikesTest {
         val userEntries get() = entries.filter { playlists[it.playlistId]?.source == PlaylistSource.USER }
 
         override suspend fun getAllSongs(): List<SongEntity> = songs.values.toList()
+        override suspend fun getSongsByIds(ids: List<String>): List<SongEntity> =
+            ids.mapNotNull { songs[it] }.filter { !it.isMissing }
         override suspend fun upsertSongs(songs: List<SongEntity>) {
             songs.forEach { this.songs[it.id] = it }
         }

@@ -13,12 +13,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
+import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Album
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.PlaylistPlay
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -51,6 +53,8 @@ fun SongActionsSheet(
     onDismiss: () -> Unit,
     onToggleLike: () -> Unit,
     onAddToPlaylist: () -> Unit,
+    onPlayNext: () -> Unit,
+    onAddToQueue: () -> Unit,
     onGoToAlbum: () -> Unit,
     onGoToArtist: () -> Unit,
     onRemoveFromPlaylist: (() -> Unit)? = null
@@ -110,6 +114,26 @@ fun SongActionsSheet(
                 modifier = Modifier.clickable {
                     onDismiss()
                     onAddToPlaylist()
+                }
+            )
+            ListItem(
+                headlineContent = { Text("Play next") },
+                leadingContent = {
+                    Icon(Icons.Rounded.PlaylistPlay, contentDescription = null)
+                },
+                modifier = Modifier.clickable {
+                    onDismiss()
+                    onPlayNext()
+                }
+            )
+            ListItem(
+                headlineContent = { Text("Add to queue") },
+                leadingContent = {
+                    Icon(Icons.AutoMirrored.Rounded.QueueMusic, contentDescription = null)
+                },
+                modifier = Modifier.clickable {
+                    onDismiss()
+                    onAddToQueue()
                 }
             )
             ListItem(

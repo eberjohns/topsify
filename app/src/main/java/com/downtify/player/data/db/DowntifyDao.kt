@@ -144,6 +144,9 @@ interface DowntifyDao {
     @Query("SELECT * FROM songs")
     suspend fun getAllSongs(): List<SongEntity>
 
+    @Query("SELECT * FROM songs WHERE id IN (:ids) AND isMissing = 0")
+    suspend fun getSongsByIds(ids: List<String>): List<SongEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertSongs(songs: List<SongEntity>)
 
