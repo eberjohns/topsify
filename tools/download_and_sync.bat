@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set "MUSIC_DIR=C:\Users\eber_johns\Music"
+set "MUSIC_DIR=%USERPROFILE%\Music"
 
 echo === Topsify Download ^& Sync ===
 echo.
@@ -10,15 +10,19 @@ if not "%QUERY%"=="" (
     where spotdl >nul 2>nul
     if errorlevel 1 (
         echo.
-        echo spotdl is not installed yet. Install it once with:
-        echo   pip install spotdl
-        echo Or download songs with downtify into %MUSIC_DIR% and press Enter to sync.
+        echo spotdl is not installed yet. Double-click setup_tools.bat first.
         pause
         exit /b 1
     )
     echo.
     echo Downloading into %MUSIC_DIR% ...
     spotdl download "%QUERY%" --output "%MUSIC_DIR%\{artist}\{album}\{artists} - {title}.{output-ext}" --format mp3 --lyrics synced
+    if errorlevel 1 (
+        echo.
+        echo Download failed or song was not found. Sync skipped.
+        pause
+        exit /b 1
+    )
 )
 
 echo.

@@ -2,6 +2,8 @@
 
 **Topsify** is a native, offline-first Android music player (Kotlin, Jetpack Compose, Media3/ExoPlayer) built for playing a Downtify-structured music library from an SD card or internal storage—with zero ads, zero analytics, and no internet permission.
 
+**Copyright © 2026 eberjohns**
+
 ## Latest Release: `Topsify-v0.1.0.apk`
 
 ### Features

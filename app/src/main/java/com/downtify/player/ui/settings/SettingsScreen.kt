@@ -225,6 +225,15 @@ fun SettingsScreen(
                 }
             }
         }
+
+        Spacer(Modifier.height(28.dp))
+        HorizontalDivider()
+        Spacer(Modifier.height(14.dp))
+        Text(
+            text = "Topsify • © 2026 eberjohns",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 
     if (showImportConfirm) {
