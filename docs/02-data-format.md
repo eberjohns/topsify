@@ -9,8 +9,8 @@
   desktop.ini                             (ignore)
 ```
 ## Song information, in order of preference
-1. Embedded tags (title, artist, album, track number, duration). Check samples to see how
-   multiple artists are written.
+1. Embedded tags (title, artist, album, track number, duration). In samples/, `TPE1` separates
+   multiple artists with `"; "` (and `TXXX:ARTISTS` stores null-separated names).
 2. File and folder names.
 
 ## Name parsing
@@ -34,10 +34,11 @@ Lines like `[mm:ss.xx] text`; several stamps per line are possible; honour `[off
 (positive shows lyrics earlier). Ignore [ar:] style tags. No stamps: show as plain text.
 
 ## .m3u
-Confirm the path style from samples/. Match entries by longest path suffix, then file name.
-Ignore # lines. Use UTF-8 and tolerate bad bytes.
+Entries in samples/ use `#EXTM3U`, `#EXTINF:<seconds>,<artists> - <title>`, and relative
+forward-slash paths from `Playlists/` (e.g. `../<Artist>/<Album>/<File>.mp3`). Match entries by
+longest path suffix, then file name. Ignore # lines. Use UTF-8 and tolerate bad bytes.
 
 ## Artist JSON
 Fields used: name, bio, genre, related_artists. Missing file or field is normal.
-`current_cover` is a remote path fragment, not a local image: ignore it. Look in .metadata for
-local artist images; if none, use a cover from one of the artist's songs.
+`current_cover` is a remote path fragment, not a local image: ignore it. Local artist images
+live at `.metadata/ArtistImage/<Artist>.jpg`; if none, use a cover from one of the artist's songs.
