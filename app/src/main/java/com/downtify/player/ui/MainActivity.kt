@@ -56,15 +56,23 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.downtify.player.data.LibraryRepository
 import com.downtify.player.data.SettingsStore
 import com.downtify.player.data.db.DowntifyDatabase
+import com.downtify.player.data.db.SongEntity
 import com.downtify.player.data.scan.LibraryScanner
 import com.downtify.player.data.scan.ScanProgress
 import com.downtify.player.data.scan.ScanResult
 import com.downtify.player.data.scan.StorageHelper
 import com.downtify.player.playback.PlaybackController
+import com.downtify.player.ui.components.AddToPlaylistDialog
+import com.downtify.player.ui.components.ConfirmDeleteDialog
+import com.downtify.player.ui.components.PlaylistNameDialog
+import com.downtify.player.ui.components.SongActionsSheet
 import com.downtify.player.ui.detail.ArtistDetailScreen
 import com.downtify.player.ui.detail.CollectionDetailScreen
+import com.downtify.player.ui.detail.MultiSelectSongsScreen
+import com.downtify.player.ui.detail.PlaylistDetailScreen
 import com.downtify.player.ui.home.HomeScreen
 import com.downtify.player.ui.library.LibraryScreen
 import com.downtify.player.ui.library.SongSortOrder
@@ -85,6 +93,7 @@ class MainActivity : ComponentActivity() {
         val db = DowntifyDatabase.getInstance(applicationContext)
         val settings = SettingsStore(applicationContext)
         val scanner = LibraryScanner(db.dao())
+        val repository = LibraryRepository(db.dao())
         playbackController = PlaybackController(applicationContext)
 
         setContent {
@@ -93,6 +102,7 @@ class MainActivity : ComponentActivity() {
                     db = db,
                     settings = settings,
                     scanner = scanner,
+                    repository = repository,
                     playbackController = playbackController
                 )
             }
@@ -110,13 +120,16 @@ private object Routes {
     const val SEARCH = "search"
     const val LIBRARY = "library"
     const val SETTINGS = "settings"
+    const val LIKED = "liked"
     const val ALBUM = "album/{album}/{artist}"
     const val ARTIST = "artist/{name}"
     const val PLAYLIST = "playlist/{id}"
+    const val PICK_SONGS = "pick_songs/{playlistId}"
 
     fun album(album: String, artist: String) = "album/${Uri.encode(album)}/${Uri.encode(artist)}"
     fun artist(name: String) = "artist/${Uri.encode(name)}"
     fun playlist(id: String) = "playlist/${Uri.encode(id)}"
+    fun pickSongs(playlistId: String) = "pick_songs/${Uri.encode(playlistId)}"
 }
 
 @Composable
@@ -124,6 +137,7 @@ private fun DowntifyRoot(
     db: DowntifyDatabase,
     settings: SettingsStore,
     scanner: LibraryScanner,
+    repository: LibraryRepository,
     playbackController: PlaybackController
 ) {
     val context = LocalContext.current
@@ -248,6 +262,10 @@ private fun DowntifyRoot(
     val albums by dao.observeAlbums().collectAsState(initial = emptyList())
     val artists by dao.observeArtists().collectAsState(initial = emptyList())
     val artistsByName = remember(artists) { artists.associateBy { it.name } }
+    val likedSongIdList by dao.observeLikedSongIds().collectAsState(initial = emptyList())
+    val likedSongIds = remember(likedSongIdList) { likedSongIdList.toSet() }
+    val likedCount by dao.observeLikedSongCount().collectAsState(initial = 0)
+    val likedSongs by dao.observeLikedSongs().collectAsState(initial = emptyList())
 
     var songSortOrder by rememberSaveable { mutableStateOf(SongSortOrder.TITLE) }
     val songsFlow = remember(songSortOrder) {
@@ -273,6 +291,15 @@ private fun DowntifyRoot(
             it.album.contains(q, ignoreCase = true) || it.primaryArtist.contains(q, ignoreCase = true)
         }
     }
+
+    // Global action sheet / playlist dialogs state
+    var actionSong by remember { mutableStateOf<SongEntity?>(null) }
+    var actionPlaylistContext by remember { mutableStateOf<Pair<String, Int>?>(null) }
+    var pendingPlaylistSongIds by remember { mutableStateOf<List<String>?>(null) }
+    var showCreatePlaylistDialog by remember { mutableStateOf(false) }
+    var createWithSongIds by remember { mutableStateOf<List<String>>(emptyList()) }
+    var renamePlaylistTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var deletePlaylistTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
@@ -320,10 +347,12 @@ private fun DowntifyRoot(
             ) {
                 composable(Routes.HOME) {
                     HomeScreen(
+                        likedCount = likedCount,
                         playlists = playlists,
                         albums = albums,
                         storageUnavailable = lastScanResult is ScanResult.StorageUnavailable,
                         onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                        onOpenLikedSongs = { navController.navigate(Routes.LIKED) },
                         onOpenPlaylist = { id -> navController.navigate(Routes.playlist(id)) },
                         onOpenAlbum = { album, artist ->
                             navController.navigate(Routes.album(album, artist))
@@ -342,6 +371,10 @@ private fun DowntifyRoot(
                         onSongClick = { list, idx ->
                             playbackController.playSongs(list, idx, rootPath)
                         },
+                        onSongMoreClick = { song ->
+                            actionPlaylistContext = null
+                            actionSong = song
+                        },
                         onArtistClick = { name -> navController.navigate(Routes.artist(name)) },
                         onAlbumClick = { album, artist ->
                             navController.navigate(Routes.album(album, artist))
@@ -351,6 +384,7 @@ private fun DowntifyRoot(
 
                 composable(Routes.LIBRARY) {
                     LibraryScreen(
+                        likedCount = likedCount,
                         playlists = playlists,
                         songs = songs,
                         albums = albums,
@@ -358,14 +392,48 @@ private fun DowntifyRoot(
                         songSortOrder = songSortOrder,
                         onSongSortChange = { songSortOrder = it },
                         currentSongId = playbackState.currentSongId,
+                        onCreatePlaylist = {
+                            createWithSongIds = emptyList()
+                            showCreatePlaylistDialog = true
+                        },
+                        onLikedSongsClick = { navController.navigate(Routes.LIKED) },
                         onSongClick = { idx ->
                             playbackController.playSongs(songs, idx, rootPath)
+                        },
+                        onSongMoreClick = { song ->
+                            actionPlaylistContext = null
+                            actionSong = song
+                        },
+                        onAddManyToPlaylist = { ids ->
+                            pendingPlaylistSongIds = ids
                         },
                         onAlbumClick = { album, artist ->
                             navController.navigate(Routes.album(album, artist))
                         },
                         onArtistClick = { name -> navController.navigate(Routes.artist(name)) },
                         onPlaylistClick = { id -> navController.navigate(Routes.playlist(id)) }
+                    )
+                }
+
+                composable(Routes.LIKED) {
+                    CollectionDetailScreen(
+                        title = "Liked Songs",
+                        subtitle = "${likedSongs.size} songs • Newest first",
+                        coverPath = likedSongs.firstOrNull { it.coverPath != null }?.coverPath,
+                        songs = likedSongs,
+                        currentSongId = playbackState.currentSongId,
+                        onBack = { navController.popBackStack() },
+                        onPlayAll = { playbackController.playSongs(likedSongs, 0, rootPath) },
+                        onShufflePlay = {
+                            playbackController.playSongs(likedSongs.shuffled(), 0, rootPath)
+                        },
+                        onSongClick = { idx ->
+                            playbackController.playSongs(likedSongs, idx, rootPath)
+                        },
+                        onSongMoreClick = { song ->
+                            actionPlaylistContext = null
+                            actionSong = song
+                        }
                     )
                 }
 
@@ -409,6 +477,10 @@ private fun DowntifyRoot(
                         },
                         onSongClick = { idx ->
                             playbackController.playSongs(albumSongs, idx, rootPath)
+                        },
+                        onSongMoreClick = { song ->
+                            actionPlaylistContext = null
+                            actionSong = song
                         }
                     )
                 }
@@ -423,10 +495,8 @@ private fun DowntifyRoot(
                         dao.observePlaylistSongs(id)
                     }.collectAsState(initial = emptyList())
 
-                    CollectionDetailScreen(
-                        title = playlist?.name ?: "Playlist",
-                        subtitle = "${playlistSongs.size} songs",
-                        coverPath = playlist?.coverPath ?: playlistSongs.firstOrNull { it.coverPath != null }?.coverPath,
+                    PlaylistDetailScreen(
+                        playlist = playlist,
                         songs = playlistSongs,
                         currentSongId = playbackState.currentSongId,
                         onBack = { navController.popBackStack() },
@@ -436,7 +506,52 @@ private fun DowntifyRoot(
                         },
                         onSongClick = { idx ->
                             playbackController.playSongs(playlistSongs, idx, rootPath)
+                        },
+                        onSongMoreClick = { idx, song ->
+                            actionPlaylistContext = if (playlist?.source == com.downtify.player.data.db.PlaylistSource.USER) {
+                                id to idx
+                            } else null
+                            actionSong = song
+                        },
+                        onRenameClick = {
+                            playlist?.let { renamePlaylistTarget = it.id to it.name }
+                        },
+                        onDeleteClick = {
+                            playlist?.let { deletePlaylistTarget = it.id to it.name }
+                        },
+                        onAddSongsClick = {
+                            navController.navigate(Routes.pickSongs(id))
+                        },
+                        onCopyM3uClick = {
+                            val pl = playlist ?: return@PlaylistDetailScreen
+                            scope.launch {
+                                val newId = repository.copyM3uPlaylistToUser(pl.id, pl.name)
+                                snackbarHostState.showSnackbar("Copied to \"${pl.name} (Copy)\"")
+                                navController.navigate(Routes.playlist(newId))
+                            }
+                        },
+                        onReorderSongs = { newOrder ->
+                            scope.launch {
+                                repository.reorderPlaylistSongs(id, newOrder)
+                            }
                         }
+                    )
+                }
+
+                composable(
+                    route = Routes.PICK_SONGS,
+                    arguments = listOf(navArgument("playlistId") { type = NavType.StringType })
+                ) { entry ->
+                    val playlistId = Uri.decode(entry.arguments?.getString("playlistId").orEmpty())
+                    MultiSelectSongsScreen(
+                        allSongs = songs,
+                        onConfirm = { pickedIds ->
+                            scope.launch {
+                                repository.addSongsToPlaylist(playlistId, pickedIds)
+                                navController.popBackStack()
+                            }
+                        },
+                        onBack = { navController.popBackStack() }
                     )
                 }
 
@@ -462,6 +577,10 @@ private fun DowntifyRoot(
                         onSongClick = { idx ->
                             playbackController.playSongs(artistSongs, idx, rootPath)
                         },
+                        onSongMoreClick = { song ->
+                            actionPlaylistContext = null
+                            actionSong = song
+                        },
                         onRelatedArtistClick = { relName ->
                             navController.navigate(Routes.artist(relName))
                         }
@@ -472,13 +591,115 @@ private fun DowntifyRoot(
 
         if (showFullPlayer && playbackState.currentSongId != null) {
             BackHandler { showFullPlayer = false }
+            val currentId = playbackState.currentSongId!!
             FullPlayerScreen(
                 state = playbackState,
+                isLiked = currentId in likedSongIds,
+                onToggleLike = {
+                    scope.launch {
+                        repository.toggleLike(currentId, currentId in likedSongIds)
+                    }
+                },
+                onAddToPlaylist = {
+                    pendingPlaylistSongIds = listOf(currentId)
+                },
                 onTogglePlayPause = { playbackController.togglePlayPause() },
                 onSeekTo = { playbackController.seekTo(it) },
                 onSkipNext = { playbackController.skipNext() },
                 onSkipPrevious = { playbackController.skipPrevious() },
                 onClose = { showFullPlayer = false }
+            )
+        }
+
+        actionSong?.let { song ->
+            val playlistCtx = actionPlaylistContext
+            SongActionsSheet(
+                song = song,
+                isLiked = song.id in likedSongIds,
+                canRemoveFromPlaylist = playlistCtx != null,
+                onDismiss = { actionSong = null },
+                onToggleLike = {
+                    scope.launch {
+                        repository.toggleLike(song.id, song.id in likedSongIds)
+                    }
+                },
+                onAddToPlaylist = {
+                    pendingPlaylistSongIds = listOf(song.id)
+                },
+                onGoToAlbum = {
+                    navController.navigate(Routes.album(song.album, song.primaryArtist))
+                },
+                onGoToArtist = {
+                    navController.navigate(Routes.artist(song.primaryArtist))
+                },
+                onRemoveFromPlaylist = if (playlistCtx != null) {
+                    {
+                        scope.launch {
+                            repository.removeSongFromPlaylist(playlistCtx.first, playlistCtx.second)
+                        }
+                    }
+                } else null
+            )
+        }
+
+        pendingPlaylistSongIds?.let { ids ->
+            AddToPlaylistDialog(
+                playlists = playlists,
+                songCount = ids.size,
+                onDismiss = { pendingPlaylistSongIds = null },
+                onSelectPlaylist = { playlistId ->
+                    scope.launch {
+                        repository.addSongsToPlaylist(playlistId, ids)
+                        snackbarHostState.showSnackbar("Added ${ids.size} song(s) to playlist")
+                    }
+                },
+                onCreateNew = {
+                    createWithSongIds = ids
+                    showCreatePlaylistDialog = true
+                }
+            )
+        }
+
+        if (showCreatePlaylistDialog) {
+            PlaylistNameDialog(
+                title = "New playlist",
+                confirmLabel = "Create",
+                onDismiss = { showCreatePlaylistDialog = false },
+                onConfirm = { name ->
+                    val initialIds = createWithSongIds
+                    createWithSongIds = emptyList()
+                    scope.launch {
+                        repository.createUserPlaylist(name, initialIds)
+                        snackbarHostState.showSnackbar("Created \"$name\"")
+                    }
+                }
+            )
+        }
+
+        renamePlaylistTarget?.let { (id, currentName) ->
+            PlaylistNameDialog(
+                title = "Rename playlist",
+                initialName = currentName,
+                confirmLabel = "Save",
+                onDismiss = { renamePlaylistTarget = null },
+                onConfirm = { newName ->
+                    scope.launch {
+                        repository.renameUserPlaylist(id, newName)
+                    }
+                }
+            )
+        }
+
+        deletePlaylistTarget?.let { (id, name) ->
+            ConfirmDeleteDialog(
+                playlistName = name,
+                onDismiss = { deletePlaylistTarget = null },
+                onConfirm = {
+                    scope.launch {
+                        repository.deleteUserPlaylist(id)
+                        navController.popBackStack()
+                    }
+                }
             )
         }
     }

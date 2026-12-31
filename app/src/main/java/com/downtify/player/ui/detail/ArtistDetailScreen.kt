@@ -51,6 +51,7 @@ fun ArtistDetailScreen(
     onPlayAll: () -> Unit,
     onShufflePlay: () -> Unit,
     onSongClick: (Int) -> Unit,
+    onSongMoreClick: (SongEntity) -> Unit,
     onRelatedArtistClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -148,7 +149,9 @@ fun ArtistDetailScreen(
                 SongRow(
                     song = song,
                     isPlaying = song.id == currentSongId,
-                    onClick = { onSongClick(index) }
+                    onClick = { onSongClick(index) },
+                    onLongClick = { onSongMoreClick(song) },
+                    onMoreClick = { onSongMoreClick(song) }
                 )
             }
         }

@@ -44,6 +44,7 @@ fun CollectionDetailScreen(
     onPlayAll: () -> Unit,
     onShufflePlay: () -> Unit,
     onSongClick: (Int) -> Unit,
+    onSongMoreClick: (SongEntity) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
@@ -131,7 +132,9 @@ fun CollectionDetailScreen(
                 SongRow(
                     song = song,
                     isPlaying = song.id == currentSongId,
-                    onClick = { onSongClick(index) }
+                    onClick = { onSongClick(index) },
+                    onLongClick = { onSongMoreClick(song) },
+                    onMoreClick = { onSongMoreClick(song) }
                 )
             }
         }

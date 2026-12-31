@@ -195,6 +195,55 @@ interface DowntifyDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertLike(like: LikeEntity)
 
+    @Query("DELETE FROM likes WHERE songId = :songId")
+    suspend fun deleteLike(songId: String)
+
+    @Query("SELECT songId FROM likes")
+    fun observeLikedSongIds(): Flow<List<String>>
+
+    @Query("SELECT COUNT(*) FROM likes l INNER JOIN songs s ON s.id = l.songId WHERE s.isMissing = 0")
+    fun observeLikedSongCount(): Flow<Int>
+
+    @Query(
+        """
+        SELECT s.* FROM likes l
+        INNER JOIN songs s ON s.id = l.songId
+        WHERE s.isMissing = 0
+        ORDER BY l.likedAt DESC
+        """
+    )
+    fun observeLikedSongs(): Flow<List<SongEntity>>
+
     @Query("SELECT * FROM likes")
     suspend fun getAllLikes(): List<LikeEntity>
+
+    @Query("UPDATE playlists SET name = :newName WHERE id = :playlistId")
+    suspend fun renamePlaylist(playlistId: String, newName: String)
+
+    @Query("DELETE FROM playlist_entries WHERE playlistId = :playlistId")
+    suspend fun deleteAllEntriesForPlaylist(playlistId: String)
+
+    @Query("DELETE FROM playlists WHERE id = :playlistId")
+    suspend fun deletePlaylistById(playlistId: String)
+
+    @Query("SELECT songId FROM playlist_entries WHERE playlistId = :playlistId ORDER BY position ASC")
+    suspend fun getPlaylistSongIds(playlistId: String): List<String>
+
+    @Transaction
+    suspend fun replacePlaylistEntries(playlistId: String, songIds: List<String>) {
+        deleteAllEntriesForPlaylist(playlistId)
+        if (songIds.isNotEmpty()) {
+            insertPlaylistEntries(
+                songIds.mapIndexed { idx, songId ->
+                    PlaylistEntryEntity(playlistId = playlistId, songId = songId, position = idx)
+                }
+            )
+        }
+    }
+
+    @Transaction
+    suspend fun deleteUserPlaylist(playlistId: String) {
+        deleteAllEntriesForPlaylist(playlistId)
+        deletePlaylistById(playlistId)
+    }
 }

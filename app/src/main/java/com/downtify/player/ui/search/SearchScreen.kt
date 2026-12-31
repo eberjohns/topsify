@@ -42,6 +42,7 @@ fun SearchScreen(
     matchedAlbums: List<AlbumSummary>,
     currentSongId: String?,
     onSongClick: (songs: List<SongEntity>, index: Int) -> Unit,
+    onSongMoreClick: (SongEntity) -> Unit,
     onArtistClick: (String) -> Unit,
     onAlbumClick: (album: String, primaryArtist: String) -> Unit,
     modifier: Modifier = Modifier
@@ -109,7 +110,9 @@ fun SearchScreen(
                         SongRow(
                             song = song,
                             isPlaying = song.id == currentSongId,
-                            onClick = { onSongClick(matchedSongs, idx) }
+                            onClick = { onSongClick(matchedSongs, idx) },
+                            onLongClick = { onSongMoreClick(song) },
+                            onMoreClick = { onSongMoreClick(song) }
                         )
                     }
                 }
