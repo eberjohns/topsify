@@ -105,18 +105,25 @@ fun FullPlayerScreen(
             Spacer(Modifier.size(48.dp))
         }
 
-        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(12.dp))
 
-        CoverArt(
-            coverPath = state.coverPath,
-            contentDescription = state.title,
+        Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(1f),
-            cornerRadius = 12.dp
-        )
+                .weight(1f)
+                .fillMaxWidth(),
+            contentAlignment = Alignment.Center
+        ) {
+            CoverArt(
+                coverPath = state.coverPath,
+                contentDescription = state.title,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(1f),
+                cornerRadius = 12.dp
+            )
+        }
 
-        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(16.dp))
 
         Text(
             text = state.title,

@@ -7,6 +7,28 @@ import androidx.room.Query
 import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 
+data class AlbumSummary(
+    val album: String,
+    val primaryArtist: String,
+    val coverPath: String?,
+    val songCount: Int
+)
+
+data class ArtistSummary(
+    val name: String,
+    val genre: String,
+    val imagePath: String?,
+    val songCount: Int
+)
+
+data class PlaylistSummary(
+    val id: String,
+    val name: String,
+    val source: PlaylistSource,
+    val coverPath: String?,
+    val songCount: Int
+)
+
 @Dao
 interface DowntifyDao {
 
@@ -18,6 +40,106 @@ interface DowntifyDao {
 
     @Query("SELECT * FROM songs WHERE isMissing = 0 AND isDuplicate = 0 ORDER BY title COLLATE NOCASE ASC")
     fun observeVisibleSongs(): Flow<List<SongEntity>>
+
+    @Query("SELECT * FROM songs WHERE isMissing = 0 AND isDuplicate = 0 ORDER BY primaryArtist COLLATE NOCASE ASC, title COLLATE NOCASE ASC")
+    fun observeVisibleSongsByArtist(): Flow<List<SongEntity>>
+
+    @Query("SELECT * FROM songs WHERE isMissing = 0 AND isDuplicate = 0 ORDER BY addedAt DESC, title COLLATE NOCASE ASC")
+    fun observeVisibleSongsByAdded(): Flow<List<SongEntity>>
+
+    @Query(
+        """
+        SELECT album, primaryArtist, MAX(coverPath) AS coverPath, COUNT(*) AS songCount
+        FROM songs
+        WHERE isMissing = 0 AND isDuplicate = 0
+        GROUP BY album, primaryArtist
+        ORDER BY album COLLATE NOCASE ASC
+        """
+    )
+    fun observeAlbums(): Flow<List<AlbumSummary>>
+
+    @Query(
+        """
+        SELECT * FROM songs
+        WHERE isMissing = 0 AND isDuplicate = 0 AND album = :album AND primaryArtist = :primaryArtist
+        ORDER BY COALESCE(trackNumber, 9999) ASC, title COLLATE NOCASE ASC
+        """
+    )
+    fun observeAlbumSongs(album: String, primaryArtist: String): Flow<List<SongEntity>>
+
+    @Query(
+        """
+        SELECT sa.artistName AS name,
+               COALESCE(a.genre, '') AS genre,
+               COALESCE(a.imagePath, MAX(s.coverPath)) AS imagePath,
+               COUNT(DISTINCT s.id) AS songCount
+        FROM song_artists sa
+        INNER JOIN songs s ON s.id = sa.songId
+        LEFT JOIN artists a ON a.name = sa.artistName
+        WHERE s.isMissing = 0 AND s.isDuplicate = 0
+        GROUP BY sa.artistName
+        ORDER BY sa.artistName COLLATE NOCASE ASC
+        """
+    )
+    fun observeArtists(): Flow<List<ArtistSummary>>
+
+    @Query("SELECT * FROM artists WHERE name = :name LIMIT 1")
+    fun observeArtist(name: String): Flow<ArtistEntity?>
+
+    @Query(
+        """
+        SELECT DISTINCT s.* FROM songs s
+        INNER JOIN song_artists sa ON sa.songId = s.id
+        WHERE s.isMissing = 0 AND s.isDuplicate = 0 AND sa.artistName = :artistName
+        ORDER BY s.album COLLATE NOCASE ASC, COALESCE(s.trackNumber, 9999) ASC, s.title COLLATE NOCASE ASC
+        """
+    )
+    fun observeArtistSongs(artistName: String): Flow<List<SongEntity>>
+
+    @Query(
+        """
+        SELECT DISTINCT sa.artistName FROM song_artists sa
+        INNER JOIN songs s ON s.id = sa.songId
+        WHERE s.isMissing = 0 AND s.isDuplicate = 0
+        """
+    )
+    fun observeLibraryArtistNames(): Flow<List<String>>
+
+    @Query(
+        """
+        SELECT p.id, p.name, p.source, p.coverPath, COUNT(pe.songId) AS songCount
+        FROM playlists p
+        LEFT JOIN playlist_entries pe ON pe.playlistId = p.id
+        GROUP BY p.id
+        ORDER BY CASE WHEN p.source = 'USER' THEN 0 ELSE 1 END, p.name COLLATE NOCASE ASC
+        """
+    )
+    fun observePlaylists(): Flow<List<PlaylistSummary>>
+
+    @Query("SELECT * FROM playlists WHERE id = :id LIMIT 1")
+    fun observePlaylist(id: String): Flow<PlaylistEntity?>
+
+    @Query(
+        """
+        SELECT s.* FROM playlist_entries pe
+        INNER JOIN songs s ON s.id = pe.songId
+        WHERE pe.playlistId = :playlistId AND s.isMissing = 0
+        ORDER BY pe.position ASC
+        """
+    )
+    fun observePlaylistSongs(playlistId: String): Flow<List<SongEntity>>
+
+    @Query(
+        """
+        SELECT * FROM songs
+        WHERE isMissing = 0 AND isDuplicate = 0
+          AND (title LIKE '%' || :query || '%'
+               OR primaryArtist LIKE '%' || :query || '%'
+               OR album LIKE '%' || :query || '%')
+        ORDER BY title COLLATE NOCASE ASC
+        """
+    )
+    fun searchSongs(query: String): Flow<List<SongEntity>>
 
     @Query("SELECT * FROM songs")
     suspend fun getAllSongs(): List<SongEntity>
