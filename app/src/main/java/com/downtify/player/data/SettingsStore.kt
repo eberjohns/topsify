@@ -47,6 +47,7 @@ class SettingsStore(private val context: Context) {
         val LAST_SCAN_AT = longPreferencesKey("last_scan_at")
         val SAVED_PLAYBACK = stringPreferencesKey("saved_playback")
         val RECENT_SEARCHES = stringPreferencesKey("recent_searches")
+        val ACCENT_PRESET = stringPreferencesKey("accent_preset")
     }
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -110,6 +111,16 @@ class SettingsStore(private val context: Context) {
     suspend fun clearRecentSearches() {
         context.dataStore.edit { prefs ->
             prefs.remove(Keys.RECENT_SEARCHES)
+        }
+    }
+
+    val accentPreset: Flow<String?> = context.dataStore.data.map { prefs ->
+        prefs[Keys.ACCENT_PRESET]
+    }
+
+    suspend fun setAccentPreset(name: String) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.ACCENT_PRESET] = name
         }
     }
 }

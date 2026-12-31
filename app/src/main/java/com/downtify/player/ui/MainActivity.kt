@@ -88,6 +88,7 @@ import com.downtify.player.ui.player.SpeedPickerDialog
 import com.downtify.player.ui.search.SearchScreen
 import com.downtify.player.ui.settings.SettingsScreen
 import com.downtify.player.ui.stats.StatsScreen
+import com.downtify.player.ui.theme.AccentPreset
 import com.downtify.player.ui.theme.DowntifyTheme
 import kotlinx.coroutines.launch
 import java.io.File
@@ -105,13 +106,16 @@ class MainActivity : ComponentActivity() {
         playbackController = PlaybackController(applicationContext, db.dao(), settings)
 
         setContent {
-            DowntifyTheme {
+            val accentName by settings.accentPreset.collectAsState(initial = null)
+            val accentPreset = remember(accentName) { AccentPreset.fromName(accentName) }
+            DowntifyTheme(accentPreset = accentPreset) {
                 DowntifyRoot(
                     db = db,
                     settings = settings,
                     scanner = scanner,
                     repository = repository,
-                    playbackController = playbackController
+                    playbackController = playbackController,
+                    accentPreset = accentPreset
                 )
             }
         }
@@ -147,7 +151,8 @@ private fun DowntifyRoot(
     settings: SettingsStore,
     scanner: LibraryScanner,
     repository: LibraryRepository,
-    playbackController: PlaybackController
+    playbackController: PlaybackController,
+    accentPreset: AccentPreset
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -562,6 +567,10 @@ private fun DowntifyRoot(
                         folderPath = rootPath,
                         backupPath = backupFile.absolutePath,
                         songCount = visibleCount,
+                        currentAccent = accentPreset,
+                        onSelectAccent = { preset ->
+                            scope.launch { settings.setAccentPreset(preset.name) }
+                        },
                         isScanning = isScanning,
                         scanProgress = scanProgress,
                         lastScanResult = lastScanResult,
