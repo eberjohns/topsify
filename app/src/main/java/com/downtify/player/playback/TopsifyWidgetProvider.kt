@@ -130,7 +130,7 @@ class TopsifyWidgetProvider : AppWidgetProvider() {
             val intent = Intent(context, DowntifyPlaybackService::class.java).apply {
                 this.action = action
             }
-            return PendingIntent.getService(
+            return PendingIntent.getForegroundService(
                 context,
                 reqCode,
                 intent,

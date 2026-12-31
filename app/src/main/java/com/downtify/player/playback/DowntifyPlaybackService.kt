@@ -2,22 +2,35 @@ package com.downtify.player.playback
 
 import android.app.PendingIntent
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
+import com.downtify.player.data.SettingsStore
+import com.downtify.player.data.db.DowntifyDatabase
 import com.downtify.player.ui.MainActivity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import java.io.File
 
 class DowntifyPlaybackService : MediaSessionService() {
 
     private var mediaSession: MediaSession? = null
     private var consecutiveErrors = 0
+    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     @OptIn(UnstableApi::class)
     override fun onCreate() {
@@ -98,16 +111,31 @@ class DowntifyPlaybackService : MediaSessionService() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        val action = intent?.action
         val player = mediaSession?.player
-        when (intent?.action) {
-            TopsifyWidgetProvider.ACTION_PLAY_PAUSE -> if (player != null) {
-                if (player.isPlaying) player.pause() else player.play()
+        if (player != null && action != null && action.startsWith("com.downtify.player.widget.")) {
+            if (player.mediaItemCount == 0) {
+                serviceScope.launch {
+                    restoreQueueFromDisk(player)
+                    handleWidgetAction(player, action)
+                }
+            } else {
+                handleWidgetAction(player, action)
             }
-            TopsifyWidgetProvider.ACTION_NEXT -> if (player != null && player.hasNextMediaItem()) {
+        }
+        return super.onStartCommand(intent, flags, startId)
+    }
+
+    private fun handleWidgetAction(player: Player, action: String) {
+        when (action) {
+            TopsifyWidgetProvider.ACTION_PLAY_PAUSE -> {
+                if (player.isPlaying) player.pause() else if (player.mediaItemCount > 0) player.play()
+            }
+            TopsifyWidgetProvider.ACTION_NEXT -> if (player.hasNextMediaItem()) {
                 player.seekToNextMediaItem()
                 player.play()
             }
-            TopsifyWidgetProvider.ACTION_PREV -> if (player != null) {
+            TopsifyWidgetProvider.ACTION_PREV -> {
                 if (player.currentPosition > 3_000L) {
                     player.seekTo(0L)
                 } else if (player.hasPreviousMediaItem()) {
@@ -118,7 +146,41 @@ class DowntifyPlaybackService : MediaSessionService() {
                 }
             }
         }
-        return super.onStartCommand(intent, flags, startId)
+    }
+
+    private suspend fun restoreQueueFromDisk(player: Player) {
+        val settings = SettingsStore(applicationContext)
+        val rootPath = settings.musicFolderPath.first() ?: return
+        val saved = settings.getSavedPlaybackState() ?: return
+        if (saved.queueSongIds.isEmpty()) return
+        val dao = DowntifyDatabase.getInstance(applicationContext).dao()
+        val songsById = dao.getSongsByIds(saved.queueSongIds).associateBy { it.id }
+        val restored = saved.queueSongIds.mapNotNull { songsById[it] }
+        if (restored.isEmpty()) return
+
+        val items = restored.map { song ->
+            val extras = Bundle().apply {
+                if (song.coverPath != null) putString("cover_path", song.coverPath)
+                if (song.lrcPath != null) putString("lrc_path", song.lrcPath)
+            }
+            MediaItem.Builder()
+                .setMediaId(song.id)
+                .setUri(Uri.fromFile(File(rootPath, song.id)))
+                .setMediaMetadata(
+                    MediaMetadata.Builder()
+                        .setTitle(song.title)
+                        .setArtist(song.primaryArtist)
+                        .setAlbumTitle(song.album)
+                        .setArtworkUri(song.coverPath?.let { Uri.fromFile(File(it)) })
+                        .setExtras(extras)
+                        .build()
+                )
+                .build()
+        }
+        val startIdx = saved.currentIndex.coerceIn(0, items.lastIndex)
+        player.repeatMode = saved.repeatMode
+        player.setMediaItems(items, startIdx, saved.positionMs.coerceAtLeast(0L))
+        player.prepare()
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? {
@@ -133,6 +195,7 @@ class DowntifyPlaybackService : MediaSessionService() {
     }
 
     override fun onDestroy() {
+        serviceScope.cancel()
         mediaSession?.run {
             player.release()
             release()
