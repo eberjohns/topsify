@@ -1,10 +1,15 @@
 package com.downtify.player.playback
 
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import androidx.annotation.OptIn
+import androidx.core.app.NotificationCompat
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -15,15 +20,20 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
+import com.downtify.player.R
 import com.downtify.player.data.SettingsStore
 import com.downtify.player.data.db.DowntifyDatabase
 import com.downtify.player.ui.MainActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 
 class DowntifyPlaybackService : MediaSessionService() {
@@ -31,6 +41,7 @@ class DowntifyPlaybackService : MediaSessionService() {
     private var mediaSession: MediaSession? = null
     private var consecutiveErrors = 0
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private var widgetProgressJob: Job? = null
 
     @OptIn(UnstableApi::class)
     override fun onCreate() {
@@ -57,18 +68,16 @@ class DowntifyPlaybackService : MediaSessionService() {
                 if (events.containsAny(
                         Player.EVENT_MEDIA_ITEM_TRANSITION,
                         Player.EVENT_IS_PLAYING_CHANGED,
-                        Player.EVENT_MEDIA_METADATA_CHANGED
+                        Player.EVENT_MEDIA_METADATA_CHANGED,
+                        Player.EVENT_PLAYBACK_STATE_CHANGED
                     )
                 ) {
-                    val item = player.currentMediaItem
-                    val meta = item?.mediaMetadata
-                    TopsifyWidgetProvider.updateAllWidgets(
-                        context = this@DowntifyPlaybackService,
-                        title = meta?.title?.toString().orEmpty(),
-                        artist = meta?.artist?.toString().orEmpty(),
-                        coverPath = meta?.extras?.getString("cover_path"),
-                        isPlaying = player.isPlaying
-                    )
+                    pushWidgetUpdate(player)
+                    if (player.isPlaying) {
+                        startWidgetProgressUpdates(player)
+                    } else {
+                        widgetProgressJob?.cancel()
+                    }
                 }
             }
 
@@ -114,6 +123,7 @@ class DowntifyPlaybackService : MediaSessionService() {
         val action = intent?.action
         val player = mediaSession?.player
         if (player != null && action != null && action.startsWith("com.downtify.player.widget.")) {
+            ensureForegroundIfNeeded()
             if (player.mediaItemCount == 0) {
                 serviceScope.launch {
                     restoreQueueFromDisk(player)
@@ -124,6 +134,54 @@ class DowntifyPlaybackService : MediaSessionService() {
             }
         }
         return super.onStartCommand(intent, flags, startId)
+    }
+
+    private fun ensureForegroundIfNeeded() {
+        val channelId = "topsify_playback_fallback"
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val nm = getSystemService(NotificationManager::class.java)
+            if (nm.getNotificationChannel(channelId) == null) {
+                nm.createNotificationChannel(
+                    NotificationChannel(
+                        channelId,
+                        "Playback",
+                        NotificationManager.IMPORTANCE_LOW
+                    )
+                )
+            }
+        }
+        val notification: Notification = NotificationCompat.Builder(this, channelId)
+            .setSmallIcon(R.drawable.ic_widget_play)
+            .setContentTitle("Topsify")
+            .setContentText("Preparing playback...")
+            .build()
+        runCatching { startForeground(1001, notification) }
+    }
+
+    private fun pushWidgetUpdate(player: Player) {
+        val item = player.currentMediaItem
+        val meta = item?.mediaMetadata
+        val dur = player.duration.takeIf { it > 0L } ?: 0L
+        val pos = player.currentPosition.coerceAtLeast(0L)
+        val permille = if (dur > 0L) ((pos * 1000L) / dur).toInt().coerceIn(0, 1000) else 0
+        TopsifyWidgetProvider.updateAllWidgets(
+            context = this,
+            title = meta?.title?.toString().orEmpty(),
+            artist = meta?.artist?.toString().orEmpty(),
+            coverPath = meta?.extras?.getString("cover_path"),
+            isPlaying = player.isPlaying,
+            progressPermille = permille
+        )
+    }
+
+    private fun startWidgetProgressUpdates(player: Player) {
+        if (widgetProgressJob?.isActive == true) return
+        widgetProgressJob = serviceScope.launch {
+            while (isActive && player.isPlaying) {
+                pushWidgetUpdate(player)
+                delay(2_000L)
+            }
+        }
     }
 
     private fun handleWidgetAction(player: Player, action: String) {
@@ -149,14 +207,19 @@ class DowntifyPlaybackService : MediaSessionService() {
     }
 
     private suspend fun restoreQueueFromDisk(player: Player) {
-        val settings = SettingsStore(applicationContext)
-        val rootPath = settings.musicFolderPath.first() ?: return
-        val saved = settings.getSavedPlaybackState() ?: return
-        if (saved.queueSongIds.isEmpty()) return
-        val dao = DowntifyDatabase.getInstance(applicationContext).dao()
-        val songsById = dao.getSongsByIds(saved.queueSongIds).associateBy { it.id }
-        val restored = saved.queueSongIds.mapNotNull { songsById[it] }
-        if (restored.isEmpty()) return
+        val loaded = withContext(Dispatchers.IO) {
+            val settings = SettingsStore(applicationContext)
+            val rootPath = settings.musicFolderPath.first() ?: return@withContext null
+            val saved = settings.getSavedPlaybackState() ?: return@withContext null
+            if (saved.queueSongIds.isEmpty()) return@withContext null
+            val dao = DowntifyDatabase.getInstance(applicationContext).dao()
+            val songsById = dao.getSongsByIds(saved.queueSongIds).associateBy { it.id }
+            val restored = saved.queueSongIds.mapNotNull { songsById[it] }
+            if (restored.isEmpty()) return@withContext null
+            Triple(rootPath, saved, restored)
+        } ?: return
+
+        val (rootPath, saved, restored) = loaded
 
         val items = restored.map { song ->
             val extras = Bundle().apply {
@@ -195,6 +258,7 @@ class DowntifyPlaybackService : MediaSessionService() {
     }
 
     override fun onDestroy() {
+        widgetProgressJob?.cancel()
         serviceScope.cancel()
         mediaSession?.run {
             player.release()

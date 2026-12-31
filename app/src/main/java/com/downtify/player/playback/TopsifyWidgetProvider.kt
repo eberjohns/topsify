@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.widget.RemoteViews
 import com.downtify.player.R
@@ -24,7 +25,8 @@ class TopsifyWidgetProvider : AppWidgetProvider() {
                 title = lastTitle,
                 artist = lastArtist,
                 coverPath = lastCoverPath,
-                isPlaying = lastIsPlaying
+                isPlaying = lastIsPlaying,
+                progressPermille = lastProgressPermille
             )
             appWidgetManager.updateAppWidget(appWidgetId, views)
         }
@@ -36,37 +38,43 @@ class TopsifyWidgetProvider : AppWidgetProvider() {
         const val ACTION_PREV = "com.downtify.player.widget.PREV"
 
         @Volatile private var lastTitle: String = "Topsify"
-        @Volatile private var lastArtist: String = "Tap to open"
+        @Volatile private var lastArtist: String = "Tap Play to resume"
         @Volatile private var lastCoverPath: String? = null
         @Volatile private var lastIsPlaying: Boolean = false
+        @Volatile private var lastProgressPermille: Int = 0
 
         fun updateAllWidgets(
             context: Context,
             title: String,
             artist: String,
             coverPath: String?,
-            isPlaying: Boolean
+            isPlaying: Boolean,
+            progressPermille: Int = lastProgressPermille
         ) {
             lastTitle = title.ifBlank { "Topsify" }
-            lastArtist = artist.ifBlank { "Tap to open" }
+            lastArtist = artist.ifBlank { "Tap Play to resume" }
             lastCoverPath = coverPath
             lastIsPlaying = isPlaying
+            lastProgressPermille = progressPermille.coerceIn(0, 1000)
 
-            val manager = AppWidgetManager.getInstance(context)
-            val ids = manager.getAppWidgetIds(
-                ComponentName(context, TopsifyWidgetProvider::class.java)
-            )
-            if (ids.isEmpty()) return
+            runCatching {
+                val manager = AppWidgetManager.getInstance(context)
+                val ids = manager.getAppWidgetIds(
+                    ComponentName(context, TopsifyWidgetProvider::class.java)
+                )
+                if (ids.isEmpty()) return
 
-            val views = buildRemoteViews(
-                context = context,
-                title = lastTitle,
-                artist = lastArtist,
-                coverPath = lastCoverPath,
-                isPlaying = lastIsPlaying
-            )
-            for (id in ids) {
-                manager.updateAppWidget(id, views)
+                val views = buildRemoteViews(
+                    context = context,
+                    title = lastTitle,
+                    artist = lastArtist,
+                    coverPath = lastCoverPath,
+                    isPlaying = lastIsPlaying,
+                    progressPermille = lastProgressPermille
+                )
+                for (id in ids) {
+                    manager.updateAppWidget(id, views)
+                }
             }
         }
 
@@ -75,7 +83,8 @@ class TopsifyWidgetProvider : AppWidgetProvider() {
             title: String,
             artist: String,
             coverPath: String?,
-            isPlaying: Boolean
+            isPlaying: Boolean,
+            progressPermille: Int
         ): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_topsify)
             views.setTextViewText(R.id.widget_title, title)
@@ -84,13 +93,9 @@ class TopsifyWidgetProvider : AppWidgetProvider() {
                 R.id.widget_play_pause,
                 if (isPlaying) R.drawable.ic_widget_pause else R.drawable.ic_widget_play
             )
+            views.setProgressBar(R.id.widget_progress, 1000, progressPermille, false)
 
-            val bmp = coverPath?.let { path ->
-                runCatching {
-                    val opts = BitmapFactory.Options().apply { inSampleSize = 4 }
-                    BitmapFactory.decodeFile(path, opts)
-                }.getOrNull()
-            }
+            val bmp = decodeSmallCover(coverPath)
             if (bmp != null) {
                 views.setImageViewBitmap(R.id.widget_cover, bmp)
             } else {
@@ -124,6 +129,23 @@ class TopsifyWidgetProvider : AppWidgetProvider() {
             )
 
             return views
+        }
+
+        private fun decodeSmallCover(coverPath: String?): Bitmap? {
+            if (coverPath.isNullOrBlank()) return null
+            return runCatching {
+                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                BitmapFactory.decodeFile(coverPath, bounds)
+                var sample = 1
+                while (bounds.outWidth / sample > 256 || bounds.outHeight / sample > 256) {
+                    sample *= 2
+                }
+                val opts = BitmapFactory.Options().apply { inSampleSize = sample }
+                val decoded = BitmapFactory.decodeFile(coverPath, opts) ?: return@runCatching null
+                val scaled = Bitmap.createScaledBitmap(decoded, 128, 128, true)
+                if (scaled != decoded) decoded.recycle()
+                scaled
+            }.getOrNull()
         }
 
         private fun servicePendingIntent(context: Context, action: String, reqCode: Int): PendingIntent {

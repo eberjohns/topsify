@@ -12,6 +12,7 @@ from sync_music import (
     detect_phone_music_dir,
     is_device_connected,
     load_config,
+    run_adb,
     save_config,
     sync_library,
 )
@@ -63,7 +64,10 @@ class TopsifyHelperApp:
         tk.Label(folder_frame, text="Phone Folder (Destination)", fg=fg, bg=card, font=("Segoe UI", 10, "bold")).grid(row=2, column=0, sticky="w")
         dst_entry = tk.Entry(folder_frame, textvariable=self.dest_var, bg=entry_bg, fg=fg, insertbackground=fg, relief="flat", font=("Segoe UI", 10))
         dst_entry.grid(row=3, column=0, sticky="ew", pady=(4, 2), ipady=5)
-        tk.Button(folder_frame, text="Auto-Detect", command=lambda: self._auto_detect_dest(silent=False), bg="#282828", fg=fg, relief="flat", padx=10, pady=4).grid(row=3, column=1, padx=(8, 0), pady=(4, 2))
+        dst_btns = tk.Frame(folder_frame, bg=card)
+        dst_btns.grid(row=3, column=1, padx=(8, 0), pady=(4, 2))
+        tk.Button(dst_btns, text="Browse...", command=self._browse_dest, bg="#282828", fg=fg, relief="flat", padx=10, pady=4).pack(side="left")
+        tk.Button(dst_btns, text="Auto-Detect", command=lambda: self._auto_detect_dest(silent=False), bg="#282828", fg=fg, relief="flat", padx=10, pady=4).pack(side="left", padx=(6, 0))
 
         folder_frame.columnconfigure(0, weight=1)
 
@@ -159,6 +163,67 @@ class TopsifyHelperApp:
             cfg = load_config()
             cfg["source_dir"] = chosen
             save_config(cfg)
+
+    def _browse_dest(self) -> None:
+        if not is_device_connected():
+            messagebox.showwarning("Phone Not Connected", "Connect your phone via USB with USB debugging enabled.")
+            return
+
+        win = tk.Toplevel(self.root)
+        win.title("Browse Phone Folders")
+        win.geometry("460x420")
+        win.configure(bg="#121212")
+        win.transient(self.root)
+        win.grab_set()
+
+        start_path = self.dest_var.get().strip() or "/storage"
+        path_var = tk.StringVar(value=start_path)
+
+        tk.Label(win, textvariable=path_var, fg="#B3B3B3", bg="#121212", font=("Segoe UI", 9), anchor="w").pack(fill="x", padx=12, pady=(10, 4))
+
+        listbox = tk.Listbox(win, bg="#181818", fg="#FFFFFF", selectbackground="#1ED760", selectforeground="#000000", relief="flat", font=("Segoe UI", 10))
+        listbox.pack(fill="both", expand=True, padx=12, pady=4)
+
+        def load_dir(path: str) -> None:
+            path_var.set(path)
+            listbox.delete(0, "end")
+            res = run_adb(["shell", f'ls -1p "{path}" 2>/dev/null'], check=False)
+            dirs = sorted(ln.rstrip("/") for ln in res.stdout.splitlines() if ln.endswith("/"))
+            for d in dirs:
+                listbox.insert("end", d)
+
+        def go_up() -> None:
+            cur = path_var.get().rstrip("/")
+            if cur and cur != "/":
+                parent = cur.rsplit("/", 1)[0] or "/"
+                load_dir(parent)
+
+        def on_double_click(_event=None) -> None:
+            sel = listbox.curselection()
+            if not sel:
+                return
+            name = listbox.get(sel[0])
+            cur = path_var.get().rstrip("/")
+            load_dir(f"{cur}/{name}")
+
+        def select_current() -> None:
+            chosen = path_var.get().strip()
+            if chosen:
+                self.dest_var.set(chosen)
+                cfg = load_config()
+                cfg["phone_music_dir"] = chosen
+                save_config(cfg)
+            win.destroy()
+
+        listbox.bind("<Double-Button-1>", on_double_click)
+
+        btn_bar = tk.Frame(win, bg="#121212")
+        btn_bar.pack(fill="x", padx=12, pady=10)
+        tk.Button(btn_bar, text="Up (..)", command=go_up, bg="#282828", fg="#FFFFFF", relief="flat", padx=10, pady=5).pack(side="left")
+        tk.Button(btn_bar, text="Cancel", command=win.destroy, bg="#282828", fg="#FFFFFF", relief="flat", padx=10, pady=5).pack(side="right")
+        tk.Button(btn_bar, text="Use This Folder", command=select_current, bg="#1ED760", fg="#000000", font=("Segoe UI", 9, "bold"), relief="flat", padx=12, pady=5).pack(side="right", padx=(0, 8))
+
+        load_dir(start_path)
 
     def _auto_detect_dest(self, silent: bool = False) -> None:
         if not is_device_connected():
