@@ -167,10 +167,11 @@ fun PlaylistDetailScreen(
                         Text("Shuffle")
                     }
                     if (playlist?.source == PlaylistSource.M3U) {
-                        OutlinedButton(onClick = onCopyM3uClick) {
-                            Icon(Icons.Rounded.ContentCopy, contentDescription = null)
-                            Spacer(Modifier.width(4.dp))
-                            Text("Make a copy")
+                        IconButton(onClick = onCopyM3uClick) {
+                            Icon(
+                                imageVector = Icons.Rounded.ContentCopy,
+                                contentDescription = "Make a copy"
+                            )
                         }
                     }
                 }
