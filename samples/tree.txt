@@ -1,0 +1,3161 @@
+/mnt/c/Users/eber_johns/Music:
+.
+..
+.metadata
+3slow2
+A.R. Rahman
+Agam
+Ajay-Atul
+Alex Paul
+Ali Sethi
+Amaal Mallik
+Amit Trivedi
+Amrit Ramnath
+Anand Madhusoodhanan
+Anirudh Ravichander
+Arun Muraleedharan
+Asal Kolaar
+Badshah
+Berny-Ignatius
+Bhoomi Trivedi
+Boney M
+Chandana Dixit
+D. Imman
+Darshan Raval
+Daryl Silvius
+David Kushner
+Deepak Dev
+Denial
+Devi Sri Prasad
+Dhanush
+Dhibu Ninan Thomas
+Dhina
+Djo
+Durga Viswanath
+Elvis Presley
+Farizki
+Franco Simon
+G. Devarajan
+G. V. Prakash
+Gajendra Verma
+Ghost
+Glass Animals
+Gotye
+Gowry Lekshmi
+Harikrishna
+Harris Jayaraj
+Hesham Abdul Wahab
+Himesh Reshammiya
+Hiphop Tamizha
+Jakes Bejoy
+James Newton Howard
+Jasmine Sandlas
+Jassie Gift
+Javed Ali
+Jim
+Job Kurian
+John. P. Varkey
+Justin Prabhakaran
+K. J. Yesudas
+Kailas
+Kailasa
+Kailash Kher
+Kalabhavan Mani
+Kannur Rajan
+Kavita Krishnamurthy
+Keala Settle
+Krsna Solo
+Lady Gaga
+Lana Del Rey
+Lexz
+Loren Allred
+M. G. Radhakrishnan
+M. G. Sreekumar
+M. Jayachandran
+M. M. Keeravaani
+M. M. Kreem
+Madhur Sharma
+Madonna
+Majestic
+Mani Sharma
+Matthew Ifield
+Mecano
+Meet Bros Anjjan
+Mejo Joseph
+Mika Singh
+Mohan Sithara
+Na.Muthukumar
+Nakash Aziz
+Nusrat Fateh Ali Khan
+Ouseppachan
+Pawan Ch
+Piano Fantasia
+Playlists
+Pop Mage
+Pranavam Sasi
+Pritam
+RADWIMPS
+Rahat Fateh Ali Khan
+Rahul Raj
+Rahul Sipligunj
+Rajesh Murugesan
+Ram Miriyala
+Ram Sampath
+Ram Surendar
+Ranjith Govind
+Ravi
+Ravi Basrur
+Renuka Arun
+Ruth B
+S. P. Balasubrahmanyam
+Sachin-Jigar
+Sai Abhyankkar
+Sajid-Wajid
+Salim–Sulaiman
+Sanjay Leela Bhansali
+Santhosh Narayanan
+Saurav Srisan
+Sayan Bhattacharya
+Shaan Rahman
+Shabir Sulthan
+Shankar-Ehsaan-Loy
+Shilpa Rao
+Shirish Kunder
+Shreya Ghoshal
+Shyam
+Slawd
+Sohail Sen
+Sreejith Edavana
+Sunidhi Chauhan
+Suraj Tratak
+Suresh Peters
+Sushin Shyam
+Tanishk Bagchi
+Teya Dora
+Thalapathy Vijay
+Thaman S
+The Stranglers
+TommyMuzzic
+Tony Kakkar
+Vidya Vox
+Vidyasagar
+Vijay Antony
+Vinu Thomas
+Vishal Bhardwaj
+Vishal-Shekhar
+Vishnu Vijay
+Vivek - Mervin
+Yo Yo Honey Singh
+Yuvan Shankar Raja
+Zack Knight
+dark academia
+desktop.ini
+slō
+sped up + slowed
+yung kai
+
+/mnt/c/Users/eber_johns/Music/.metadata:
+.
+..
+ArtistData
+ArtistImage
+
+/mnt/c/Users/eber_johns/Music/.metadata/ArtistData:
+.
+..
+3slow2.json
+A.R. Rahman.json
+Agam.json
+Ajay-Atul.json
+Alex Paul.json
+Ali Sethi.json
+Amaal Mallik.json
+Amit Trivedi.json
+Amrit Ramnath.json
+Anand Madhusoodhanan.json
+Anirudh Ravichander.json
+Arun Muraleedharan.json
+Asal Kolaar.json
+Badshah.json
+Berny-Ignatius.json
+Bhoomi Trivedi.json
+Boney M.json
+Chandana Dixit.json
+D. Imman.json
+Darshan Raval.json
+Daryl Silvius.json
+David Kushner.json
+Deepak Dev.json
+Denial.json
+Devi Sri Prasad.json
+Dhanush.json
+Dhibu Ninan Thomas.json
+Dhina.json
+Djo.json
+Durga Viswanath.json
+Elvis Presley.json
+Farizki.json
+Franco Simon.json
+G. Devarajan.json
+G. V. Prakash.json
+Gajendra Verma.json
+Ghost.json
+Glass Animals.json
+Gotye.json
+Gowry Lekshmi.json
+Harikrishna.json
+Harris Jayaraj.json
+Hesham Abdul Wahab.json
+Himesh Reshammiya.json
+Hiphop Tamizha.json
+Jakes Bejoy.json
+James Newton Howard.json
+Jasmine Sandlas.json
+Jassie Gift.json
+Javed Ali.json
+Jim.json
+Job Kurian.json
+John. P. Varkey.json
+Justin Prabhakaran.json
+K. J. Yesudas.json
+Kailas.json
+Kailasa.json
+Kailash Kher.json
+Kalabhavan Mani.json
+Kannur Rajan.json
+Kavita Krishnamurthy.json
+Keala Settle.json
+Krsna Solo.json
+Lady Gaga.json
+Lana Del Rey.json
+Lexz.json
+Loren Allred.json
+M. G. Radhakrishnan.json
+M. G. Sreekumar.json
+M. Jayachandran.json
+M. M. Keeravaani.json
+M. M. Kreem.json
+Madhur Sharma.json
+Madonna.json
+Majestic.json
+Mani Sharma.json
+Matthew Ifield.json
+Mecano.json
+Meet Bros Anjjan.json
+Mejo Joseph.json
+Mika Singh.json
+Mohan Sithara.json
+Na.Muthukumar.json
+Nakash Aziz.json
+Nusrat Fateh Ali Khan.json
+Ouseppachan.json
+Pawan Ch.json
+Piano Fantasia.json
+Pop Mage.json
+Pranavam Sasi.json
+Pritam.json
+RADWIMPS.json
+Rahat Fateh Ali Khan.json
+Rahul Raj.json
+Rahul Sipligunj.json
+Rajesh Murugesan.json
+Ram Miriyala.json
+Ram Sampath.json
+Ram Surendar.json
+Ranjith Govind.json
+Ravi Basrur.json
+Ravi.json
+Renuka Arun.json
+Ruth B.json
+S. P. Balasubrahmanyam.json
+Sachin-Jigar.json
+Sai Abhyankkar.json
+Sajid-Wajid.json
+Salim–Sulaiman.json
+Sanjay Leela Bhansali.json
+Santhosh Narayanan.json
+Saurav Srisan.json
+Sayan Bhattacharya.json
+Shabir Sulthan.json
+Shankar-Ehsaan-Loy.json
+Shilpa Rao.json
+Shirish Kunder.json
+Shreya Ghoshal.json
+Shyam.json
+Slawd.json
+Sohail Sen.json
+Sreejith Edavana.json
+Sunidhi Chauhan.json
+Suraj Tratak.json
+Suresh Peters.json
+Sushin Shyam.json
+Tanishk Bagchi.json
+Teya Dora.json
+Thalapathy Vijay.json
+Thaman S.json
+The Stranglers.json
+TommyMuzzic.json
+Tony Kakkar.json
+Vidya Vox.json
+Vidyasagar.json
+Vijay Antony.json
+Vinu Thomas.json
+Vishal Bhardwaj.json
+Vishal-Shekhar.json
+Vishnu Vijay.json
+Vivek - Mervin.json
+Yo Yo Honey Singh.json
+Yuvan Shankar Raja.json
+Zack Knight.json
+dark academia.json
+slō.json
+sped up + slowed.json
+yung kai.json
+
+/mnt/c/Users/eber_johns/Music/.metadata/ArtistImage:
+.
+..
+3slow2.jpg
+A.R. Rahman.jpg
+Agam.jpg
+Ajay-Atul.jpg
+Alex Paul.jpg
+Ali Sethi.jpg
+Amaal Mallik.jpg
+Amit Trivedi.jpg
+Amrit Ramnath.jpg
+Anand Madhusoodhanan.jpg
+Anirudh Ravichander.jpg
+Arun Muraleedharan.jpg
+Asal Kolaar.jpg
+Badshah.jpg
+Berny-Ignatius.jpg
+Bhoomi Trivedi.jpg
+Boney M.jpg
+Chandana Dixit.jpg
+D. Imman.jpg
+Darshan Raval.jpg
+Daryl Silvius.jpg
+David Kushner.jpg
+Deepak Dev.jpg
+Denial.jpg
+Devi Sri Prasad.jpg
+Dhanush.jpg
+Dhibu Ninan Thomas.jpg
+Dhina.jpg
+Djo.jpg
+Durga Viswanath.jpg
+Elvis Presley.jpg
+Farizki.jpg
+Franco Simon.jpg
+G. Devarajan.jpg
+G. V. Prakash.jpg
+Gajendra Verma.jpg
+Ghost.jpg
+Glass Animals.jpg
+Gotye.jpg
+Gowry Lekshmi.jpg
+Harikrishna.jpg
+Harris Jayaraj.jpg
+Hesham Abdul Wahab.jpg
+Himesh Reshammiya.jpg
+Hiphop Tamizha.jpg
+Jakes Bejoy.jpg
+James Newton Howard.jpg
+Jasmine Sandlas.jpg
+Jassie Gift.jpg
+Javed Ali.jpg
+Jim.jpg
+Job Kurian.jpg
+John. P. Varkey.jpg
+Justin Prabhakaran.jpg
+K. J. Yesudas.jpg
+Kailas.jpg
+Kailasa.jpg
+Kailash Kher.jpg
+Kalabhavan Mani.jpg
+Kannur Rajan.jpg
+Kavita Krishnamurthy.jpg
+Keala Settle.jpg
+Krsna Solo.jpg
+Lady Gaga.jpg
+Lana Del Rey.jpg
+Lexz.jpg
+Loren Allred.jpg
+M. G. Radhakrishnan.jpg
+M. G. Sreekumar.jpg
+M. Jayachandran.jpg
+M. M. Keeravaani.jpg
+M. M. Kreem.jpg
+Madhur Sharma.jpg
+Madonna.jpg
+Majestic.jpg
+Mani Sharma.jpg
+Matthew Ifield.jpg
+Mecano.jpg
+Meet Bros Anjjan.jpg
+Mejo Joseph.jpg
+Mika Singh.jpg
+Mohan Sithara.jpg
+Na.Muthukumar.jpg
+Nakash Aziz.jpg
+Nusrat Fateh Ali Khan.jpg
+Ouseppachan.jpg
+Pawan Ch.jpg
+Piano Fantasia.jpg
+Pop Mage.jpg
+Pranavam Sasi.jpg
+Pritam.jpg
+RADWIMPS.jpg
+Rahat Fateh Ali Khan.jpg
+Rahul Raj.jpg
+Rahul Sipligunj.jpg
+Rajesh Murugesan.jpg
+Ram Miriyala.jpg
+Ram Sampath.jpg
+Ram Surendar.jpg
+Ranjith Govind.jpg
+Ravi Basrur.jpg
+Ravi.jpg
+Renuka Arun.jpg
+Ruth B.jpg
+S. P. Balasubrahmanyam.jpg
+Sachin-Jigar.jpg
+Sai Abhyankkar.jpg
+Sajid-Wajid.jpg
+Salim–Sulaiman.jpg
+Sanjay Leela Bhansali.jpg
+Santhosh Narayanan.jpg
+Saurav Srisan.jpg
+Sayan Bhattacharya.jpg
+Shabir Sulthan.jpg
+Shankar-Ehsaan-Loy.jpg
+Shilpa Rao.jpg
+Shirish Kunder.jpg
+Shreya Ghoshal.jpg
+Shyam.jpg
+Slawd.jpg
+Sohail Sen.jpg
+Sreejith Edavana.jpg
+Sunidhi Chauhan.jpg
+Suraj Tratak.jpg
+Suresh Peters.jpg
+Sushin Shyam.jpg
+Tanishk Bagchi.jpg
+Teya Dora.jpg
+Thalapathy Vijay.jpg
+Thaman S.jpg
+The Stranglers.jpg
+TommyMuzzic.jpg
+Tony Kakkar.jpg
+Vidya Vox.jpg
+Vidyasagar.jpg
+Vijay Antony.jpg
+Vinu Thomas.jpg
+Vishal Bhardwaj.jpg
+Vishal-Shekhar.jpg
+Vishnu Vijay.jpg
+Vivek - Mervin.jpg
+Yo Yo Honey Singh.jpg
+Yuvan Shankar Raja.jpg
+Zack Knight.jpg
+dark academia.jpg
+slō.jpg
+sped up + slowed.jpg
+yung kai.jpg
+
+/mnt/c/Users/eber_johns/Music/3slow2:
+.
+..
+Chemtrails over the Country Club (Slowed + Reverb) - You're in the Wind, I'm in the Water
+
+/mnt/c/Users/eber_johns/Music/3slow2/Chemtrails over the Country Club (Slowed + Reverb) - You're in the Wind, I'm in the Water:
+.
+..
+3slow2 - Chemtrails over the Country Club (Slowed + Reverb) - You're in the Wind, I'm in the Water.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/A.R. Rahman:
+.
+..
+Alaipayuthey
+Azhagiya Tamizh Magan (Original Motion Picture Soundtrack)
+Dil Se (Original Motion Picture Soundtrack)
+Ghajini
+Guru (Original Motion Picture Soundtrack)
+Hum Se Hai Muqabala - Kadalan (Original Motion Picture Soundtrack)
+Mimi (Original Motion Picture Soundtrack)
+Ponniyin Selvan Part - 1 (Original Motion Picture Soundtrack)
+Ponniyin Selvan Part - 2 (Original Motion Picture Soundtrack)
+Raanjhanaa (Original Motion Picture Soundtrack)
+Tere Ishk Mein
+
+/mnt/c/Users/eber_johns/Music/A.R. Rahman/Alaipayuthey:
+.
+..
+Kalyani Menon, Harini, Neyveli Ramalakshmi - Alai Payuthey.lrc
+Kalyani Menon, Harini, Neyveli Ramalakshmi - Alai Payuthey.mp3
+Sadhana Sargam, Srinivas - Snehidhane New Version.lrc
+Sadhana Sargam, Srinivas - Snehidhane New Version.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/A.R. Rahman/Azhagiya Tamizh Magan (Original Motion Picture Soundtrack):
+.
+..
+A.R. Rahman, Pa. Vijay, Benny Dayal, Arijit Singh, Dharshana - Maduraikku.lrc
+A.R. Rahman, Pa. Vijay, Benny Dayal, Arijit Singh, Dharshana - Maduraikku.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/A.R. Rahman/Dil Se (Original Motion Picture Soundtrack):
+.
+..
+Sukhwinder Singh, Sapna Awasthi - Chaiyya Chaiyya.lrc
+Sukhwinder Singh, Sapna Awasthi - Chaiyya Chaiyya.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/A.R. Rahman/Ghajini:
+.
+..
+A.R. Rahman, Javed Ali, Prasoon Joshi - Guzarish.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/A.R. Rahman/Guru (Original Motion Picture Soundtrack):
+.
+..
+A.R. Rahman, Chinmayi, Murtuza Khan, Qadir Khan - Tere Bina.lrc
+A.R. Rahman, Chinmayi, Murtuza Khan, Qadir Khan - Tere Bina.mp3
+A.R. Rahman, Shreya Ghoshal, Uday Mazumdar - Barso Re.lrc
+A.R. Rahman, Shreya Ghoshal, Uday Mazumdar - Barso Re.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/A.R. Rahman/Hum Se Hai Muqabala - Kadalan (Original Motion Picture Soundtrack):
+.
+..
+A.R. Rahman, Noel James, Shankar Mahadevan - Urvashi Urvashi.lrc
+A.R. Rahman, Noel James, Shankar Mahadevan - Urvashi Urvashi.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/A.R. Rahman/Mimi (Original Motion Picture Soundtrack):
+.
+..
+A.R. Rahman, Shreya Ghoshal - Param Sundari.lrc
+A.R. Rahman, Shreya Ghoshal - Param Sundari.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/A.R. Rahman/Ponniyin Selvan Part - 1 (Original Motion Picture Soundtrack):
+.
+..
+A.R. Rahman, Rakshita Suresh, Madrashe - Sol (From Ponniyin Selvan Part - 1).lrc
+A.R. Rahman, Rakshita Suresh, Madrashe - Sol (From Ponniyin Selvan Part - 1).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/A.R. Rahman/Ponniyin Selvan Part - 2 (Original Motion Picture Soundtrack):
+.
+..
+A.R. Rahman, Shankar Mahadevan, K. S. Chithra, Harini - Veera Raja Veera.lrc
+A.R. Rahman, Shankar Mahadevan, K. S. Chithra, Harini - Veera Raja Veera.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/A.R. Rahman/Raanjhanaa (Original Motion Picture Soundtrack):
+.
+..
+A.R. Rahman, Jaswinder Singh, Shiraz Uppal - Raanjhanaa (From Raanjhanaa).lrc
+A.R. Rahman, Jaswinder Singh, Shiraz Uppal - Raanjhanaa (From Raanjhanaa).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/A.R. Rahman/Tere Ishk Mein:
+.
+..
+A.R. Rahman, Irshad Kamil - Deewaana Deewaana.lrc
+A.R. Rahman, Irshad Kamil - Deewaana Deewaana.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Agam:
+.
+..
+Walk of the Bride - Sita Kalyana Vaibhogame
+
+/mnt/c/Users/eber_johns/Music/Agam/Walk of the Bride - Sita Kalyana Vaibhogame:
+.
+..
+Agam, Harish Sivaramakrishnan, Swamy Seetharaman, TPK - Walk of the Bride - Sita Kalyana Vaibhogame.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Ajay-Atul:
+.
+..
+Agneepath (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Ajay-Atul/Agneepath (Original Motion Picture Soundtrack):
+.
+..
+Ajay-Atul, Shreya Ghoshal - Chikni Chameli.lrc
+Ajay-Atul, Shreya Ghoshal - Chikni Chameli.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Alex Paul:
+.
+..
+Cobra (Original Motion Picture Soundtrack)
+Hallo (Original Motion Picture Soundtrack)
+In Ghost House Inn (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Alex Paul/Cobra (Original Motion Picture Soundtrack):
+.
+..
+Alex Paul, Lalu Alex, Kalabhavan Navas, Ramesh Babu, Santhosh Varma - Ente Nenchinullile.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Alex Paul/Hallo (Original Motion Picture Soundtrack):
+.
+..
+Alex Paul, Afsal, Manjari, Sangeeta Prabhu, Vayalar Sarath Chandra Varma - Mazhavillin.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Alex Paul/In Ghost House Inn (Original Motion Picture Soundtrack):
+.
+..
+Jassie Gift, Anitha Karthikeyan - Ole Ole.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Ali Sethi:
+.
+..
+Pasoori
+
+/mnt/c/Users/eber_johns/Music/Ali Sethi/Pasoori:
+.
+..
+Ali Sethi, Shae Gill - Pasoori.lrc
+Ali Sethi, Shae Gill - Pasoori.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Amaal Mallik:
+.
+..
+Roy
+
+/mnt/c/Users/eber_johns/Music/Amaal Mallik/Roy:
+.
+..
+Meet Bros Anjjan, Kanika Kapoor, Kumaar - Chittiyaan Kalaiyaan.lrc
+Meet Bros Anjjan, Kanika Kapoor, Kumaar - Chittiyaan Kalaiyaan.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Amit Trivedi:
+.
+..
+Big Brother (Original Motion Picture Soundtrack)
+Lootera
+Mission Mangal (Original Motion Picture Soundtrack)
+Queen
+
+/mnt/c/Users/eber_johns/Music/Amit Trivedi/Big Brother (Original Motion Picture Soundtrack):
+.
+..
+Amit Trivedi, Gowry Lekshmi - Kando Kando.lrc
+Amit Trivedi, Gowry Lekshmi - Kando Kando.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Amit Trivedi/Lootera:
+.
+..
+Swanand Kirkire, Amitabh Bhattacharya, Amit Trivedi - Monta Re.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Amit Trivedi/Mission Mangal (Original Motion Picture Soundtrack):
+.
+..
+
+/mnt/c/Users/eber_johns/Music/Amit Trivedi/Queen:
+.
+..
+Labh Janjua, Sonu Kakkar, Neha Kakkar - London Thumakda.lrc
+Labh Janjua, Sonu Kakkar, Neha Kakkar - London Thumakda.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Amrit Ramnath:
+.
+..
+Madhu Pakaroo (From Varshangalkku Shesham)
+
+/mnt/c/Users/eber_johns/Music/Amrit Ramnath/Madhu Pakaroo (From Varshangalkku Shesham):
+.
+..
+Amrit Ramnath, Vineeth Sreenivasan, Devu Khan Manganiyar - Madhu Pakaroo - From Varshangalkku Shesham.lrc
+Amrit Ramnath, Vineeth Sreenivasan, Devu Khan Manganiyar - Madhu Pakaroo - From Varshangalkku Shesham.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Anand Madhusoodhanan:
+.
+..
+Pa Va (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Anand Madhusoodhanan/Pa Va (Original Motion Picture Soundtrack):
+.
+..
+P. Jayachandran - Podimeesha.lrc
+P. Jayachandran - Podimeesha.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Anirudh Ravichander:
+.
+..
+Arabic Kuthu - Halamithi Habibo (From Beast)
+Best of Anirudh Ravichander (Tamil)
+Jailer (Original Motion Picture Soundtrack)
+Kaththi (Original Motion Picture Soundtrack)
+Maari (Original Motion Picture Soundtrack)
+Petta (Original Motion Picture Soundtrack)
+Rockstar Anirudh Special
+Sodakku (From Thaanaa Serndha Koottam)
+Thiruchitrambalam (Original Motion Picture Soundtrack)
+Vedalam (Original Motion Picture Soundtrack)
+Why This Kolaveri Di (The Soup of Love)
+
+/mnt/c/Users/eber_johns/Music/Anirudh Ravichander/Arabic Kuthu - Halamithi Habibo (From Beast):
+.
+..
+Anirudh Ravichander, Jonita Gandhi - Arabic Kuthu - Halamithi Habibo (From Beast).lrc
+Anirudh Ravichander, Jonita Gandhi - Arabic Kuthu - Halamithi Habibo (From Beast).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Anirudh Ravichander/Best of Anirudh Ravichander (Tamil):
+.
+..
+Anirudh Ravichander, Vignesh Shivan - Dharala Prabhu Title Track (From Dharala Prabhu).lrc
+Anirudh Ravichander, Vignesh Shivan - Dharala Prabhu Title Track (From Dharala Prabhu).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Anirudh Ravichander/Jailer (Original Motion Picture Soundtrack):
+.
+..
+Vishal Mishra, Anirudh Ravichander, Vignesh Shivan - Rathamaarey.lrc
+Vishal Mishra, Anirudh Ravichander, Vignesh Shivan - Rathamaarey.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Anirudh Ravichander/Kaththi (Original Motion Picture Soundtrack):
+.
+..
+Anirudh Ravichander, Sunidhi Chauhan, Thalapathy Vijay, Madhan Karky - Selfie Pulla.lrc
+Anirudh Ravichander, Sunidhi Chauhan, Thalapathy Vijay, Madhan Karky - Selfie Pulla.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Anirudh Ravichander/Maari (Original Motion Picture Soundtrack):
+.
+..
+Anirudh Ravichander, Dhanush - Maari Thara Local - Here Comes Maari.lrc
+Anirudh Ravichander, Dhanush - Maari Thara Local - Here Comes Maari.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Anirudh Ravichander/Petta (Original Motion Picture Soundtrack):
+.
+..
+Anirudh Ravichander, S. P. Balasubrahmanyam, Vivek - Marana Mass - From Petta.lrc
+Anirudh Ravichander, S. P. Balasubrahmanyam, Vivek - Marana Mass - From Petta.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Anirudh Ravichander/Rockstar Anirudh Special:
+.
+..
+Anirudh Ravichander, Vignesh Shivan - Thangamey.lrc
+Anirudh Ravichander, Vignesh Shivan - Thangamey.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Anirudh Ravichander/Sodakku (From Thaanaa Serndha Koottam):
+.
+..
+Anirudh Ravichander, Anthony Daasan - Sodakku (From Thaanaa Serndha Koottam).lrc
+Anirudh Ravichander, Anthony Daasan - Sodakku (From Thaanaa Serndha Koottam).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Anirudh Ravichander/Thiruchitrambalam (Original Motion Picture Soundtrack):
+.
+..
+Dhanush, Anirudh Ravichander - Megham Karukatha.lrc
+Dhanush, Anirudh Ravichander - Megham Karukatha.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Anirudh Ravichander/Vedalam (Original Motion Picture Soundtrack):
+.
+..
+Anirudh Ravichander, Badshah, G. Rokesh - Aaluma Doluma.lrc
+Anirudh Ravichander, Badshah, G. Rokesh - Aaluma Doluma.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Anirudh Ravichander/Why This Kolaveri Di (The Soup of Love):
+.
+..
+Anirudh Ravichander, Dhanush - Why This Kolaveri Di - The Soup of Love.lrc
+Anirudh Ravichander, Dhanush - Why This Kolaveri Di - The Soup of Love.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Arun Muraleedharan:
+.
+..
+Anugraheethan Antony
+
+/mnt/c/Users/eber_johns/Music/Arun Muraleedharan/Anugraheethan Antony:
+.
+..
+K. S. Harisankar - Kamini.lrc
+K. S. Harisankar - Kamini.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Asal Kolaar:
+.
+..
+Jorthaale
+
+/mnt/c/Users/eber_johns/Music/Asal Kolaar/Jorthaale:
+.
+..
+Asal Kolaar, ofRO - Jorthaale.lrc
+Asal Kolaar, ofRO - Jorthaale.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Badshah:
+.
+..
+Baar Baar Dekho (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Badshah/Baar Baar Dekho (Original Motion Picture Soundtrack):
+.
+..
+Prem & Hardeep, Amar Arshi, Badshah, Neha Kakkar, Indeep Bakshi, Amrik Singh - Kala Chashma.lrc
+Prem & Hardeep, Amar Arshi, Badshah, Neha Kakkar, Indeep Bakshi, Amrik Singh - Kala Chashma.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Berny-Ignatius:
+.
+..
+Pulivaal Kalyanam (Original Motion Picture Soundtrack)
+Vettom (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Berny-Ignatius/Pulivaal Kalyanam (Original Motion Picture Soundtrack):
+.
+..
+Berny-Ignatius, P. Jayachandran, K. S. Chithra, Kaithapram - Aaruparanju.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Berny-Ignatius/Vettom (Original Motion Picture Soundtrack):
+.
+..
+Berny-Ignatius, M. G. Sreekumar, Sujatha, Beeyar Prasad - Oru Kaathilola.lrc
+Berny-Ignatius, M. G. Sreekumar, Sujatha, Beeyar Prasad - Oru Kaathilola.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Bhoomi Trivedi:
+.
+..
+Raees (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Bhoomi Trivedi/Raees (Original Motion Picture Soundtrack):
+.
+..
+Bhoomi Trivedi, Sukhwinder Singh, Karsan Sagathia - Udi Udi Jaye.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Boney M:
+.
+..
+Love For Sale
+
+/mnt/c/Users/eber_johns/Music/Boney M/Love For Sale:
+.
+..
+Boney M - Ma Baker.lrc
+Boney M - Ma Baker.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Chandana Dixit:
+.
+..
+Husn Hai Suhana (from Coolie No. 1)
+
+/mnt/c/Users/eber_johns/Music/Chandana Dixit/Husn Hai Suhana (from Coolie No. 1):
+.
+..
+Chandana Dixit, Abhijeet, Tanishk Bagchi, Anand-Milind - Husnn Hai Suhaana New (from Coolie No. 1).lrc
+Chandana Dixit, Abhijeet, Tanishk Bagchi, Anand-Milind - Husnn Hai Suhaana New (from Coolie No. 1).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/D. Imman:
+.
+..
+Jilla (Original Music Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/D. Imman/Jilla (Original Music Picture Soundtrack):
+.
+..
+Vijay, Shreya Ghoshal - Kandaangi Kandaangi.lrc
+Vijay, Shreya Ghoshal - Kandaangi Kandaangi.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Darshan Raval:
+.
+..
+Chogada (From Loveyatri)
+
+/mnt/c/Users/eber_johns/Music/Darshan Raval/Chogada (From Loveyatri):
+.
+..
+Darshan Raval, Asees Kaur, Lijo George-Dj Chetas - Chogada (From Loveyatri).lrc
+Darshan Raval, Asees Kaur, Lijo George-Dj Chetas - Chogada (From Loveyatri).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Daryl Silvius:
+.
+..
+Fairytale
+
+/mnt/c/Users/eber_johns/Music/Daryl Silvius/Fairytale:
+.
+..
+Daryl Silvius - Fairytale - Slowed + Reverb.lrc
+Daryl Silvius - Fairytale - Slowed + Reverb.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/David Kushner:
+.
+..
+Daylight (Reimagined)
+
+/mnt/c/Users/eber_johns/Music/David Kushner/Daylight (Reimagined):
+.
+..
+David Kushner - Daylight - Slowed + Reverb.lrc
+David Kushner - Daylight - Slowed + Reverb.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Deepak Dev:
+.
+..
+Adam Joan
+Avatharam
+Avatharam (Original Motion Picture Soundtrack)
+Ben Johnson (Original Motion Picture Soundtrack)
+Big Brother (Original Motion Picture Soundtrack)
+Christian Brothers (Original Motion Picture Soundtrack)
+Chronic Bachelor (Original Motion Picture Soundtrack)
+Lion (Original Motion Picture Soundtrack)
+Padmasree Bharath Dr. Saroj Kumar (Original Motion Picture Soundtrack)
+Puthiyamugham (Original Motion Picture Soundtrack)
+Raftaara (From Lucifer)
+Speed Track (Original Motion Picture Soundtrack)
+Tournament (Original Motion Picture Soundtrack)
+Udayananu Tharam (Original Motion Picture Soundtrack)
+Urumi (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Deepak Dev/Adam Joan:
+.
+..
+Karthik, Deepak Dev, B.K. Harinarayanan - Ee Kaattu.lrc
+Karthik, Deepak Dev, B.K. Harinarayanan - Ee Kaattu.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Deepak Dev/Avatharam:
+.
+..
+Shankar Mahadevan, Rimi Tomy - Konji Konji Chirichal.lrc
+Shankar Mahadevan, Rimi Tomy - Konji Konji Chirichal.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Deepak Dev/Avatharam (Original Motion Picture Soundtrack):
+.
+..
+Shankar Mahadevan, Rimi Tomy - Konji Konji Chirichal.lrc
+Shankar Mahadevan, Rimi Tomy - Konji Konji Chirichal.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Deepak Dev/Ben Johnson (Original Motion Picture Soundtrack):
+.
+..
+Kalabhavan Mani - Sona Sona.lrc
+Kalabhavan Mani - Sona Sona.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Deepak Dev/Big Brother (Original Motion Picture Soundtrack):
+.
+..
+Amit Trivedi, Gowry Lakshmi - Kando Kando.lrc
+Amit Trivedi, Gowry Lakshmi - Kando Kando.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Deepak Dev/Christian Brothers (Original Motion Picture Soundtrack):
+.
+..
+Shankar Mahadevan, Shweta Mohan - Sayyaave.lrc
+Shankar Mahadevan, Shweta Mohan - Sayyaave.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Deepak Dev/Chronic Bachelor (Original Motion Picture Soundtrack):
+.
+..
+Deepak Dev, Sujatha, Kaithapram - Silayil Ninnum.lrc
+Deepak Dev, Sujatha, Kaithapram - Silayil Ninnum.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Deepak Dev/Lion (Original Motion Picture Soundtrack):
+.
+..
+Deepak Dev, Udit Narayan, Shweta Mohan, Kaithapram - Sundaree Onnu Parayoo - Version, 1.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Deepak Dev/Padmasree Bharath Dr. Saroj Kumar (Original Motion Picture Soundtrack):
+.
+..
+Deepak Dev, Haricharan, Manjari, Kaithapram - Mozhikalum - Duet Version.lrc
+Deepak Dev, Haricharan, Manjari, Kaithapram - Mozhikalum - Duet Version.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Deepak Dev/Puthiyamugham (Original Motion Picture Soundtrack):
+.
+..
+Deepak Dev, Jassie Gift, Sindhuja Rajaram, Kaithapram - Thattum Muttum.lrc
+Deepak Dev, Jassie Gift, Sindhuja Rajaram, Kaithapram - Thattum Muttum.mp3
+Jassie Gift, Deepak Dev, Sindhuja Rajaram - Thattum Muttum.lrc
+Jassie Gift, Deepak Dev, Sindhuja Rajaram - Thattum Muttum.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Deepak Dev/Raftaara (From Lucifer):
+.
+..
+Deepak Dev, Jyotsna - Raftaara - From Lucifer.lrc
+Deepak Dev, Jyotsna - Raftaara - From Lucifer.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Deepak Dev/Speed Track (Original Motion Picture Soundtrack):
+.
+..
+Deepak Dev, Udit Narayan, Sujatha, Gireesh Puthenchery - Oru Kinnaragaanam.lrc
+Deepak Dev, Udit Narayan, Sujatha, Gireesh Puthenchery - Oru Kinnaragaanam.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Deepak Dev/Tournament (Original Motion Picture Soundtrack):
+.
+..
+Deepak Dev, Naresh Iyer, Megha, Vayalar Sarath Chandra Varma - Manassin Muriyude - Duet Version.lrc
+Deepak Dev, Naresh Iyer, Megha, Vayalar Sarath Chandra Varma - Manassin Muriyude - Duet Version.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Deepak Dev/Udayananu Tharam (Original Motion Picture Soundtrack):
+.
+..
+Deepak Dev, Karthik - Parayaathe Ariyaathe.mp3
+Deepak Dev, Vineeth Sreenivasan, Rimi Tomy - Karale Karalinte.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Deepak Dev/Urumi (Original Motion Picture Soundtrack):
+.
+..
+Job Kurian, Rita Thyagarajan - Aaranne Aaranne.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Denial:
+.
+..
+Lovely (Slowed & Reverb)
+
+/mnt/c/Users/eber_johns/Music/Denial/Lovely (Slowed & Reverb):
+.
+..
+Denial - Lovely - Slowed & Reverb.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Devi Sri Prasad:
+.
+..
+Aarya - 2 (Original Motion Picture Soundtrack)
+DJ
+Kanthaswamy (Original Motion Picture Soundtrack)
+Puli (Original Motion Picture Soundtrack)
+Singam (Original Motion Picture Soundtrack)
+Villu
+
+/mnt/c/Users/eber_johns/Music/Devi Sri Prasad/Aarya - 2 (Original Motion Picture Soundtrack):
+.
+..
+Devi Sri Prasad, Priya Hemesh, Chandra Bose - Ringa Ringa.lrc
+Devi Sri Prasad, Priya Hemesh, Chandra Bose - Ringa Ringa.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Devi Sri Prasad/DJ:
+.
+..
+Jaspreet Jasz, Rita Thyagarajan - Seeti Maar.lrc
+Jaspreet Jasz, Rita Thyagarajan - Seeti Maar.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Devi Sri Prasad/Kanthaswamy (Original Motion Picture Soundtrack):
+.
+..
+Devi Sri Prasad, Malathi, Viveka - En Peru Meenakumari.lrc
+Devi Sri Prasad, Malathi, Viveka - En Peru Meenakumari.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Devi Sri Prasad/Puli (Original Motion Picture Soundtrack):
+.
+..
+Devi Sri Prasad, Javed Ali, Pooja AV - Jingiliya.lrc
+Devi Sri Prasad, Javed Ali, Pooja AV - Jingiliya.mp3
+Devi Sri Prasad, Sooraj Santhosh, M.L.R. Karthikeyan, Chinmayi, Anitha Karthikeyan - Mannavanae Mannavanae.lrc
+Devi Sri Prasad, Sooraj Santhosh, M.L.R. Karthikeyan, Chinmayi, Anitha Karthikeyan - Mannavanae Mannavanae.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Devi Sri Prasad/Singam (Original Motion Picture Soundtrack):
+.
+..
+Devi Sri Prasad, Baba Sehgal, Priyadarshini, Viveka - Kadhal Vandhale.lrc
+Devi Sri Prasad, Baba Sehgal, Priyadarshini, Viveka - Kadhal Vandhale.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Devi Sri Prasad/Villu:
+.
+..
+Devi Sri Prasad - Daddy Mummy.lrc
+Devi Sri Prasad - Daddy Mummy.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Dhanush:
+.
+..
+Thaai Kelavi (From Thiruchitrambalam)
+
+/mnt/c/Users/eber_johns/Music/Dhanush/Thaai Kelavi (From Thiruchitrambalam):
+.
+..
+Dhanush, Anirudh Ravichander - Thaai Kelavi (From Thiruchitrambalam).lrc
+Dhanush, Anirudh Ravichander - Thaai Kelavi (From Thiruchitrambalam).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Dhibu Ninan Thomas:
+.
+..
+ARM (Original Motion Picture Soundtrack)
+Angu Vaana Konilu (From ARM)
+Kanaa (Original Motion Picture Soundtrack)
+Kiliye (From ARM)
+Maragatha Naanayam (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Dhibu Ninan Thomas/ARM (Original Motion Picture Soundtrack):
+.
+..
+Dhibu Ninan Thomas, Adithya K N, Adarsh P A - Bhairavan Pattu.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Dhibu Ninan Thomas/Angu Vaana Konilu (From ARM):
+.
+..
+Dhibu Ninan Thomas, Vaikom Vijayalakshmi, Manu Manjith - Angu Vaana Konilu - From ARM.lrc
+Dhibu Ninan Thomas, Vaikom Vijayalakshmi, Manu Manjith - Angu Vaana Konilu - From ARM.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Dhibu Ninan Thomas/Kanaa (Original Motion Picture Soundtrack):
+.
+..
+Dhibu Ninan Thomas, Anirudh Ravichander, Arunraja Kamaraj - Othaiyadi Pathayila.lrc
+Dhibu Ninan Thomas, Anirudh Ravichander, Arunraja Kamaraj - Othaiyadi Pathayila.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Dhibu Ninan Thomas/Kiliye (From ARM):
+.
+..
+Dhibu Ninan Thomas, K. S. Harisankar, Anila Rajeev - Kiliye - From ARM.lrc
+Dhibu Ninan Thomas, K. S. Harisankar, Anila Rajeev - Kiliye - From ARM.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Dhibu Ninan Thomas/Maragatha Naanayam (Original Motion Picture Soundtrack):
+.
+..
+Dhibu Ninan Thomas, Pradeep Kumar - Nee Kavithaigala.lrc
+Dhibu Ninan Thomas, Pradeep Kumar - Nee Kavithaigala.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Dhina:
+.
+..
+Thiruda Thirudi (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Dhina/Thiruda Thirudi (Original Motion Picture Soundtrack):
+.
+..
+Dhina, Shankar Mahadevan, Malathy - Manmatha Raasa.lrc
+Dhina, Shankar Mahadevan, Malathy - Manmatha Raasa.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Djo:
+.
+..
+DECIDE
+
+/mnt/c/Users/eber_johns/Music/Djo/DECIDE:
+.
+..
+Djo - End of Beginning.lrc
+Djo - End of Beginning.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Durga Viswanath:
+.
+..
+Kottikalasam
+
+/mnt/c/Users/eber_johns/Music/Durga Viswanath/Kottikalasam:
+.
+..
+Durga Viswanath - Ninnekkanan.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Elvis Presley:
+.
+..
+Blue Hawaii
+
+/mnt/c/Users/eber_johns/Music/Elvis Presley/Blue Hawaii:
+.
+..
+Elvis Presley - Can't Help Falling in Love.lrc
+Elvis Presley - Can't Help Falling in Love.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Farizki:
+.
+..
+Until I Found You - I Will Never Falling Love Until I Found Her
+
+/mnt/c/Users/eber_johns/Music/Farizki/Until I Found You - I Will Never Falling Love Until I Found Her:
+.
+..
+Farizki - Until I Found You (Slowed Reverb) - I Will Never Falling Love Until I Found Her.lrc
+Farizki - Until I Found You (Slowed Reverb) - I Will Never Falling Love Until I Found Her.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Franco Simon:
+.
+..
+Chembakame
+
+/mnt/c/Users/eber_johns/Music/Franco Simon/Chembakame:
+.
+..
+Franco Simon, Raju Raghavan, Shyam Dharman - Sundariye Vaa.lrc
+Franco Simon, Raju Raghavan, Shyam Dharman - Sundariye Vaa.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/G. Devarajan:
+.
+..
+Swamy Ayyappan
+
+/mnt/c/Users/eber_johns/Music/G. Devarajan/Swamy Ayyappan:
+.
+..
+K. J. Yesudas - Harivarasanam.lrc
+K. J. Yesudas - Harivarasanam.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/G. V. Prakash:
+.
+..
+Madharasapattinam (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/G. V. Prakash/Madharasapattinam (Original Motion Picture Soundtrack):
+.
+..
+G. V. Prakash, Roop Kumar Rathod, Harini, Andrea Jeremiah, Na.Muthukumar - Pookkal Pookkum.lrc
+G. V. Prakash, Roop Kumar Rathod, Harini, Andrea Jeremiah, Na.Muthukumar - Pookkal Pookkum.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Gajendra Verma:
+.
+..
+Table No. 21 (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Gajendra Verma/Table No. 21 (Original Motion Picture Soundtrack):
+.
+..
+Gajendra Verma - Mann Mera.lrc
+Gajendra Verma - Mann Mera.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Ghost:
+.
+..
+Mary On A Cross (slowed + reverb)
+
+/mnt/c/Users/eber_johns/Music/Ghost/Mary On A Cross (slowed + reverb):
+.
+..
+Ghost - Mary On A Cross - slowed + reverb.lrc
+Ghost - Mary On A Cross - slowed + reverb.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Glass Animals:
+.
+..
+Heat Waves (Expansion Pack)
+
+/mnt/c/Users/eber_johns/Music/Glass Animals/Heat Waves (Expansion Pack):
+.
+..
+Glass Animals - Heat Waves - Slowed.lrc
+Glass Animals - Heat Waves - Slowed.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Gotye:
+.
+..
+Making Mirrors
+
+/mnt/c/Users/eber_johns/Music/Gotye/Making Mirrors:
+.
+..
+Gotye, Kimbra - Somebody That I Used To Know.lrc
+Gotye, Kimbra - Somebody That I Used To Know.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Gowry Lekshmi:
+.
+..
+Godha (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Gowry Lekshmi/Godha (Original Motion Picture Soundtrack):
+.
+..
+Gowry Lekshmi - Aaro Nenjil.lrc
+Gowry Lekshmi - Aaro Nenjil.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Harikrishna:
+.
+..
+Porki
+
+/mnt/c/Users/eber_johns/Music/Harikrishna/Porki:
+.
+..
+V. Harikrishna, Harikrishna, V Nagendra Prasad - Sakatthagavle.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Harris Jayaraj:
+.
+..
+7 Aum Arivu (Original Motion Picture Soundtrack)
+Ayan
+Bheema (Original Motion Picture Soundtrack)
+Ghajini (Original Motion Picture Soundtrack)
+Vaaranam Aayiram (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Harris Jayaraj/7 Aum Arivu (Original Motion Picture Soundtrack):
+.
+..
+Harris Jayaraj, Karthik, Megha, Na.Muthukumar - Mun Andhi.lrc
+Harris Jayaraj, Karthik, Megha, Na.Muthukumar - Mun Andhi.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Harris Jayaraj/Ayan:
+.
+..
+Hariharan, Harris Jayaraj - Pala Pala.lrc
+Hariharan, Harris Jayaraj - Pala Pala.mp3
+Karthik, Prashanthini, Harris Jayaraj - Vizhi Moodi.lrc
+Karthik, Prashanthini, Harris Jayaraj - Vizhi Moodi.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Harris Jayaraj/Bheema (Original Motion Picture Soundtrack):
+.
+..
+Prasanna.R, Hariharan, Mahathi - Mudhal Mazhai.lrc
+Prasanna.R, Hariharan, Mahathi - Mudhal Mazhai.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Harris Jayaraj/Ghajini (Original Motion Picture Soundtrack):
+.
+..
+Karthik - Oru Maalai.lrc
+Karthik - Oru Maalai.mp3
+Sriram Parthasarathy, Bombay Jayashri - Suttum Vizhi.lrc
+Sriram Parthasarathy, Bombay Jayashri - Suttum Vizhi.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Harris Jayaraj/Vaaranam Aayiram (Original Motion Picture Soundtrack):
+.
+..
+Harris Jayaraj, Benny Dayal, Na.Muthukumar, Naresh Iyer, Solar Sai - Yethi Yethi.lrc
+Harris Jayaraj, Benny Dayal, Na.Muthukumar, Naresh Iyer, Solar Sai - Yethi Yethi.mp3
+Harris Jayaraj, Hariharan, Devan Ekambaram, VV Prassanna, Thamarai - Nenjukkul Peidhidum.lrc
+Harris Jayaraj, Hariharan, Devan Ekambaram, VV Prassanna, Thamarai - Nenjukkul Peidhidum.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Hesham Abdul Wahab:
+.
+..
+Aradhya (From Kushi) (Telugu)
+
+/mnt/c/Users/eber_johns/Music/Hesham Abdul Wahab/Aradhya (From Kushi) (Telugu):
+.
+..
+Hesham Abdul Wahab, Chinmayi - Aradhya (From Kushi) (Telugu).lrc
+Hesham Abdul Wahab, Chinmayi - Aradhya (From Kushi) (Telugu).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Himesh Reshammiya:
+.
+..
+Bodyguard
+Kick
+
+/mnt/c/Users/eber_johns/Music/Himesh Reshammiya/Bodyguard:
+.
+..
+Rahat Fateh Ali Khan, Shreya Ghoshal - Teri Meri.lrc
+Rahat Fateh Ali Khan, Shreya Ghoshal - Teri Meri.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Himesh Reshammiya/Kick:
+.
+..
+Mika Singh, Palak Muchhal, Himesh Reshammiya, Kumaar, Shabbir Ahmed - Jumme Ki Raat.lrc
+Mika Singh, Palak Muchhal, Himesh Reshammiya, Kumaar, Shabbir Ahmed - Jumme Ki Raat.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Hiphop Tamizha:
+.
+..
+Natpe Thunai (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Hiphop Tamizha/Natpe Thunai (Original Motion Picture Soundtrack):
+.
+..
+Hiphop Tamizha, Gana Balachanda, Gana Ulagam Dharani, Arivu - Single Pasanga.lrc
+Hiphop Tamizha, Gana Balachanda, Gana Ulagam Dharani, Arivu - Single Pasanga.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Jakes Bejoy:
+.
+..
+Kaattuchembakam (From Pallichattambi)
+Minnalvala (From Narivetta)
+Pala Palli (From Kaduva)
+
+/mnt/c/Users/eber_johns/Music/Jakes Bejoy/Kaattuchembakam (From Pallichattambi):
+.
+..
+Jakes Bejoy, Vishal Mishra, Aavani Malhar, Kaithapram - Kaattuchembakam (From Pallichattambi).lrc
+Jakes Bejoy, Vishal Mishra, Aavani Malhar, Kaithapram - Kaattuchembakam (From Pallichattambi).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Jakes Bejoy/Minnalvala (From Narivetta):
+.
+..
+Jakes Bejoy, Sid Sriram, Sithara Krishnakumar, Kaithapram - Minnalvala (From Narivetta).lrc
+Jakes Bejoy, Sid Sriram, Sithara Krishnakumar, Kaithapram - Minnalvala (From Narivetta).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Jakes Bejoy/Pala Palli (From Kaduva):
+.
+..
+Jakes Bejoy, Athul Narukara - Pala Palli - From Kaduva.lrc
+Jakes Bejoy, Athul Narukara - Pala Palli - From Kaduva.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/James Newton Howard:
+.
+..
+The Hunger Games Mockingjay Pt. 1 (Original Motion Picture Score)
+
+/mnt/c/Users/eber_johns/Music/James Newton Howard/The Hunger Games Mockingjay Pt. 1 (Original Motion Picture Score):
+.
+..
+James Newton Howard, Jennifer Lawrence - The Hanging Tree - From The Hunger Games Mockingjay Soundtrack.lrc
+James Newton Howard, Jennifer Lawrence - The Hanging Tree - From The Hunger Games Mockingjay Soundtrack.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Jasmine Sandlas:
+.
+..
+Illegal Weapon 2.0 (From Street Dancer 3D)
+
+/mnt/c/Users/eber_johns/Music/Jasmine Sandlas/Illegal Weapon 2.0 (From Street Dancer 3D):
+.
+..
+Jasmine Sandlas, Garry Sandhu, Tanishk Bagchi, Intense - Illegal Weapon 2.0 (From Street Dancer 3D).lrc
+Jasmine Sandlas, Garry Sandhu, Tanishk Bagchi, Intense - Illegal Weapon 2.0 (From Street Dancer 3D).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Jassie Gift:
+.
+..
+4 The People (Original Motion Picture Soundtrack)
+Rain Rain Come Again (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Jassie Gift/4 The People (Original Motion Picture Soundtrack):
+.
+..
+Jassie Gift, Kaithapram, Raju George - Lajjavathiye.lrc
+Jassie Gift, Kaithapram, Raju George - Lajjavathiye.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Jassie Gift/Rain Rain Come Again (Original Motion Picture Soundtrack):
+.
+..
+Jassie Gift, Jyotsna Radhakrishnan, Karthika, Kaithapram - Themma Themma Themmadikkatte - Version, 01.lrc
+Jassie Gift, Jyotsna Radhakrishnan, Karthika, Kaithapram - Themma Themma Themmadikkatte - Version, 01.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Javed Ali:
+.
+..
+Robo (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Javed Ali/Robo (Original Motion Picture Soundtrack):
+.
+..
+Javed Ali, Chinmayi, Bhuvana Chandra, A.R. Rahman - Kilimanjaro Bhala.lrc
+Javed Ali, Chinmayi, Bhuvana Chandra, A.R. Rahman - Kilimanjaro Bhala.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Jim:
+.
+..
+Oppam (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Jim/Oppam (Original Motion Picture Soundtrack):
+.
+..
+Jim, Biby, Eldhose, Justin, M. G. Sreekumar, Dr.Madhu Vasudevan - Chinnamma Adi.lrc
+Jim, Biby, Eldhose, Justin, M. G. Sreekumar, Dr.Madhu Vasudevan - Chinnamma Adi.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Job Kurian:
+.
+..
+Padayatra (Live)
+
+/mnt/c/Users/eber_johns/Music/Job Kurian/Padayatra (Live):
+.
+..
+Job Kurian - Padayatra - Live.lrc
+Job Kurian - Padayatra - Live.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/John. P. Varkey:
+.
+..
+Kammatipaadam
+
+/mnt/c/Users/eber_johns/Music/John. P. Varkey/Kammatipaadam:
+.
+..
+John. P. Varkey, Anoop Mohandas, Anwar Ali - Para Para.lrc
+John. P. Varkey, Anoop Mohandas, Anwar Ali - Para Para.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Justin Prabhakaran:
+.
+..
+Dear Comrade [MALAYALAM]
+
+/mnt/c/Users/eber_johns/Music/Justin Prabhakaran/Dear Comrade [MALAYALAM]:
+.
+..
+Sid Sriram, Aishwarya Ravichandran, Justin Prabhakaran, Joe Paul - Madhu Pole.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/K. J. Yesudas:
+.
+..
+Aaro Nee Aaro (From Urumi)
+
+/mnt/c/Users/eber_johns/Music/K. J. Yesudas/Aaro Nee Aaro (From Urumi):
+.
+..
+Shweta Mohan, K. J. Yesudas, Deepak Dev, Kaithapram - Aaro Nee Aaro (From Urumi).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Kailas:
+.
+..
+Nee Himamazhayayi (From Edakkad Battalion 06)
+
+/mnt/c/Users/eber_johns/Music/Kailas/Nee Himamazhayayi (From Edakkad Battalion 06):
+.
+..
+Kailas, B.K. Harinarayanan, K. S. Harisankar, Nithya Mammen - Nee Himamazhayayi - From Edakkad Battalion 06.lrc
+Kailas, B.K. Harinarayanan, K. S. Harisankar, Nithya Mammen - Nee Himamazhayayi - From Edakkad Battalion 06.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Kailasa:
+.
+..
+Jhoomo Re
+Kailasa
+
+/mnt/c/Users/eber_johns/Music/Kailasa/Jhoomo Re:
+.
+..
+Kailash Kher, Paresh Kamath, Naresh Kamath - Saiyyan.lrc
+Kailash Kher, Paresh Kamath, Naresh Kamath - Saiyyan.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Kailasa/Kailasa:
+.
+..
+Kailash Kher, Paresh Kamath, Naresh Kamath - Teri Deewani.lrc
+Kailash Kher, Paresh Kamath, Naresh Kamath - Teri Deewani.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Kailash Kher:
+.
+..
+Rediscovered Gems Kailash Kher
+
+/mnt/c/Users/eber_johns/Music/Kailash Kher/Rediscovered Gems Kailash Kher:
+.
+..
+Kailash Kher, Paresh Kamath, Naresh Kamath - Piya Ghar Aavenge.lrc
+Kailash Kher, Paresh Kamath, Naresh Kamath - Piya Ghar Aavenge.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Kalabhavan Mani:
+.
+..
+Kanninum Kannadikkum (Original Motion Picture Soundtrack)
+Paadaan Kothicha Paattukal
+
+/mnt/c/Users/eber_johns/Music/Kalabhavan Mani/Kanninum Kannadikkum (Original Motion Picture Soundtrack):
+.
+..
+Kalabhavan Mani - Marikolunthe Manakkanathenthe.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Kalabhavan Mani/Paadaan Kothicha Paattukal:
+.
+..
+Kalabhavan Mani - Mele Padinharu.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Kannur Rajan:
+.
+..
+Chithram (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Kannur Rajan/Chithram (Original Motion Picture Soundtrack):
+.
+..
+Kannur Rajan, M. G. Sreekumar, Shibu Chakravarthy - Eeranmegham.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Kavita Krishnamurthy:
+.
+..
+Devdas (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Kavita Krishnamurthy/Devdas (Original Motion Picture Soundtrack):
+.
+..
+Kavita Krishnamurthy, Shreya Ghoshal, KK - Dola Re Dola - From Devdas.lrc
+Kavita Krishnamurthy, Shreya Ghoshal, KK - Dola Re Dola - From Devdas.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Keala Settle:
+.
+..
+The Greatest Showman (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Keala Settle/The Greatest Showman (Original Motion Picture Soundtrack):
+.
+..
+Keala Settle, The Greatest Showman Ensemble - This Is Me.lrc
+Keala Settle, The Greatest Showman Ensemble - This Is Me.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Krsna Solo:
+.
+..
+Tanu Weds Manu
+
+/mnt/c/Users/eber_johns/Music/Krsna Solo/Tanu Weds Manu:
+.
+..
+Lehmber Hussainpuri, Krsna Solo, Raj Shekhar - Sadi Gali.lrc
+Lehmber Hussainpuri, Krsna Solo, Raj Shekhar - Sadi Gali.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Lady Gaga:
+.
+..
+Die With A Smile
+
+/mnt/c/Users/eber_johns/Music/Lady Gaga/Die With A Smile:
+.
+..
+Lady Gaga, Bruno Mars - Die With A Smile.lrc
+Lady Gaga, Bruno Mars - Die With A Smile.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Lana Del Rey:
+.
+..
+Born To Die - The Paradise Edition
+Young And Beautiful
+
+/mnt/c/Users/eber_johns/Music/Lana Del Rey/Born To Die - The Paradise Edition:
+.
+..
+Lana Del Rey - Summertime Sadness.lrc
+Lana Del Rey - Summertime Sadness.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Lana Del Rey/Young And Beautiful:
+.
+..
+Lana Del Rey - Young And Beautiful.lrc
+Lana Del Rey - Young And Beautiful.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Lexz:
+.
+..
+I Wanna Be Yours (Slowed)
+Love Story (Slowed & Reverb)
+
+/mnt/c/Users/eber_johns/Music/Lexz/I Wanna Be Yours (Slowed):
+.
+..
+Lexz, ciaffa - I Wanna Be Yours - Slowed.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Lexz/Love Story (Slowed & Reverb):
+.
+..
+Lexz - Love Story - Slowed & Reverb.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Loren Allred:
+.
+..
+The Greatest Showman (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Loren Allred/The Greatest Showman (Original Motion Picture Soundtrack):
+.
+..
+Loren Allred - Never Enough.lrc
+Loren Allred - Never Enough.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/M. G. Radhakrishnan:
+.
+..
+Manichitrathazhu (Original Motion Picture Soundtrack)
+Mithunam (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/M. G. Radhakrishnan/Manichitrathazhu (Original Motion Picture Soundtrack):
+.
+..
+K. J. Yesudas, K. S. Chithra - Oru Murai Vanthu Paarthaaya Duet.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/M. G. Radhakrishnan/Mithunam (Original Motion Picture Soundtrack):
+.
+..
+M. G. Radhakrishnan, M. G. Sreekumar, O. N. V. Kurup - Allimalar Kaavil.lrc
+M. G. Radhakrishnan, M. G. Sreekumar, O. N. V. Kurup - Allimalar Kaavil.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/M. G. Sreekumar:
+.
+..
+Vettom
+
+/mnt/c/Users/eber_johns/Music/M. G. Sreekumar/Vettom:
+.
+..
+M. G. Sreekumar, Sujatha - Oru Kaathilola.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/M. Jayachandran:
+.
+..
+Athbhutha Dweepu (Original Motion Picture Soundtrack)
+Cousins (Original Motion Picture Soundtrack)
+Nammal Thammil
+Paarthan Kanda Paralogam (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/M. Jayachandran/Athbhutha Dweepu (Original Motion Picture Soundtrack):
+.
+..
+M. Jayachandran, Alex, Kaithapram - Chakkaramaavinte - Version, 1.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/M. Jayachandran/Cousins (Original Motion Picture Soundtrack):
+.
+..
+Haricharan, Chinmayi - Neeyen Vennila.lrc
+Haricharan, Chinmayi - Neeyen Vennila.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/M. Jayachandran/Nammal Thammil:
+.
+..
+Sujatha, K. J. Yesudas - Junile Nilamazhayil (From Nammal Thammil).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/M. Jayachandran/Paarthan Kanda Paralogam (Original Motion Picture Soundtrack):
+.
+..
+Jassie Gift - Gokulapaala.lrc
+Jassie Gift - Gokulapaala.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/M. M. Keeravaani:
+.
+..
+Dheera (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/M. M. Keeravaani/Dheera (Original Motion Picture Soundtrack):
+.
+..
+M. M. Keeravaani, Sudeep Kumar, Manjari, Sudamsu - Dheera Dheera.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/M. M. Kreem:
+.
+..
+Baahubali - The Beginning (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/M. M. Kreem/Baahubali - The Beginning (Original Motion Picture Soundtrack):
+.
+..
+Divya Kumar, Manoj Muntashir, Neeti Mohan - Manohari.lrc
+Divya Kumar, Manoj Muntashir, Neeti Mohan - Manohari.mp3
+Kailash Kher, Manoj Muntashir, Mounima - Kaun Hain Voh.lrc
+Kailash Kher, Manoj Muntashir, Mounima - Kaun Hain Voh.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Madhur Sharma:
+.
+..
+Andaaz e Karam
+
+/mnt/c/Users/eber_johns/Music/Madhur Sharma/Andaaz e Karam:
+.
+..
+Madhur Sharma, Moin, ER - Andaaz e Karam.lrc
+Madhur Sharma, Moin, ER - Andaaz e Karam.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Madonna:
+.
+..
+Deadpool & Wolverine Madonna's Like a Prayer EP
+
+/mnt/c/Users/eber_johns/Music/Madonna/Deadpool & Wolverine Madonna's Like a Prayer EP:
+.
+..
+I'll Take You There Choir - Like a Prayer - Choir Version From “Deadpool & Wolverine”.lrc
+I'll Take You There Choir - Like a Prayer - Choir Version From “Deadpool & Wolverine”.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Majestic:
+.
+..
+Rasputin
+
+/mnt/c/Users/eber_johns/Music/Majestic/Rasputin:
+.
+..
+Majestic, Boney M - Rasputin.lrc
+Majestic, Boney M - Rasputin.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Mani Sharma:
+.
+..
+Suraa (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Mani Sharma/Suraa (Original Motion Picture Soundtrack):
+.
+..
+Mani Sharma, Hemachandra Vedala, Saindhavi, Na.Muthukumar - Thanjavoor Jilla Kaari.lrc
+Mani Sharma, Hemachandra Vedala, Saindhavi, Na.Muthukumar - Thanjavoor Jilla Kaari.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Matthew Ifield:
+.
+..
+I’ll Be Home For Christmas I Think They Call This Love (Cover)
+
+/mnt/c/Users/eber_johns/Music/Matthew Ifield/I’ll Be Home For Christmas I Think They Call This Love (Cover):
+.
+..
+Matthew Ifield - I Think They Call This Love - Cover.lrc
+Matthew Ifield - I Think They Call This Love - Cover.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Mecano:
+.
+..
+Entre el Cielo y el Suelo (Bonus Tracks Edition)
+
+/mnt/c/Users/eber_johns/Music/Mecano/Entre el Cielo y el Suelo (Bonus Tracks Edition):
+.
+..
+Mecano - Hijo de la Luna.lrc
+Mecano - Hijo de la Luna.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Meet Bros Anjjan:
+.
+..
+Ragini Mms 2
+
+/mnt/c/Users/eber_johns/Music/Meet Bros Anjjan/Ragini Mms 2:
+.
+..
+Meet Bros Anjjan, Kanika Kapoor - Baby Doll.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Mejo Joseph:
+.
+..
+Note Book (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Mejo Joseph/Note Book (Original Motion Picture Soundtrack):
+.
+..
+Vineeth Sreenivasan, Jyotsna - Hridhayavum.lrc
+Vineeth Sreenivasan, Jyotsna - Hridhayavum.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Mika Singh:
+.
+..
+Hawa Hawa (From Mubarakan)
+
+/mnt/c/Users/eber_johns/Music/Mika Singh/Hawa Hawa (From Mubarakan):
+.
+..
+Mika Singh, Prakriti Kakar, Gourov-Roshin - Hawa Hawa.lrc
+Mika Singh, Prakriti Kakar, Gourov-Roshin - Hawa Hawa.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Mohan Sithara:
+.
+..
+Kaazcha (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Mohan Sithara/Kaazcha (Original Motion Picture Soundtrack):
+.
+..
+Mohan Sithara, Madhu Balakrishnan, Kalabhavan Mani, Kaithapram - Kuttanadan.lrc
+Mohan Sithara, Madhu Balakrishnan, Kalabhavan Mani, Kaithapram - Kuttanadan.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Na.Muthukumar:
+.
+..
+Sivaji
+
+/mnt/c/Users/eber_johns/Music/Na.Muthukumar/Sivaji:
+.
+..
+S. P. Balasubrahmanyam, Benny - Balleilakka.lrc
+S. P. Balasubrahmanyam, Benny - Balleilakka.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Nakash Aziz:
+.
+..
+Daavudi (From Devara Part 1) [TELUGU]
+R...Rajkumar (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Nakash Aziz/Daavudi (From Devara Part 1) [TELUGU]:
+.
+..
+Nakash Aziz, AKASA, Anirudh Ravichander - Daavudi (From Devara Part 1).lrc
+Nakash Aziz, AKASA, Anirudh Ravichander - Daavudi (From Devara Part 1).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Nakash Aziz/R...Rajkumar (Original Motion Picture Soundtrack):
+.
+..
+Nakash Aziz, Antara Mitra, Pritam, Mayur Puri - Saree Ke Fall Sa.lrc
+Nakash Aziz, Antara Mitra, Pritam, Mayur Puri - Saree Ke Fall Sa.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Nusrat Fateh Ali Khan:
+.
+..
+Mere Rashke Qamar (From Baadshaho)
+
+/mnt/c/Users/eber_johns/Music/Nusrat Fateh Ali Khan/Mere Rashke Qamar (From Baadshaho):
+.
+..
+Nusrat Fateh Ali Khan, Rahat Fateh Ali Khan, Manoj Muntashir - Mere Rashke Qamar (From Baadshaho).lrc
+Nusrat Fateh Ali Khan, Rahat Fateh Ali Khan, Manoj Muntashir - Mere Rashke Qamar (From Baadshaho).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Ouseppachan:
+.
+..
+Bodyguard (Original Motion Picture Soundtrack)
+Karmayogi
+
+/mnt/c/Users/eber_johns/Music/Ouseppachan/Bodyguard (Original Motion Picture Soundtrack):
+.
+..
+Ouseppachan, Kaithapram, Karthik, Elizabeth Raju - Perilla Raajyathe.lrc
+Ouseppachan, Kaithapram, Karthik, Elizabeth Raju - Perilla Raajyathe.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Ouseppachan/Karmayogi:
+.
+..
+Anoop Sankar - Chandra Chooda - Keerthanam.lrc
+Anoop Sankar - Chandra Chooda - Keerthanam.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Pawan Ch:
+.
+..
+Love Story
+
+/mnt/c/Users/eber_johns/Music/Pawan Ch/Love Story:
+.
+..
+Mangli - Saranga Dariya.lrc
+Mangli - Saranga Dariya.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Piano Fantasia:
+.
+..
+Best of Collector Piano Fantasia (Le meilleur des années 80)
+
+/mnt/c/Users/eber_johns/Music/Piano Fantasia/Best of Collector Piano Fantasia (Le meilleur des années 80):
+.
+..
+Piano Fantasia - Song for Denise.lrc
+Piano Fantasia - Song for Denise.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Playlists:
+.
+..
+Dishoom.jpg
+Dishoom.m3u
+Feel.jpg
+Feel.m3u
+Hindi.jpg
+Hindi.m3u
+Melody.jpg
+Melody.m3u
+Tradition.jpg
+Tradition.m3u
+
+/mnt/c/Users/eber_johns/Music/Pop Mage:
+.
+..
+Runaway (Slowed + Reverb)
+
+/mnt/c/Users/eber_johns/Music/Pop Mage/Runaway (Slowed + Reverb):
+.
+..
+Pop Mage, Tinkler - Runaway - Slowed + Reverb.lrc
+Pop Mage, Tinkler - Runaway - Slowed + Reverb.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Pranavam Sasi:
+.
+..
+Peelings (From Pushpa 2 The Rule) [MALAYALAM]
+
+/mnt/c/Users/eber_johns/Music/Pranavam Sasi/Peelings (From Pushpa 2 The Rule) [MALAYALAM]:
+.
+..
+Pranavam Sasi, Sithara Krishnakumar, Devi Sri Prasad, Siju Thuravoor - Peelings (From Pushpa 2 The Rule) [MALAYALAM].mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Pritam:
+.
+..
+Ae Dil Hai Mushkil (Original Motion Picture Soundtrack) [Deluxe Edition]
+Agent Vinod
+Ajab Prem Ki Ghazab Kahani (Original Motion Picture Soundtrack)
+Gangster (Original Motion Picture Soundtrack)
+Phantom
+Ready
+Woh Lamhe
+Yeh Jawaani Hai Deewani
+
+/mnt/c/Users/eber_johns/Music/Pritam/Ae Dil Hai Mushkil (Original Motion Picture Soundtrack) [Deluxe Edition]:
+.
+..
+Pritam, Amit Mishra, Shilpa Rao - Bulleya.lrc
+Pritam, Amit Mishra, Shilpa Rao - Bulleya.mp3
+Pritam, Arijit Singh, Badshah, Jonita Gandhi, Nakash Aziz - The Breakup Song.lrc
+Pritam, Arijit Singh, Badshah, Jonita Gandhi, Nakash Aziz - The Breakup Song.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Pritam/Agent Vinod:
+.
+..
+Pritam, Mika Singh, Amitabh Bhattacharya, Nakash Aziz, Javed Jaffrey - Pungi.lrc
+Pritam, Mika Singh, Amitabh Bhattacharya, Nakash Aziz, Javed Jaffrey - Pungi.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Pritam/Ajab Prem Ki Ghazab Kahani (Original Motion Picture Soundtrack):
+.
+..
+Pritam, Atif Aslam - Tu Jaane Na.lrc
+Pritam, Atif Aslam - Tu Jaane Na.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Pritam/Gangster (Original Motion Picture Soundtrack):
+.
+..
+Pritam, Zubeen Garg - Ya Ali.lrc
+Pritam, Zubeen Garg - Ya Ali.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Pritam/Phantom:
+.
+..
+Pritam, Akhtar Chinnal - Afghan Jalebi (Film Version).lrc
+Pritam, Akhtar Chinnal - Afghan Jalebi (Film Version).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Pritam/Ready:
+.
+..
+Pritam, Neeraj Shridhar, Amrita Kak - Character Dheela.lrc
+Pritam, Neeraj Shridhar, Amrita Kak - Character Dheela.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Pritam/Woh Lamhe:
+.
+..
+Pritam, KK, Neelesh Misra - Kya Mujhe Pyar Hai.lrc
+Pritam, KK, Neelesh Misra - Kya Mujhe Pyar Hai.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Pritam/Yeh Jawaani Hai Deewani:
+.
+..
+Pritam, Arijit Singh, Sunidhi Chauhan, Kumaar - Dilliwaali Girlfriend.lrc
+Pritam, Arijit Singh, Sunidhi Chauhan, Kumaar - Dilliwaali Girlfriend.mp3
+Pritam, Benny Dayal, Shefali Alvares, Amitabh Bhattacharya - Badtameez Dil.lrc
+Pritam, Benny Dayal, Shefali Alvares, Amitabh Bhattacharya - Badtameez Dil.mp3
+Pritam, Vishal Dadlani, Shalmali Kholgade, Amitabh Bhattacharya - Balam Pichkari.lrc
+Pritam, Vishal Dadlani, Shalmali Kholgade, Amitabh Bhattacharya - Balam Pichkari.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/RADWIMPS:
+.
+..
+Suzume (Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/RADWIMPS/Suzume (Motion Picture Soundtrack):
+.
+..
+RADWIMPS, Toaka - Suzume.lrc
+RADWIMPS, Toaka - Suzume.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Rahat Fateh Ali Khan:
+.
+..
+Sanson Ki Mala
+
+/mnt/c/Users/eber_johns/Music/Rahat Fateh Ali Khan/Sanson Ki Mala:
+.
+..
+Rahat Fateh Ali Khan - Sanson Ki Mala.lrc
+Rahat Fateh Ali Khan - Sanson Ki Mala.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Rahul Raj:
+.
+..
+Bachelor Party (Original Motion Picture Soundtrack)
+Chotta Mumbai (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Rahul Raj/Bachelor Party (Original Motion Picture Soundtrack):
+.
+..
+Rahul Raj, Shreya Ghoshal, Nikhil Mathew, Rafeeq Ahamed - Kaarmukilil.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Rahul Raj/Chotta Mumbai (Original Motion Picture Soundtrack):
+.
+..
+Rahul Raj, Afsal, Rimi Tomy, Vayalar Sarath Chandra Varma - Vascodagama - Duet Version.lrc
+Rahul Raj, Afsal, Rimi Tomy, Vayalar Sarath Chandra Varma - Vascodagama - Duet Version.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Rahul Sipligunj:
+.
+..
+Naatu Naatu (From Rrr)
+
+/mnt/c/Users/eber_johns/Music/Rahul Sipligunj/Naatu Naatu (From Rrr):
+.
+..
+Rahul Sipligunj, Kala Bhairava, M. M. Keeravaani, Chandra Bose - Naatu Naatu (From Rrr).lrc
+Rahul Sipligunj, Kala Bhairava, M. M. Keeravaani, Chandra Bose - Naatu Naatu (From Rrr).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Rajesh Murugesan:
+.
+..
+Neram (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Rajesh Murugesan/Neram (Original Motion Picture Soundtrack):
+.
+..
+Rajesh Murugesan, Shabareesh Varma - Pistah.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Ram Miriyala:
+.
+..
+Chitti (From Jathi Ratnalu)
+
+/mnt/c/Users/eber_johns/Music/Ram Miriyala/Chitti (From Jathi Ratnalu):
+.
+..
+Ram Miriyala, Radhan, Ramajogayya Sastry - Chitti (From Jathi Ratnalu).lrc
+Ram Miriyala, Radhan, Ramajogayya Sastry - Chitti (From Jathi Ratnalu).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Ram Sampath:
+.
+..
+Fukrey
+
+/mnt/c/Users/eber_johns/Music/Ram Sampath/Fukrey:
+.
+..
+Sona Mohapatra, Ram Sampath, Munna Dhiman - Ambarsariya.lrc
+Sona Mohapatra, Ram Sampath, Munna Dhiman - Ambarsariya.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Ram Surendar:
+.
+..
+Ragava Rama
+
+/mnt/c/Users/eber_johns/Music/Ram Surendar/Ragava Rama:
+.
+..
+Ram Surendar, Siju Thuravoor, Shyama - Ragava Rama.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Ranjith Govind:
+.
+..
+Dileep Mania
+
+/mnt/c/Users/eber_johns/Music/Ranjith Govind/Dileep Mania:
+.
+..
+Ranjith Govind - Njan Kanavil - From aagathan.lrc
+Ranjith Govind - Njan Kanavil - From aagathan.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Ravi:
+.
+..
+Dilli Ka Thug
+
+/mnt/c/Users/eber_johns/Music/Ravi/Dilli Ka Thug:
+.
+..
+Kishore Kumar, Asha Bhosle - Yeh Raaten Yeh Mausam.lrc
+Kishore Kumar, Asha Bhosle - Yeh Raaten Yeh Mausam.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Ravi Basrur:
+.
+..
+Kgf Chapter 2
+Salaar Cease Fire - Telugu (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Ravi Basrur/Kgf Chapter 2:
+.
+..
+Ananya Bhat, Ravi Basrur, Sudhamsu - Mehabooba.lrc
+Ananya Bhat, Ravi Basrur, Sudhamsu - Mehabooba.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Ravi Basrur/Salaar Cease Fire - Telugu (Original Motion Picture Soundtrack):
+.
+..
+Ravi Basrur, Krishna Kanth, Harini Ivaturi - Sooreede (From Salaar Cease Fire - Telugu).lrc
+Ravi Basrur, Krishna Kanth, Harini Ivaturi - Sooreede (From Salaar Cease Fire - Telugu).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Renuka Arun:
+.
+..
+Solo (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Renuka Arun/Solo (Original Motion Picture Soundtrack):
+.
+..
+Renuka Arun, Sooraj S. Kurup - Sita Kalyanam.lrc
+Renuka Arun, Sooraj S. Kurup - Sita Kalyanam.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Ruth B:
+.
+..
+Dandelions (slowed + reverb)
+
+/mnt/c/Users/eber_johns/Music/Ruth B/Dandelions (slowed + reverb):
+.
+..
+Ruth B, sped up + slowed, slater - Dandelions - slowed + reverb.lrc
+Ruth B, sped up + slowed, slater - Dandelions - slowed + reverb.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/S. P. Balasubrahmanyam:
+.
+..
+Spb & S Janaki - Tamil Hits Vol-1
+
+/mnt/c/Users/eber_johns/Music/S. P. Balasubrahmanyam/Spb & S Janaki - Tamil Hits Vol-1:
+.
+..
+S. P. Balasubrahmanyam, S. Janaki - Sundari.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sachin-Jigar:
+.
+..
+Aaj Ki Raat (From Stree 2)
+Aayi Nai (From Stree 2)
+Nadiyon Paar (Let the Music Play Again) [From Roohi]
+Stree
+Taras (From Munjya)
+
+/mnt/c/Users/eber_johns/Music/Sachin-Jigar/Aaj Ki Raat (From Stree 2):
+.
+..
+Sachin-Jigar, Madhubanti Bagchi, Divya Kumar, Amitabh Bhattacharya - Aaj Ki Raat (From Stree 2).lrc
+Sachin-Jigar, Madhubanti Bagchi, Divya Kumar, Amitabh Bhattacharya - Aaj Ki Raat (From Stree 2).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sachin-Jigar/Aayi Nai (From Stree 2):
+.
+..
+Sachin-Jigar, Pawan Singh, Simran Choudhary, Divya Kumar, Amitabh Bhattacharya - Aayi Nai (From Stree 2).lrc
+Sachin-Jigar, Pawan Singh, Simran Choudhary, Divya Kumar, Amitabh Bhattacharya - Aayi Nai (From Stree 2).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sachin-Jigar/Nadiyon Paar (Let the Music Play Again) [From Roohi]:
+.
+..
+Sachin-Jigar, Rashmeet Kaur, Shamur, IP Singh - Nadiyon Paar (Let the Music Play Again) (From Roohi).lrc
+Sachin-Jigar, Rashmeet Kaur, Shamur, IP Singh - Nadiyon Paar (Let the Music Play Again) (From Roohi).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sachin-Jigar/Stree:
+.
+..
+Aastha Gill, Sachin Sanghvi, Jigar Saraiya, Divya Kumar - Kamariya.lrc
+Aastha Gill, Sachin Sanghvi, Jigar Saraiya, Divya Kumar - Kamariya.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sachin-Jigar/Taras (From Munjya):
+.
+..
+Sachin-Jigar, Jasmine Sandlas, Amitabh Bhattacharya - Taras - From Munjya.lrc
+Sachin-Jigar, Jasmine Sandlas, Amitabh Bhattacharya - Taras - From Munjya.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sai Abhyankkar:
+.
+..
+Aasa Kooda (From Think Indie)
+
+/mnt/c/Users/eber_johns/Music/Sai Abhyankkar/Aasa Kooda (From Think Indie):
+.
+..
+Sai Abhyankkar, Sai Smriti - Aasa Kooda - From Think Indie.lrc
+Sai Abhyankkar, Sai Smriti - Aasa Kooda - From Think Indie.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sajid-Wajid:
+.
+..
+Dabangg
+Dabangg 2
+Main Tera Hero
+Rowdy Rathore (Original Motion Picture Soundtrack)
+Welcome (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Sajid-Wajid/Dabangg:
+.
+..
+Mamta Sharma, Aishwarya - Munni Badnaam.lrc
+Mamta Sharma, Aishwarya - Munni Badnaam.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sajid-Wajid/Dabangg 2:
+.
+..
+Mamta Sharma, Wajid - Fevicol Se.mp3
+Rahat Fateh Ali Khan, Shreya Ghoshal - Dagabaaz Re.lrc
+Rahat Fateh Ali Khan, Shreya Ghoshal - Dagabaaz Re.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sajid-Wajid/Main Tera Hero:
+.
+..
+Arijit Singh - Palat - Tera Hero Idhar Hai.lrc
+Arijit Singh - Palat - Tera Hero Idhar Hai.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sajid-Wajid/Rowdy Rathore (Original Motion Picture Soundtrack):
+.
+..
+Sajid-Wajid, Mamta Sharma, Sarosh Sami - Aa Re Pritam Pyaare.lrc
+Sajid-Wajid, Mamta Sharma, Sarosh Sami - Aa Re Pritam Pyaare.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sajid-Wajid/Welcome (Original Motion Picture Soundtrack):
+.
+..
+Anand Raj Anand, Shweta Pandit - Kiya Kiya.lrc
+Anand Raj Anand, Shweta Pandit - Kiya Kiya.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Salim–Sulaiman:
+.
+..
+Band Baaja Baaraat
+Rab Ne Bana Di Jodi
+
+/mnt/c/Users/eber_johns/Music/Salim–Sulaiman/Band Baaja Baaraat:
+.
+..
+Salim–Sulaiman, Salim Merchant, Sunidhi Chauhan, Amitabh Bhattacharya - Ainvayi Ainvayi.lrc
+Salim–Sulaiman, Salim Merchant, Sunidhi Chauhan, Amitabh Bhattacharya - Ainvayi Ainvayi.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Salim–Sulaiman/Rab Ne Bana Di Jodi:
+.
+..
+Salim–Sulaiman, Sunidhi Chauhan, Labh Janjua, Jaideep Sahni - Dance Pe Chance.lrc
+Salim–Sulaiman, Sunidhi Chauhan, Labh Janjua, Jaideep Sahni - Dance Pe Chance.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sanjay Leela Bhansali:
+.
+..
+Goliyon Ki Raasleela Ram-Leela (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Sanjay Leela Bhansali/Goliyon Ki Raasleela Ram-Leela (Original Motion Picture Soundtrack):
+.
+..
+Sanjay Leela Bhansali, Shreya Ghoshal, Osman Mir, Siddharth - Garima - Nagada Sang Dhol.lrc
+Sanjay Leela Bhansali, Shreya Ghoshal, Osman Mir, Siddharth - Garima - Nagada Sang Dhol.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Santhosh Narayanan:
+.
+..
+Jigarthanda DoubleX (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Santhosh Narayanan/Jigarthanda DoubleX (Original Motion Picture Soundtrack):
+.
+..
+Santhosh Narayanan, Dhee - Maamadura.lrc
+Santhosh Narayanan, Dhee - Maamadura.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Saurav Srisan:
+.
+..
+Rathinamo (Female Version)
+
+/mnt/c/Users/eber_johns/Music/Saurav Srisan/Rathinamo (Female Version):
+.
+..
+Saurav Srisan, Tanisha Gnanavel - Rathinamo - Female Version.lrc
+Saurav Srisan, Tanisha Gnanavel - Rathinamo - Female Version.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sayan Bhattacharya:
+.
+..
+Aatma Rama Ananda Ramana
+
+/mnt/c/Users/eber_johns/Music/Sayan Bhattacharya/Aatma Rama Ananda Ramana:
+.
+..
+Sayan Bhattacharya - Aatma Rama Ananda Ramana.lrc
+Sayan Bhattacharya - Aatma Rama Ananda Ramana.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Shaan Rahman:
+.
+..
+Ee Pattanathil Bhootham (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Shaan Rahman/Ee Pattanathil Bhootham (Original Motion Picture Soundtrack):
+.
+..
+
+/mnt/c/Users/eber_johns/Music/Shabir Sulthan:
+.
+..
+Sagaa (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Shabir Sulthan/Sagaa (Original Motion Picture Soundtrack):
+.
+..
+Shabir Sulthan, Naresh Iyer, Rita Thyagarajan - Yaayum.lrc
+Shabir Sulthan, Naresh Iyer, Rita Thyagarajan - Yaayum.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Shankar-Ehsaan-Loy:
+.
+..
+Bandish Bandits (Original Series Soundtrack)
+Kabhi Alvida Naa Kehna (Original Motion Picture Soundtrack)
+My Name Is Khan (Original Motion Picture Soundtrack [Deluxe Edition])
+
+/mnt/c/Users/eber_johns/Music/Shankar-Ehsaan-Loy/Bandish Bandits (Original Series Soundtrack):
+.
+..
+Shankar-Ehsaan-Loy, Farid Hasan, Mohammed Aman - Garaj Garaj Jugalbandi.lrc
+Shankar-Ehsaan-Loy, Farid Hasan, Mohammed Aman - Garaj Garaj Jugalbandi.mp3
+Shankar-Ehsaan-Loy, Shivam Mahadevan, Jonita Gandhi - Sajan Bin.lrc
+Shankar-Ehsaan-Loy, Shivam Mahadevan, Jonita Gandhi - Sajan Bin.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Shankar-Ehsaan-Loy/Kabhi Alvida Naa Kehna (Original Motion Picture Soundtrack):
+.
+..
+Shankar-Ehsaan-Loy, Shankar Mahadevan, Caralisa Monteiro, Shafqat Amanat Ali - Mitwa.lrc
+Shankar-Ehsaan-Loy, Shankar Mahadevan, Caralisa Monteiro, Shafqat Amanat Ali - Mitwa.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Shankar-Ehsaan-Loy/My Name Is Khan (Original Motion Picture Soundtrack [Deluxe Edition]):
+.
+..
+Shankar-Ehsaan-Loy, Shafqat Amanat Ali - Tere Naina.lrc
+Shankar-Ehsaan-Loy, Shafqat Amanat Ali - Tere Naina.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Shilpa Rao:
+.
+..
+Chuttamalle (From Devara Part 1)
+
+/mnt/c/Users/eber_johns/Music/Shilpa Rao/Chuttamalle (From Devara Part 1):
+.
+..
+Shilpa Rao, Anirudh Ravichander, Ramajogayya Sastry - Chuttamalle (From Devara Part 1).lrc
+Shilpa Rao, Anirudh Ravichander, Ramajogayya Sastry - Chuttamalle (From Devara Part 1).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Shirish Kunder:
+.
+..
+Tees Maar Khan
+
+/mnt/c/Users/eber_johns/Music/Shirish Kunder/Tees Maar Khan:
+.
+..
+Vishal-Shekhar, Sunidhi Chauhan, Vishal Dadlani - Sheila Ki Jawani.lrc
+Vishal-Shekhar, Sunidhi Chauhan, Vishal Dadlani - Sheila Ki Jawani.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Shreya Ghoshal:
+.
+..
+Ek Do Teen (From Baaghi 2)
+Shreya Ghoshal Telugu Hits
+
+/mnt/c/Users/eber_johns/Music/Shreya Ghoshal/Ek Do Teen (From Baaghi 2):
+.
+..
+Shreya Ghoshal, Parry G, Sandeep Shirodkar, Laxmikant–Pyarelal - Ek Do Teen (From Baaghi 2).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Shreya Ghoshal/Shreya Ghoshal Telugu Hits:
+.
+..
+Shreya Ghoshal, Nakash Aziz, Simha, Sri Krishna, Deepu - Blockbuster (From Sarrainodu).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Shyam:
+.
+..
+Tejabhai And Family
+
+/mnt/c/Users/eber_johns/Music/Shyam/Tejabhai And Family:
+.
+..
+Vijay Yesudas, Shaan Rahman - Oru Madhura Kinavin - Retro Mix.lrc
+Vijay Yesudas, Shaan Rahman - Oru Madhura Kinavin - Retro Mix.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Slawd:
+.
+..
+a thousand years (slowed + reverb)
+
+/mnt/c/Users/eber_johns/Music/Slawd/a thousand years (slowed + reverb):
+.
+..
+Slawd, Vallvete - a thousand years - slowed + reverb.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sohail Sen:
+.
+..
+Gunday
+
+/mnt/c/Users/eber_johns/Music/Sohail Sen/Gunday:
+.
+..
+Sohail Sen, Vishal Dadlani, KK, Neeti Mohan, Bappi Lahiri, Irshad Kamil - Tune Maari Entriyaan.lrc
+Sohail Sen, Vishal Dadlani, KK, Neeti Mohan, Bappi Lahiri, Irshad Kamil - Tune Maari Entriyaan.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sreejith Edavana:
+.
+..
+Shikkari Shambhu
+
+/mnt/c/Users/eber_johns/Music/Sreejith Edavana/Shikkari Shambhu:
+.
+..
+Sreejith Edavana, Deepak Blue, Santhosh Varma - Tharam.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sunidhi Chauhan:
+.
+..
+Sajna Ve Sajna (From Vicky Vidya Ka Woh Wala Video)
+
+/mnt/c/Users/eber_johns/Music/Sunidhi Chauhan/Sajna Ve Sajna (From Vicky Vidya Ka Woh Wala Video):
+.
+..
+Sunidhi Chauhan, Divya Kumar, Sandesh Shandilya, White Noise Collectives, Irshad Kamil - Sajna Ve Sajna (From Vicky Vidya Ka Woh Wala Video).lrc
+Sunidhi Chauhan, Divya Kumar, Sandesh Shandilya, White Noise Collectives, Irshad Kamil - Sajna Ve Sajna (From Vicky Vidya Ka Woh Wala Video).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Suraj Tratak:
+.
+..
+Bheji Bhula
+
+/mnt/c/Users/eber_johns/Music/Suraj Tratak/Bheji Bhula:
+.
+..
+Suraj Tratak, Uday Singh Rawat, Sirazee, Manju Nautiyal, DeRAWAT - Swami Pardesh.lrc
+Suraj Tratak, Uday Singh Rawat, Sirazee, Manju Nautiyal, DeRAWAT - Swami Pardesh.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Suresh Peters:
+.
+..
+Ravanaprabhu (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Suresh Peters/Ravanaprabhu (Original Motion Picture Soundtrack):
+.
+..
+P. Jayachandran, K. S. Chithra - Ariyathe Ariyathe - Duet.lrc
+P. Jayachandran, K. S. Chithra - Ariyathe Ariyathe - Duet.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Sushin Shyam:
+.
+..
+Malik (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Sushin Shyam/Malik (Original Motion Picture Soundtrack):
+.
+..
+Sushin Shyam, K. S. Chithra, Sooraj Santhosh, Anwar Ali - Theerame.lrc
+Sushin Shyam, K. S. Chithra, Sooraj Santhosh, Anwar Ali - Theerame.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Tanishk Bagchi:
+.
+..
+Jehda Nasha (From An Action Hero)
+Laal Peeli Akhiyaan (From Teri Baaton Mein Aisa Uljha Jiya)
+
+/mnt/c/Users/eber_johns/Music/Tanishk Bagchi/Jehda Nasha (From An Action Hero):
+.
+..
+Tanishk Bagchi, Faridkot, Yohani, Amar Jalal, Harjot Kaur - Jehda Nasha (From An Action Hero).lrc
+Tanishk Bagchi, Faridkot, Yohani, Amar Jalal, Harjot Kaur - Jehda Nasha (From An Action Hero).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Tanishk Bagchi/Laal Peeli Akhiyaan (From Teri Baaton Mein Aisa Uljha Jiya):
+.
+..
+Tanishk Bagchi, Romy, Neeraj Rajawat - Laal Peeli Akhiyaan (From Teri Baaton Mein Aisa Uljha Jiya).lrc
+Tanishk Bagchi, Romy, Neeraj Rajawat - Laal Peeli Akhiyaan (From Teri Baaton Mein Aisa Uljha Jiya).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Teya Dora:
+.
+..
+Džanum - Slowed
+
+/mnt/c/Users/eber_johns/Music/Teya Dora/Džanum - Slowed:
+.
+..
+Teya Dora - Džanum - Slowed.lrc
+Teya Dora - Džanum - Slowed.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Thalapathy Vijay:
+.
+..
+Ranjithame (From Varisu)
+
+/mnt/c/Users/eber_johns/Music/Thalapathy Vijay/Ranjithame (From Varisu):
+.
+..
+Thalapathy Vijay, M.M.Manasi, Thaman S - Ranjithame (From Varisu).lrc
+Thalapathy Vijay, M.M.Manasi, Thaman S - Ranjithame (From Varisu).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Thaman S:
+.
+..
+Nain Matakka (From Baby John)
+Osthe (Original Motion Picture Soundtrack)
+Tum Tum (From Enemy - Tamil)
+
+/mnt/c/Users/eber_johns/Music/Thaman S/Nain Matakka (From Baby John):
+.
+..
+Thaman S, Diljit Dosanjh, Dhee, Irshad Kamil - Nain Matakka - From Baby John.lrc
+Thaman S, Diljit Dosanjh, Dhee, Irshad Kamil - Nain Matakka - From Baby John.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Thaman S/Osthe (Original Motion Picture Soundtrack):
+.
+..
+Thaman S, L. R. Eswari, T. Rajendar, Solar Sai, Vaali - Kalasala Kalasala.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Thaman S/Tum Tum (From Enemy - Tamil):
+.
+..
+Thaman S, Srivardhani Kuchi, Aditi Bhavaraju, Satya Yamini, Roshini JKV, Tejaswini, Vivek - Tum Tum (From Enemy - Tamil).lrc
+Thaman S, Srivardhani Kuchi, Aditi Bhavaraju, Satya Yamini, Roshini JKV, Tejaswini, Vivek - Tum Tum (From Enemy - Tamil).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/The Stranglers:
+.
+..
+La Folie
+
+/mnt/c/Users/eber_johns/Music/The Stranglers/La Folie:
+.
+..
+The Stranglers - Golden Brown.lrc
+The Stranglers - Golden Brown.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/TommyMuzzic:
+.
+..
+Animals x Starboy
+Middle Of The Night
+
+/mnt/c/Users/eber_johns/Music/TommyMuzzic/Animals x Starboy:
+.
+..
+TommyMuzzic - Animals x Starboy - slowed to perfection.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/TommyMuzzic/Middle Of The Night:
+.
+..
+TommyMuzzic - Middle Of The Night - slowed + reverb.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Tony Kakkar:
+.
+..
+Coca Cola (From Luka Chuppi)
+
+/mnt/c/Users/eber_johns/Music/Tony Kakkar/Coca Cola (From Luka Chuppi):
+.
+..
+Tony Kakkar, Neha Kakkar, Young Desi, Tanishk Bagchi - Coca Cola (From Luka Chuppi).lrc
+Tony Kakkar, Neha Kakkar, Young Desi, Tanishk Bagchi - Coca Cola (From Luka Chuppi).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vidya Vox:
+.
+..
+Kuthu Fire
+
+/mnt/c/Users/eber_johns/Music/Vidya Vox/Kuthu Fire:
+.
+..
+Vidya Vox - Be Free.lrc
+Vidya Vox - Be Free.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vidyasagar:
+.
+..
+C.I.D. Moosa (Original Motion Picture Soundtrack)
+Devadoothan (Original Motion Picture Soundtrack)
+Gilli (Original Motion Picture Soundtrack)
+Karna (Original Motion Picture Soundtrack)
+Kochi Rajavu (Original Motion Picture Soundtrack)
+Meesamadhavan (Original Motion Picture Soundtrack)
+Mulla (Original Motion Picture Soundtrack)
+Neelathamara (Original Motion Picture Soundtrack)
+Ordinary (Original Motion Picture Soundtrack)
+Oru Indian Pranayakatha
+Pappi Appacha (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Vidyasagar/C.I.D. Moosa (Original Motion Picture Soundtrack):
+.
+..
+Vidyasagar, Udit Narayan, Sujatha, Gireesh Puthenchery - Chilamboli Kaatte.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vidyasagar/Devadoothan (Original Motion Picture Soundtrack):
+.
+..
+Tyaagaraaja, Harmony - Endharo Mahaanubhaavulu.lrc
+Tyaagaraaja, Harmony - Endharo Mahaanubhaavulu.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vidyasagar/Gilli (Original Motion Picture Soundtrack):
+.
+..
+KK, Anuradha Sriram, Pa. Vijay - Appadipodu.lrc
+KK, Anuradha Sriram, Pa. Vijay - Appadipodu.mp3
+Udit Narayan, Sujatha, Yugabharathi - Kokkorakko.lrc
+Udit Narayan, Sujatha, Yugabharathi - Kokkorakko.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vidyasagar/Karna (Original Motion Picture Soundtrack):
+.
+..
+Vidyasagar, S. P. Balasubrahmanyam, S. Janaki, Vairamuthu - Malare.lrc
+Vidyasagar, S. P. Balasubrahmanyam, S. Janaki, Vairamuthu - Malare.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vidyasagar/Kochi Rajavu (Original Motion Picture Soundtrack):
+.
+..
+Vidyasagar, Sujatha, Udit Narayan - Mundiri Paadam.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vidyasagar/Meesamadhavan (Original Motion Picture Soundtrack):
+.
+..
+Vidyasagar, K. J. Yesudas, Sujatha, Gireesh Puthenchery - Ente Ellaam Ellaam Alle.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vidyasagar/Mulla (Original Motion Picture Soundtrack):
+.
+..
+Vidyasagar, Rimi Tomy, Vayalar Sarath Chandra Varma - Aarumughan.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vidyasagar/Neelathamara (Original Motion Picture Soundtrack):
+.
+..
+Vidyasagar, Shreekumar Vakkiyil, Shreya Ghoshal, Vayalar Sarath Chandra Varma - Anuraaga Vilochananaayi.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vidyasagar/Ordinary (Original Motion Picture Soundtrack):
+.
+..
+Vidyasagar, Karthik, Madhu Balakrishnan - Zun Zun Sundari.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vidyasagar/Oru Indian Pranayakatha:
+.
+..
+Vidyasagar, Abhirami Ajith, Najim Arshad, Rafeeq Ahmed - Omana Komala.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vidyasagar/Pappi Appacha (Original Motion Picture Soundtrack):
+.
+..
+Vidyasagar, Udit Narayan, Sujatha - Thammil Thammil.lrc
+Vidyasagar, Udit Narayan, Sujatha - Thammil Thammil.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vijay Antony:
+.
+..
+Dishyum (Original Background Score)
+Kadhalil Vizhundhen
+Vettaikaaran (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Vijay Antony/Dishyum (Original Background Score):
+.
+..
+Vijay Antony, Sangeetha Rajeshwaran - Dailamo Dailamo.lrc
+Vijay Antony, Sangeetha Rajeshwaran - Dailamo Dailamo.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vijay Antony/Kadhalil Vizhundhen:
+.
+..
+Vijay Antony, Chorus - Naakka Mukka.lrc
+Vijay Antony, Chorus - Naakka Mukka.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vijay Antony/Vettaikaaran (Original Motion Picture Soundtrack):
+.
+..
+Vijay Antony, Krishna Iyer, Shoba Chandrasekhar, Charulatha Mani, Shakthisree Gopalan, Annamalai - Uchimandai.lrc
+Vijay Antony, Krishna Iyer, Shoba Chandrasekhar, Charulatha Mani, Shakthisree Gopalan, Annamalai - Uchimandai.mp3
+Vijay Antony, Shankar Mahadevan, Kabilan - Nan Adicha.lrc
+Vijay Antony, Shankar Mahadevan, Kabilan - Nan Adicha.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vinu Thomas:
+.
+..
+Oru Murai Vanthu Paarthaya (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Vinu Thomas/Oru Murai Vanthu Paarthaya (Original Motion Picture Soundtrack):
+.
+..
+Najim Arshad, Sangeetha Sreekanth - Arikil.lrc
+Najim Arshad, Sangeetha Sreekanth - Arikil.mp3
+Vinu Thomas, Najim Arshad, Sangeetha Sreekanth, Abhilash Sreedharan - Arikil Pathiye.lrc
+Vinu Thomas, Najim Arshad, Sangeetha Sreekanth, Abhilash Sreedharan - Arikil Pathiye.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vishal Bhardwaj:
+.
+..
+7 Khoon Maaf (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Vishal Bhardwaj/7 Khoon Maaf (Original Motion Picture Soundtrack):
+.
+..
+Vishal Bhardwaj, Usha Uthup, Rekha Bhardwaj - Darling.lrc
+Vishal Bhardwaj, Usha Uthup, Rekha Bhardwaj - Darling.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vishal-Shekhar:
+.
+..
+Bang Bang (Original Motion Picture Soundtrack)
+Chennai Express
+Dostana (Original Motion Picture Soundtrack) [Deluxe Edition]
+Ra-One
+Raula Pai Jaan De (Bollywood Songs for Weddings)
+The Dirty Picture
+
+/mnt/c/Users/eber_johns/Music/Vishal-Shekhar/Bang Bang (Original Motion Picture Soundtrack):
+.
+..
+Vishal Dadlani, Vishal-Shekhar - Tu Meri.lrc
+Vishal Dadlani, Vishal-Shekhar - Tu Meri.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vishal-Shekhar/Chennai Express:
+.
+..
+Vishal-Shekhar, Vishal Dadlani, Hamsika Iyer, Amitabh Bhattacharya - One Two Three Four (Get On The Dance Floor).lrc
+Vishal-Shekhar, Vishal Dadlani, Hamsika Iyer, Amitabh Bhattacharya - One Two Three Four (Get On The Dance Floor).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vishal-Shekhar/Dostana (Original Motion Picture Soundtrack) [Deluxe Edition]:
+.
+..
+Vishal-Shekhar, Shankar Mahadevan, Sunidhi Chauhan, Vishal Dadlani - Desi Girl.lrc
+Vishal-Shekhar, Shankar Mahadevan, Sunidhi Chauhan, Vishal Dadlani - Desi Girl.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vishal-Shekhar/Ra-One:
+.
+..
+Vishal-Shekhar, Akon, Hamsika Iyer, Vishal Dadlani, Niranjan Iyengar - Chammak Challo.lrc
+Vishal-Shekhar, Akon, Hamsika Iyer, Vishal Dadlani, Niranjan Iyengar - Chammak Challo.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vishal-Shekhar/Raula Pai Jaan De (Bollywood Songs for Weddings):
+.
+..
+Vishal-Shekhar, Shreya Ghoshal, Udit Narayan, Vishal Dadlani, Shekhar Ravjiani - Radha (From Student of the Year).lrc
+Vishal-Shekhar, Shreya Ghoshal, Udit Narayan, Vishal Dadlani, Shekhar Ravjiani - Radha (From Student of the Year).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vishal-Shekhar/The Dirty Picture:
+.
+..
+Vishal-Shekhar, Bappi Lahiri, Shreya Ghoshal - Ooh La La.mp3
+Vishal-Shekhar, Kamal Khan - Ishq Sufiyana (Male).lrc
+Vishal-Shekhar, Kamal Khan - Ishq Sufiyana (Male).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vishnu Vijay:
+.
+..
+Guppy (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Vishnu Vijay/Guppy (Original Motion Picture Soundtrack):
+.
+..
+Vishnu Vijay, Sooraj Santhosh - Thaniye.lrc
+Vishnu Vijay, Sooraj Santhosh - Thaniye.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Vivek - Mervin:
+.
+..
+Gulaebaghavali (Original Motion Picture Soundtrack)
+
+/mnt/c/Users/eber_johns/Music/Vivek - Mervin/Gulaebaghavali (Original Motion Picture Soundtrack):
+.
+..
+Vivek - Mervin, Anirudh Ravichander, Mervin Solomon - Guleba.lrc
+Vivek - Mervin, Anirudh Ravichander, Mervin Solomon - Guleba.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Yo Yo Honey Singh:
+.
+..
+Lungi Dance (From Chennai Express)
+Yo Yo Honey Singh Is Back
+
+/mnt/c/Users/eber_johns/Music/Yo Yo Honey Singh/Lungi Dance (From Chennai Express):
+.
+..
+Yo Yo Honey Singh - Lungi Dance (From Chennai Express).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Yo Yo Honey Singh/Yo Yo Honey Singh Is Back:
+.
+..
+Yo Yo Honey Singh - Party All Night (From Boss).lrc
+Yo Yo Honey Singh - Party All Night (From Boss).mp3
+Yo Yo Honey Singh, Jasmine Sandlas - Yaar Naa Miley (From Kick).lrc
+Yo Yo Honey Singh, Jasmine Sandlas - Yaar Naa Miley (From Kick).mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Yuvan Shankar Raja:
+.
+..
+Maari 2 (Original Motion Picture Soundtrack)
+Paiya (Original Motion Picture Soundtrack)
+Thaamirabharani
+
+/mnt/c/Users/eber_johns/Music/Yuvan Shankar Raja/Maari 2 (Original Motion Picture Soundtrack):
+.
+..
+Dhanush, Dhee, Yuvan Shankar Raja - Rowdy Baby.lrc
+Dhanush, Dhee, Yuvan Shankar Raja - Rowdy Baby.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Yuvan Shankar Raja/Paiya (Original Motion Picture Soundtrack):
+.
+..
+Yuvan Shankar Raja, Haricharan, Tanvi Shah, Na.Muthukumar - Thuli Thuli.lrc
+Yuvan Shankar Raja, Haricharan, Tanvi Shah, Na.Muthukumar - Thuli Thuli.mp3
+Yuvan Shankar Raja, Rahul Nambiar, Saindhavi, Na.Muthukumar - Adada Mazhaida.lrc
+Yuvan Shankar Raja, Rahul Nambiar, Saindhavi, Na.Muthukumar - Adada Mazhaida.mp3
+Yuvan Shankar Raja, Tanvi Shah, Na.Muthukumar - En Kadhal Solla.lrc
+Yuvan Shankar Raja, Tanvi Shah, Na.Muthukumar - En Kadhal Solla.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Yuvan Shankar Raja/Thaamirabharani:
+.
+..
+Ranjith Govind, Roshini - Karuppaana Kaiyale.lrc
+Ranjith Govind, Roshini - Karuppaana Kaiyale.mp3
+Ranjith Govind, Roshini, Vishal, Bhanu Bandopadhyay, Prabhu, Nadhiya, Nassar - Karuppaana Kaiyale.lrc
+Ranjith Govind, Roshini, Vishal, Bhanu Bandopadhyay, Prabhu, Nadhiya, Nassar - Karuppaana Kaiyale.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/Zack Knight:
+.
+..
+Bom Diggy - Single
+
+/mnt/c/Users/eber_johns/Music/Zack Knight/Bom Diggy - Single:
+.
+..
+Zack Knight, Jasmin Walia - Bom Diggy.lrc
+Zack Knight, Jasmin Walia - Bom Diggy.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/dark academia:
+.
+..
+royalty (Slowed + reverb)
+
+/mnt/c/Users/eber_johns/Music/dark academia/royalty (Slowed + reverb):
+.
+..
+cover.jpg
+dark academia, brown eyed girl - royalty - Slowed + reverb.mp3
+
+/mnt/c/Users/eber_johns/Music/slō:
+.
+..
+me and the devil - slowed + reverb
+mockingbird - slowed + reverb
+moral of the story - slowed + reverb
+
+/mnt/c/Users/eber_johns/Music/slō/me and the devil - slowed + reverb:
+.
+..
+cover.jpg
+slō, twilight, Tazzy - me and the devil - slowed + reverb.mp3
+
+/mnt/c/Users/eber_johns/Music/slō/mockingbird - slowed + reverb:
+.
+..
+cover.jpg
+slō, twilight, Tazzy - mockingbird - slowed + reverb.mp3
+
+/mnt/c/Users/eber_johns/Music/slō/moral of the story - slowed + reverb:
+.
+..
+cover.jpg
+slō, twilight, Tazzy - moral of the story - slowed + reverb.mp3
+
+/mnt/c/Users/eber_johns/Music/sped up + slowed:
+.
+..
+I Love You. (Slowed Down)
+
+/mnt/c/Users/eber_johns/Music/sped up + slowed/I Love You. (Slowed Down):
+.
+..
+The Neighbourhood - Sweater Weather - Slowed Down.lrc
+The Neighbourhood - Sweater Weather - Slowed Down.mp3
+cover.jpg
+
+/mnt/c/Users/eber_johns/Music/yung kai:
+.
+..
+blue
+
+/mnt/c/Users/eber_johns/Music/yung kai/blue:
+.
+..
+cover.jpg
+yung kai - blue.lrc
+yung kai - blue.mp3
