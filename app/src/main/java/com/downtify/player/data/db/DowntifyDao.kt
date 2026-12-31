@@ -34,6 +34,31 @@ data class PlaylistTrackCover(
     val coverPath: String
 )
 
+data class TopSongStat(
+    val songId: String,
+    val title: String,
+    val primaryArtist: String,
+    val coverPath: String?,
+    val playCount: Int,
+    val totalPlayedMs: Long
+)
+
+data class TopArtistStat(
+    val artistName: String,
+    val playCount: Int,
+    val totalPlayedMs: Long
+)
+
+data class PlayHistoryExportRow(
+    val playedAt: Long,
+    val songId: String,
+    val title: String,
+    val primaryArtist: String,
+    val album: String,
+    val durationPlayedMs: Long,
+    val songDurationMs: Long
+)
+
 @Dao
 interface DowntifyDao {
 
@@ -261,7 +286,57 @@ interface DowntifyDao {
     }
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun recordPlay(play: PlayEntity)
+    suspend fun recordPlay(play: PlayEntity): Long
+
+    @Query("UPDATE plays SET durationPlayedMs = :durationPlayedMs WHERE id = :playId")
+    suspend fun updatePlayDuration(playId: Long, durationPlayedMs: Long)
+
+    @Query("SELECT COUNT(*) FROM plays")
+    fun observeTotalPlaysCount(): Flow<Int>
+
+    @Query("SELECT COALESCE(SUM(durationPlayedMs), 0) FROM plays")
+    fun observeTotalPlayedMs(): Flow<Long>
+
+    @Query(
+        """
+        SELECT s.id AS songId, s.title, s.primaryArtist, s.coverPath,
+               COUNT(p.id) AS playCount, COALESCE(SUM(p.durationPlayedMs), 0) AS totalPlayedMs
+        FROM plays p
+        INNER JOIN songs s ON s.id = p.songId
+        GROUP BY s.id
+        ORDER BY playCount DESC, totalPlayedMs DESC
+        LIMIT :limit
+        """
+    )
+    fun observeTopPlayedSongs(limit: Int = 10): Flow<List<TopSongStat>>
+
+    @Query(
+        """
+        SELECT s.primaryArtist AS artistName,
+               COUNT(p.id) AS playCount, COALESCE(SUM(p.durationPlayedMs), 0) AS totalPlayedMs
+        FROM plays p
+        INNER JOIN songs s ON s.id = p.songId
+        GROUP BY s.primaryArtist
+        ORDER BY playCount DESC, totalPlayedMs DESC
+        LIMIT :limit
+        """
+    )
+    fun observeTopPlayedArtists(limit: Int = 10): Flow<List<TopArtistStat>>
+
+    @Query(
+        """
+        SELECT p.playedAt, p.songId,
+               COALESCE(s.title, p.songId) AS title,
+               COALESCE(s.primaryArtist, '') AS primaryArtist,
+               COALESCE(s.album, '') AS album,
+               p.durationPlayedMs,
+               COALESCE(s.durationMs, 0) AS songDurationMs
+        FROM plays p
+        LEFT JOIN songs s ON s.id = p.songId
+        ORDER BY p.playedAt DESC
+        """
+    )
+    suspend fun getPlayHistoryExportRows(): List<PlayHistoryExportRow>
 
     @Query(
         """

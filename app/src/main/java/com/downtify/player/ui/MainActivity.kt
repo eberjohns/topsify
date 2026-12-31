@@ -87,6 +87,7 @@ import com.downtify.player.ui.player.SleepTimerDialog
 import com.downtify.player.ui.player.SpeedPickerDialog
 import com.downtify.player.ui.search.SearchScreen
 import com.downtify.player.ui.settings.SettingsScreen
+import com.downtify.player.ui.stats.StatsScreen
 import com.downtify.player.ui.theme.DowntifyTheme
 import kotlinx.coroutines.launch
 import java.io.File
@@ -127,6 +128,7 @@ private object Routes {
     const val SEARCH = "search"
     const val LIBRARY = "library"
     const val SETTINGS = "settings"
+    const val STATS = "stats"
     const val LIKED = "liked"
     const val ALBUM = "album/{album}/{artist}"
     const val ARTIST = "artist/{name}"
@@ -381,6 +383,7 @@ private fun DowntifyRoot(
                         playlistTrackCovers = playlistTrackCovers,
                         albums = albums,
                         storageUnavailable = lastScanResult is ScanResult.StorageUnavailable,
+                        onOpenStats = { navController.navigate(Routes.STATS) },
                         onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                         onOpenLikedSongs = { navController.navigate(Routes.LIKED) },
                         onPlayRecentSong = { list, idx ->
@@ -529,6 +532,28 @@ private fun DowntifyRoot(
                             actionPlaylistContext = null
                             actionSong = song
                         }
+                    )
+                }
+
+                composable(Routes.STATS) {
+                    val totalPlays by dao.observeTotalPlaysCount().collectAsState(initial = 0)
+                    val totalPlayedMs by dao.observeTotalPlayedMs().collectAsState(initial = 0L)
+                    val topSongs by dao.observeTopPlayedSongs(10).collectAsState(initial = emptyList())
+                    val topArtists by dao.observeTopPlayedArtists(10).collectAsState(initial = emptyList())
+
+                    StatsScreen(
+                        totalPlays = totalPlays,
+                        totalPlayedMs = totalPlayedMs,
+                        topSongs = topSongs,
+                        topArtists = topArtists,
+                        onExportCsv = {
+                            scope.launch {
+                                val csvFile = File(backupFile.parentFile, "listening_history.csv")
+                                val count = backupManager.exportListeningHistoryCsv(csvFile)
+                                snackbarHostState.showSnackbar("Exported $count plays to ${csvFile.name}")
+                            }
+                        },
+                        onBack = { navController.popBackStack() }
                     )
                 }
 

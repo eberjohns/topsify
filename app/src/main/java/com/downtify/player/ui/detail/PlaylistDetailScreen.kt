@@ -37,6 +37,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -193,8 +194,9 @@ fun PlaylistDetailScreen(
                 }
             }
         } else {
-            itemsIndexed(localSongs, key = { idx, s -> "${s.id}_$idx" }) { index, song ->
+            itemsIndexed(localSongs, key = { _, s -> s.id }) { index, song ->
                 val isDragging = index == draggingIndex
+                val currentIndexState by rememberUpdatedState(index)
                 SongRow(
                     song = song,
                     isPlaying = song.id == currentSongId,
@@ -204,6 +206,8 @@ fun PlaylistDetailScreen(
                         .zIndex(if (isDragging) 1f else 0f)
                         .graphicsLayer {
                             translationY = if (isDragging) dragOffsetY else 0f
+                            scaleX = if (isDragging) 1.02f else 1f
+                            scaleY = if (isDragging) 1.02f else 1f
                         },
                     trailingExtra = if (isUserPlaylist) {
                         {
@@ -213,14 +217,15 @@ fun PlaylistDetailScreen(
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier
                                     .padding(horizontal = 8.dp)
-                                    .pointerInput(localSongs.size) {
+                                    .pointerInput(Unit) {
                                         val rowHeightPx = 64.dp.toPx()
                                         detectVerticalDragGestures(
                                             onDragStart = {
-                                                draggingIndex = index
+                                                draggingIndex = currentIndexState
                                                 dragOffsetY = 0f
                                             },
-                                            onVerticalDrag = { _, dragAmount ->
+                                            onVerticalDrag = { change, dragAmount ->
+                                                change.consume()
                                                 if (draggingIndex == -1) return@detectVerticalDragGestures
                                                 dragOffsetY += dragAmount
                                                 val target = (draggingIndex + (dragOffsetY / rowHeightPx).toInt())

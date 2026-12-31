@@ -79,5 +79,6 @@ data class LikeEntity(
 data class PlayEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val songId: String,
-    val playedAt: Long
+    val playedAt: Long,
+    val durationPlayedMs: Long = 0L
 )

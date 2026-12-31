@@ -40,6 +40,25 @@ class DowntifyPlaybackService : MediaSessionService() {
                 }
             }
 
+            override fun onEvents(player: Player, events: Player.Events) {
+                if (events.containsAny(
+                        Player.EVENT_MEDIA_ITEM_TRANSITION,
+                        Player.EVENT_IS_PLAYING_CHANGED,
+                        Player.EVENT_MEDIA_METADATA_CHANGED
+                    )
+                ) {
+                    val item = player.currentMediaItem
+                    val meta = item?.mediaMetadata
+                    TopsifyWidgetProvider.updateAllWidgets(
+                        context = this@DowntifyPlaybackService,
+                        title = meta?.title?.toString().orEmpty(),
+                        artist = meta?.artist?.toString().orEmpty(),
+                        coverPath = meta?.extras?.getString("cover_path"),
+                        isPlaying = player.isPlaying
+                    )
+                }
+            }
+
             override fun onAudioSessionIdChanged(audioSessionId: Int) {
                 mediaSession?.setSessionExtras(
                     Bundle().apply { putInt("audio_session_id", audioSessionId) }
@@ -76,6 +95,30 @@ class DowntifyPlaybackService : MediaSessionService() {
         mediaSession?.setSessionExtras(
             Bundle().apply { putInt("audio_session_id", player.audioSessionId) }
         )
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        val player = mediaSession?.player
+        when (intent?.action) {
+            TopsifyWidgetProvider.ACTION_PLAY_PAUSE -> if (player != null) {
+                if (player.isPlaying) player.pause() else player.play()
+            }
+            TopsifyWidgetProvider.ACTION_NEXT -> if (player != null && player.hasNextMediaItem()) {
+                player.seekToNextMediaItem()
+                player.play()
+            }
+            TopsifyWidgetProvider.ACTION_PREV -> if (player != null) {
+                if (player.currentPosition > 3_000L) {
+                    player.seekTo(0L)
+                } else if (player.hasPreviousMediaItem()) {
+                    player.seekToPreviousMediaItem()
+                    player.play()
+                } else {
+                    player.seekTo(0L)
+                }
+            }
+        }
+        return super.onStartCommand(intent, flags, startId)
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? {

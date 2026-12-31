@@ -41,12 +41,15 @@ import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -112,29 +115,30 @@ fun FullPlayerScreen(
     val durationFloat = state.durationMs.coerceAtLeast(1L).toFloat()
     val displayedPositionMs = if (isSeeking) sliderPosition.toLong() else state.positionMs
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(animatedTopColor, Color(0xFF121212))
+    CompositionLocalProvider(LocalContentColor provides Color.White) {
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(animatedTopColor, Color(0xFF121212))
+                    )
                 )
-            )
-            .systemBarsPadding()
-            .pointerInput(Unit) {
-                detectVerticalDragGestures(
-                    onDragStart = { dragAccumulated = 0f },
-                    onVerticalDrag = { _, dragAmount ->
-                        dragAccumulated += dragAmount
-                        if (dragAccumulated > 220f) {
-                            dragAccumulated = 0f
-                            onClose()
+                .systemBarsPadding()
+                .pointerInput(Unit) {
+                    detectVerticalDragGestures(
+                        onDragStart = { dragAccumulated = 0f },
+                        onVerticalDrag = { _, dragAmount ->
+                            dragAccumulated += dragAmount
+                            if (dragAccumulated > 220f) {
+                                dragAccumulated = 0f
+                                onClose()
+                            }
                         }
-                    }
-                )
-            }
-            .padding(horizontal = 24.dp, vertical = 12.dp)
-    ) {
+                    )
+                }
+                .padding(horizontal = 24.dp, vertical = 12.dp)
+        ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -349,72 +353,60 @@ fun FullPlayerScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            TextButton(onClick = { showLyrics = !showLyrics }) {
+            IconButton(onClick = { showLyrics = !showLyrics }) {
                 Icon(
                     imageVector = Icons.Rounded.Lyrics,
-                    contentDescription = null,
-                    tint = if (showLyrics) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    text = "Lyrics",
-                    color = if (showLyrics) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                    contentDescription = "Lyrics",
+                    tint = if (showLyrics) MaterialTheme.colorScheme.primary else Color(0xFFB3B3B3)
                 )
             }
 
             TextButton(onClick = onOpenSpeedPicker) {
                 Text(
                     text = "${state.playbackSpeed}x",
+                    maxLines = 1,
+                    softWrap = false,
                     color = if (kotlin.math.abs(state.playbackSpeed - 1.0f) > 0.01f) {
                         MaterialTheme.colorScheme.primary
                     } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
+                        Color(0xFFB3B3B3)
                     }
                 )
             }
 
-            TextButton(onClick = onOpenEqualizer) {
+            IconButton(onClick = onOpenEqualizer) {
                 Icon(
                     imageVector = Icons.Rounded.Equalizer,
                     contentDescription = "Equalizer",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    tint = Color(0xFFB3B3B3)
                 )
             }
 
-            TextButton(onClick = onOpenSleepTimer) {
-                Icon(
-                    imageVector = Icons.Rounded.Bedtime,
-                    contentDescription = null,
-                    tint = if (state.sleepTimerRemainingMs != null) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    }
-                )
-                if (state.sleepTimerRemainingMs != null) {
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        text = formatTimeMs(state.sleepTimerRemainingMs),
-                        color = MaterialTheme.colorScheme.primary
+            IconButton(onClick = onOpenSleepTimer) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Rounded.Bedtime,
+                        contentDescription = "Sleep timer",
+                        tint = if (state.sleepTimerRemainingMs != null) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            Color(0xFFB3B3B3)
+                        }
                     )
                 }
             }
 
-            TextButton(onClick = onOpenQueue) {
+            IconButton(onClick = onOpenQueue) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.QueueMusic,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    text = "Queue",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    contentDescription = "Queue",
+                    tint = Color(0xFFB3B3B3)
                 )
             }
+        }
         }
     }
 }

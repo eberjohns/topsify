@@ -83,6 +83,8 @@ class PlaybackController(
     private var lastRootPath: String? = null
     private var restoreAttempted = false
     private var lastRecordedPlayId: String? = null
+    private var currentPlayRowId: Long? = null
+    private var currentPlayDurationMs: Long = 0L
 
     init {
         val token = SessionToken(
@@ -149,10 +151,24 @@ class PlaybackController(
                 if (player.isPlaying) {
                     val currentId = player.currentMediaItem?.mediaId
                     if (currentId != null && currentId != lastRecordedPlayId) {
-                        lastRecordedPlayId = currentId
-                        scope.launch {
-                            dao.recordPlay(PlayEntity(songId = currentId, playedAt = System.currentTimeMillis()))
+                        val prevRowId = currentPlayRowId
+                        val prevDur = currentPlayDurationMs
+                        if (prevRowId != null && prevDur > 0L) {
+                            scope.launch { dao.updatePlayDuration(prevRowId, prevDur) }
                         }
+                        lastRecordedPlayId = currentId
+                        currentPlayDurationMs = 0L
+                        scope.launch {
+                            currentPlayRowId = dao.recordPlay(
+                                PlayEntity(songId = currentId, playedAt = System.currentTimeMillis())
+                            )
+                        }
+                    }
+                } else {
+                    val rowId = currentPlayRowId
+                    val dur = currentPlayDurationMs
+                    if (rowId != null && dur > 0L) {
+                        scope.launch { dao.updatePlayDuration(rowId, dur) }
                     }
                 }
                 if (events.containsAny(
@@ -234,9 +250,15 @@ class PlaybackController(
                         durationMs = player.duration.takeIf { d -> d > 0L } ?: it.durationMs
                     )
                 }
+                currentPlayDurationMs += 250L
                 tick++
                 if (tick % 20 == 0) {
                     persistState(player)
+                    val rowId = currentPlayRowId
+                    val dur = currentPlayDurationMs
+                    if (rowId != null && dur > 0L) {
+                        dao.updatePlayDuration(rowId, dur)
+                    }
                 }
                 delay(250L)
             }

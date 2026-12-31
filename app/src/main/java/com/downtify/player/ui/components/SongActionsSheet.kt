@@ -26,6 +26,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
@@ -38,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.downtify.player.data.db.PlaylistSource
@@ -59,7 +61,10 @@ fun SongActionsSheet(
     onGoToArtist: () -> Unit,
     onRemoveFromPlaylist: (() -> Unit)? = null
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        containerColor = Color(0xFF1E1E1E)
+    ) {
         Column(modifier = Modifier.padding(bottom = 20.dp)) {
             Row(
                 modifier = Modifier
@@ -176,6 +181,7 @@ fun SongActionsSheet(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddToPlaylistDialog(
     playlists: List<PlaylistSummary>,
@@ -188,53 +194,57 @@ fun AddToPlaylistDialog(
         playlists.filter { it.source == PlaylistSource.USER }
     }
 
-    AlertDialog(
+    ModalBottomSheet(
         onDismissRequest = onDismiss,
-        title = {
-            Text(if (songCount == 1) "Add to playlist" else "Add $songCount songs to playlist")
-        },
-        text = {
-            Column {
-                ListItem(
-                    headlineContent = { Text("Create new playlist") },
-                    leadingContent = {
-                        Icon(Icons.Rounded.Add, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                    },
-                    modifier = Modifier.clickable {
-                        onDismiss()
-                        onCreateNew()
-                    }
+        containerColor = Color(0xFF1E1E1E)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 24.dp)
+        ) {
+            Text(
+                text = if (songCount == 1) "Add to playlist" else "Add $songCount songs to playlist",
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
+            )
+            HorizontalDivider()
+            ListItem(
+                headlineContent = { Text("Create new playlist") },
+                leadingContent = {
+                    Icon(Icons.Rounded.Add, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                },
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                modifier = Modifier.clickable {
+                    onDismiss()
+                    onCreateNew()
+                }
+            )
+            HorizontalDivider()
+            if (userPlaylists.isEmpty()) {
+                Text(
+                    text = "No user playlists yet",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp)
                 )
-                HorizontalDivider()
-                if (userPlaylists.isEmpty()) {
-                    Text(
-                        text = "No user playlists yet",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(vertical = 12.dp)
-                    )
-                } else {
-                    LazyColumn(modifier = Modifier.height(220.dp)) {
-                        items(userPlaylists, key = { it.id }) { pl ->
-                            ListItem(
-                                headlineContent = { Text(pl.name) },
-                                supportingContent = { Text("${pl.songCount} songs") },
-                                modifier = Modifier.clickable {
-                                    onSelectPlaylist(pl.id)
-                                    onDismiss()
-                                }
-                            )
-                        }
+            } else {
+                LazyColumn(modifier = Modifier.height(260.dp)) {
+                    items(userPlaylists, key = { it.id }) { pl ->
+                        ListItem(
+                            headlineContent = { Text(pl.name) },
+                            supportingContent = { Text("${pl.songCount} songs") },
+                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                            modifier = Modifier.clickable {
+                                onSelectPlaylist(pl.id)
+                                onDismiss()
+                            }
+                        )
                     }
                 }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Cancel")
-            }
         }
-    )
+    }
 }
 
 @Composable

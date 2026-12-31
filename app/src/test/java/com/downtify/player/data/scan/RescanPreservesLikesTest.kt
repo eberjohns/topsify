@@ -124,7 +124,13 @@ class RescanPreservesLikesTest {
         override suspend fun getPlaylistSongIds(playlistId: String): List<String> =
             entries.filter { it.playlistId == playlistId }.sortedBy { it.position }.map { it.songId }
 
-        override suspend fun recordPlay(play: com.downtify.player.data.db.PlayEntity) {}
+        override suspend fun recordPlay(play: com.downtify.player.data.db.PlayEntity): Long = 1L
+        override suspend fun updatePlayDuration(playId: Long, durationPlayedMs: Long) {}
+        override fun observeTotalPlaysCount() = emptyFlow<Int>()
+        override fun observeTotalPlayedMs() = emptyFlow<Long>()
+        override fun observeTopPlayedSongs(limit: Int) = emptyFlow<List<com.downtify.player.data.db.TopSongStat>>()
+        override fun observeTopPlayedArtists(limit: Int) = emptyFlow<List<com.downtify.player.data.db.TopArtistStat>>()
+        override suspend fun getPlayHistoryExportRows() = emptyList<com.downtify.player.data.db.PlayHistoryExportRow>()
         override fun observeRecentlyPlayedSongs(limit: Int) = emptyFlow<List<SongEntity>>()
         override suspend fun getAllUserPlaylists(): List<PlaylistEntity> = userPlaylists
         override suspend fun deleteAllUserPlaylistEntries() {}

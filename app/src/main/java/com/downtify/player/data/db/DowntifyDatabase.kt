@@ -6,6 +6,8 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 class Converters {
     @TypeConverter
@@ -25,7 +27,7 @@ class Converters {
         LikeEntity::class,
         PlayEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
@@ -33,6 +35,12 @@ abstract class DowntifyDatabase : RoomDatabase() {
     abstract fun dao(): DowntifyDao
 
     companion object {
+        private val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE plays ADD COLUMN durationPlayedMs INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
         @Volatile
         private var instance: DowntifyDatabase? = null
 
@@ -42,7 +50,10 @@ abstract class DowntifyDatabase : RoomDatabase() {
                     context.applicationContext,
                     DowntifyDatabase::class.java,
                     "downtify.db"
-                ).build().also { instance = it }
+                )
+                    .addMigrations(MIGRATION_1_2)
+                    .build()
+                    .also { instance = it }
             }
         }
     }

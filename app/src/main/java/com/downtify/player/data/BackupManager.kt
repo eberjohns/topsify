@@ -11,6 +11,9 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 @Serializable
 data class BackupLike(
@@ -97,5 +100,32 @@ class BackupManager(private val dao: DowntifyDao) {
         }
         dao.replaceUserBackupData(likeEntities, playlistEntities, entryEntities)
         data
+    }
+
+    suspend fun exportListeningHistoryCsv(csvFile: File): Int = withContext(Dispatchers.IO) {
+        val rows = dao.getPlayHistoryExportRows()
+        val formatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME.withZone(ZoneId.systemDefault())
+        val sb = StringBuilder()
+        sb.appendLine("timestamp_ms,iso_datetime,song_id,title,artist,album,played_ms,song_duration_ms")
+        for (row in rows) {
+            val iso = formatter.format(Instant.ofEpochMilli(row.playedAt))
+            sb.append(row.playedAt).append(',')
+                .append(csvEscape(iso)).append(',')
+                .append(csvEscape(row.songId)).append(',')
+                .append(csvEscape(row.title)).append(',')
+                .append(csvEscape(row.primaryArtist)).append(',')
+                .append(csvEscape(row.album)).append(',')
+                .append(row.durationPlayedMs).append(',')
+                .append(row.songDurationMs)
+                .appendLine()
+        }
+        csvFile.parentFile?.mkdirs()
+        csvFile.writeText(sb.toString())
+        rows.size
+    }
+
+    private fun csvEscape(value: String): String {
+        val escaped = value.replace("\"", "\"\"")
+        return "\"$escaped\""
     }
 }

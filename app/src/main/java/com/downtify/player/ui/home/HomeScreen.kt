@@ -59,6 +59,7 @@ fun HomeScreen(
     playlistTrackCovers: Map<String, List<String>>,
     albums: List<AlbumSummary>,
     storageUnavailable: Boolean,
+    onOpenStats: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenLikedSongs: () -> Unit,
     onPlayRecentSong: (songs: List<SongEntity>, index: Int) -> Unit,
@@ -83,7 +84,8 @@ fun HomeScreen(
                 Text(
                     text = "Topsify",
                     style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onBackground
+                    color = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier.clickable(onClick = onOpenStats)
                 )
                 IconButton(onClick = onOpenSettings) {
                     Icon(
