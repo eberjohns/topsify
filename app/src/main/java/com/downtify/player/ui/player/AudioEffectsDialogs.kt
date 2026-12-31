@@ -49,7 +49,8 @@ fun SpeedPickerDialog(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = Color(0xFF1E1E1E)
+        containerColor = Color(0xFF1E1E1E),
+        contentColor = Color.White
     ) {
         Column(
             modifier = Modifier
@@ -110,7 +111,8 @@ fun EqualizerDialog(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = Color(0xFF1E1E1E)
+        containerColor = Color(0xFF1E1E1E),
+        contentColor = Color.White
     ) {
         Column(
             modifier = Modifier
