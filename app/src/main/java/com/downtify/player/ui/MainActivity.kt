@@ -1,6 +1,7 @@
 package com.downtify.player.ui
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -95,10 +96,14 @@ import java.io.File
 
 class MainActivity : ComponentActivity() {
     private lateinit var playbackController: PlaybackController
+    private var rescanRequestId by androidx.compose.runtime.mutableIntStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (intent?.action == ACTION_RESCAN) {
+            rescanRequestId++
+        }
         val db = DowntifyDatabase.getInstance(applicationContext)
         val settings = SettingsStore(applicationContext)
         val scanner = LibraryScanner(db.dao())
@@ -115,15 +120,27 @@ class MainActivity : ComponentActivity() {
                     scanner = scanner,
                     repository = repository,
                     playbackController = playbackController,
-                    accentPreset = accentPreset
+                    accentPreset = accentPreset,
+                    rescanRequestId = rescanRequestId
                 )
             }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.action == ACTION_RESCAN) {
+            rescanRequestId++
         }
     }
 
     override fun onDestroy() {
         playbackController.release()
         super.onDestroy()
+    }
+
+    companion object {
+        const val ACTION_RESCAN = "com.downtify.player.ACTION_RESCAN"
     }
 }
 
@@ -152,7 +169,8 @@ private fun DowntifyRoot(
     scanner: LibraryScanner,
     repository: LibraryRepository,
     playbackController: PlaybackController,
-    accentPreset: AccentPreset
+    accentPreset: AccentPreset,
+    rescanRequestId: Int
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -229,6 +247,13 @@ private fun DowntifyRoot(
         val path = folderPath
         if (hasPermission && path != null && !File(path).exists()) {
             lastScanResult = ScanResult.StorageUnavailable
+        }
+    }
+
+    LaunchedEffect(rescanRequestId, hasPermission, folderPath) {
+        val path = folderPath
+        if (rescanRequestId > 0 && hasPermission && path != null) {
+            startScan(path)
         }
     }
 

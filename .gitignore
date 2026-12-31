@@ -11,3 +11,5 @@
 *.jks
 *.keystore
 keystore.properties
+tools/.sync_config.json
+tools/.sync_state.json
