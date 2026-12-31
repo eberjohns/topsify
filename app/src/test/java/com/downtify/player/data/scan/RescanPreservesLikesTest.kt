@@ -124,6 +124,16 @@ class RescanPreservesLikesTest {
         override suspend fun getPlaylistSongIds(playlistId: String): List<String> =
             entries.filter { it.playlistId == playlistId }.sortedBy { it.position }.map { it.songId }
 
+        override suspend fun recordPlay(play: com.downtify.player.data.db.PlayEntity) {}
+        override fun observeRecentlyPlayedSongs(limit: Int) = emptyFlow<List<SongEntity>>()
+        override suspend fun getAllUserPlaylists(): List<PlaylistEntity> = userPlaylists
+        override suspend fun deleteAllUserPlaylistEntries() {}
+        override suspend fun deleteAllUserPlaylists() {}
+        override suspend fun deleteAllLikes() { likes.clear() }
+        override suspend fun insertLikes(likes: List<LikeEntity>) {
+            likes.forEach { this.likes[it.songId] = it }
+        }
+
         override fun observeVisibleSongCount(): Flow<Int> = emptyFlow()
         override suspend fun getVisibleSongCount(): Int = songs.values.count { !it.isMissing && !it.isDuplicate }
         override fun observeVisibleSongs(): Flow<List<SongEntity>> = emptyFlow()

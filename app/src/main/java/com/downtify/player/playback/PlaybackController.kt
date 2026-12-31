@@ -13,6 +13,7 @@ import androidx.media3.session.SessionToken
 import com.downtify.player.data.SavedPlaybackState
 import com.downtify.player.data.SettingsStore
 import com.downtify.player.data.db.DowntifyDao
+import com.downtify.player.data.db.PlayEntity
 import com.downtify.player.data.db.SongEntity
 import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.MoreExecutors
@@ -53,6 +54,8 @@ data class PlaybackUiState(
     val repeatMode: Int = Player.REPEAT_MODE_OFF,
     val queue: List<QueueItem> = emptyList(),
     val sleepTimerRemainingMs: Long? = null,
+    val playbackSpeed: Float = 1.0f,
+    val audioSessionId: Int = 0,
     val errorMessage: String? = null
 )
 
@@ -79,6 +82,7 @@ class PlaybackController(
     private var shuffleEnabled: Boolean = false
     private var lastRootPath: String? = null
     private var restoreAttempted = false
+    private var lastRecordedPlayId: String? = null
 
     init {
         val token = SessionToken(
@@ -133,9 +137,24 @@ class PlaybackController(
     }
 
     private fun attachListener(player: Player) {
+        controller?.let { mc ->
+            val sessionId = mc.sessionExtras.getInt("audio_session_id", 0)
+            if (sessionId != 0) {
+                _uiState.update { it.copy(audioSessionId = sessionId) }
+            }
+        }
         player.addListener(object : Player.Listener {
             override fun onEvents(player: Player, events: Player.Events) {
                 syncFromPlayer(player)
+                if (player.isPlaying) {
+                    val currentId = player.currentMediaItem?.mediaId
+                    if (currentId != null && currentId != lastRecordedPlayId) {
+                        lastRecordedPlayId = currentId
+                        scope.launch {
+                            dao.recordPlay(PlayEntity(songId = currentId, playedAt = System.currentTimeMillis()))
+                        }
+                    }
+                }
                 if (events.containsAny(
                         Player.EVENT_MEDIA_ITEM_TRANSITION,
                         Player.EVENT_IS_PLAYING_CHANGED,
@@ -173,6 +192,7 @@ class PlaybackController(
             )
         }
 
+        val sessionId = controller?.sessionExtras?.getInt("audio_session_id", 0) ?: 0
         _uiState.update {
             it.copy(
                 currentSongId = item?.mediaId,
@@ -189,7 +209,9 @@ class PlaybackController(
                 hasPrevious = player.hasPreviousMediaItem() || position > 3_000L,
                 shuffleEnabled = shuffleEnabled,
                 repeatMode = player.repeatMode,
-                queue = queue
+                queue = queue,
+                playbackSpeed = player.playbackParameters.speed,
+                audioSessionId = if (sessionId != 0) sessionId else it.audioSessionId
             )
         }
 
@@ -399,6 +421,12 @@ class PlaybackController(
                 _uiState.update { it.copy(sleepTimerRemainingMs = null) }
             }
         }
+    }
+
+    fun setPlaybackSpeed(speed: Float) {
+        val mc = controller ?: return
+        mc.setPlaybackSpeed(speed)
+        _uiState.update { it.copy(playbackSpeed = speed) }
     }
 
     fun togglePlayPause() {

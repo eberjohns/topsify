@@ -56,6 +56,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.downtify.player.data.BackupManager
 import com.downtify.player.data.LibraryRepository
 import com.downtify.player.data.SettingsStore
 import com.downtify.player.data.db.DowntifyDatabase
@@ -76,10 +77,12 @@ import com.downtify.player.ui.detail.PlaylistDetailScreen
 import com.downtify.player.ui.home.HomeScreen
 import com.downtify.player.ui.library.LibraryScreen
 import com.downtify.player.ui.library.SongSortOrder
+import com.downtify.player.ui.player.EqualizerDialog
 import com.downtify.player.ui.player.FullPlayerScreen
 import com.downtify.player.ui.player.MiniPlayer
 import com.downtify.player.ui.player.QueueSheet
 import com.downtify.player.ui.player.SleepTimerDialog
+import com.downtify.player.ui.player.SpeedPickerDialog
 import com.downtify.player.ui.search.SearchScreen
 import com.downtify.player.ui.settings.SettingsScreen
 import com.downtify.player.ui.theme.DowntifyTheme
@@ -256,6 +259,14 @@ private fun DowntifyRoot(
     }
 
     val rootPath = folderPath!!
+    val backupManager = remember(dao) { BackupManager(dao) }
+    val backupFile = remember(rootPath) {
+        val volRoot = StorageHelper.findVolumeRootForPath(context, rootPath)
+        backupManager.resolveBackupFile(volRoot)
+    }
+    fun autoExportBackup() {
+        scope.launch { backupManager.exportTo(backupFile) }
+    }
     LaunchedEffect(rootPath) {
         playbackController.restoreIfNeeded(rootPath)
     }
@@ -271,6 +282,7 @@ private fun DowntifyRoot(
     val likedSongIds = remember(likedSongIdList) { likedSongIdList.toSet() }
     val likedCount by dao.observeLikedSongCount().collectAsState(initial = 0)
     val likedSongs by dao.observeLikedSongs().collectAsState(initial = emptyList())
+    val recentlyPlayed by dao.observeRecentlyPlayedSongs(15).collectAsState(initial = emptyList())
 
     var songSortOrder by rememberSaveable { mutableStateOf(SongSortOrder.TITLE) }
     val songsFlow = remember(songSortOrder) {
@@ -307,6 +319,8 @@ private fun DowntifyRoot(
     var deletePlaylistTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
     var showQueueSheet by remember { mutableStateOf(false) }
     var showSleepTimerDialog by remember { mutableStateOf(false) }
+    var showSpeedDialog by remember { mutableStateOf(false) }
+    var showEqualizerDialog by remember { mutableStateOf(false) }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
@@ -355,11 +369,15 @@ private fun DowntifyRoot(
                 composable(Routes.HOME) {
                     HomeScreen(
                         likedCount = likedCount,
+                        recentlyPlayed = recentlyPlayed,
                         playlists = playlists,
                         albums = albums,
                         storageUnavailable = lastScanResult is ScanResult.StorageUnavailable,
                         onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                         onOpenLikedSongs = { navController.navigate(Routes.LIKED) },
+                        onPlayRecentSong = { list, idx ->
+                            playbackController.playSongs(list, idx, rootPath)
+                        },
                         onOpenPlaylist = { id -> navController.navigate(Routes.playlist(id)) },
                         onOpenAlbum = { album, artist ->
                             navController.navigate(Routes.album(album, artist))
@@ -447,12 +465,33 @@ private fun DowntifyRoot(
                 composable(Routes.SETTINGS) {
                     SettingsScreen(
                         folderPath = rootPath,
+                        backupPath = backupFile.absolutePath,
                         songCount = visibleCount,
                         isScanning = isScanning,
                         scanProgress = scanProgress,
                         lastScanResult = lastScanResult,
                         onRescan = { startScan(rootPath) },
                         onChangeFolder = { showPicker = true },
+                        onExportBackup = {
+                            scope.launch {
+                                val ok = backupManager.exportTo(backupFile)
+                                snackbarHostState.showSnackbar(
+                                    if (ok) "Backup exported" else "Export failed"
+                                )
+                            }
+                        },
+                        onImportBackup = {
+                            scope.launch {
+                                val imported = backupManager.importFrom(backupFile)
+                                snackbarHostState.showSnackbar(
+                                    if (imported != null) {
+                                        "Restored ${imported.likes.size} likes and ${imported.playlists.size} playlists"
+                                    } else {
+                                        "Backup file not found or invalid"
+                                    }
+                                )
+                            }
+                        },
                         onBack = { navController.popBackStack() }
                     )
                 }
@@ -533,6 +572,7 @@ private fun DowntifyRoot(
                             val pl = playlist ?: return@PlaylistDetailScreen
                             scope.launch {
                                 val newId = repository.copyM3uPlaylistToUser(pl.id, pl.name)
+                                autoExportBackup()
                                 snackbarHostState.showSnackbar("Copied to \"${pl.name} (Copy)\"")
                                 navController.navigate(Routes.playlist(newId))
                             }
@@ -540,6 +580,7 @@ private fun DowntifyRoot(
                         onReorderSongs = { newOrder ->
                             scope.launch {
                                 repository.reorderPlaylistSongs(id, newOrder)
+                                autoExportBackup()
                             }
                         }
                     )
@@ -555,6 +596,7 @@ private fun DowntifyRoot(
                         onConfirm = { pickedIds ->
                             scope.launch {
                                 repository.addSongsToPlaylist(playlistId, pickedIds)
+                                autoExportBackup()
                                 navController.popBackStack()
                             }
                         },
@@ -605,6 +647,7 @@ private fun DowntifyRoot(
                 onToggleLike = {
                     scope.launch {
                         repository.toggleLike(currentId, currentId in likedSongIds)
+                        autoExportBackup()
                     }
                 },
                 onAddToPlaylist = {
@@ -618,6 +661,8 @@ private fun DowntifyRoot(
                 onCycleRepeat = { playbackController.cycleRepeatMode() },
                 onOpenQueue = { showQueueSheet = true },
                 onOpenSleepTimer = { showSleepTimerDialog = true },
+                onOpenSpeedPicker = { showSpeedDialog = true },
+                onOpenEqualizer = { showEqualizerDialog = true },
                 onClose = { showFullPlayer = false }
             )
         }
@@ -641,6 +686,21 @@ private fun DowntifyRoot(
             )
         }
 
+        if (showSpeedDialog) {
+            SpeedPickerDialog(
+                currentSpeed = playbackState.playbackSpeed,
+                onSelectSpeed = { playbackController.setPlaybackSpeed(it) },
+                onDismiss = { showSpeedDialog = false }
+            )
+        }
+
+        if (showEqualizerDialog) {
+            EqualizerDialog(
+                audioSessionId = playbackState.audioSessionId,
+                onDismiss = { showEqualizerDialog = false }
+            )
+        }
+
         actionSong?.let { song ->
             val playlistCtx = actionPlaylistContext
             SongActionsSheet(
@@ -651,6 +711,7 @@ private fun DowntifyRoot(
                 onToggleLike = {
                     scope.launch {
                         repository.toggleLike(song.id, song.id in likedSongIds)
+                        autoExportBackup()
                     }
                 },
                 onAddToPlaylist = {
@@ -678,6 +739,7 @@ private fun DowntifyRoot(
                     {
                         scope.launch {
                             repository.removeSongFromPlaylist(playlistCtx.first, playlistCtx.second)
+                            autoExportBackup()
                         }
                     }
                 } else null
@@ -692,6 +754,7 @@ private fun DowntifyRoot(
                 onSelectPlaylist = { playlistId ->
                     scope.launch {
                         repository.addSongsToPlaylist(playlistId, ids)
+                        autoExportBackup()
                         snackbarHostState.showSnackbar("Added ${ids.size} song(s) to playlist")
                     }
                 },
@@ -712,6 +775,7 @@ private fun DowntifyRoot(
                     createWithSongIds = emptyList()
                     scope.launch {
                         repository.createUserPlaylist(name, initialIds)
+                        autoExportBackup()
                         snackbarHostState.showSnackbar("Created \"$name\"")
                     }
                 }
@@ -727,6 +791,7 @@ private fun DowntifyRoot(
                 onConfirm = { newName ->
                     scope.launch {
                         repository.renameUserPlaylist(id, newName)
+                        autoExportBackup()
                     }
                 }
             )
@@ -739,6 +804,7 @@ private fun DowntifyRoot(
                 onConfirm = {
                     scope.launch {
                         repository.deleteUserPlaylist(id)
+                        autoExportBackup()
                         navController.popBackStack()
                     }
                 }

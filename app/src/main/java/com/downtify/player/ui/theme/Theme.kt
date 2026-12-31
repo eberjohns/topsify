@@ -5,8 +5,8 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-private val DowntifyDarkColors = darkColorScheme(
-    primary = Color(0xFF1ED760),
+private val TopsifyDarkColors = darkColorScheme(
+    primary = Color(0xFF2DD4BF),
     onPrimary = Color(0xFF000000),
     background = Color(0xFF121212),
     onBackground = Color(0xFFFFFFFF),
@@ -19,7 +19,7 @@ private val DowntifyDarkColors = darkColorScheme(
 @Composable
 fun DowntifyTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = DowntifyDarkColors,
+        colorScheme = TopsifyDarkColors,
         content = content
     )
 }

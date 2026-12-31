@@ -90,4 +90,12 @@ object StorageHelper {
 
         return result.distinctBy { it.rootDir.absolutePath }
     }
+
+    fun findVolumeRootForPath(context: Context, path: String): File {
+        val volumes = listStorageVolumes(context)
+        val match = volumes
+            .filter { path.startsWith(it.rootDir.absolutePath) }
+            .maxByOrNull { it.rootDir.absolutePath.length }
+        return match?.rootDir ?: File(path).parentFile ?: File(path)
+    }
 }

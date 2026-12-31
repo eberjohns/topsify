@@ -244,6 +244,53 @@ interface DowntifyDao {
         }
     }
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun recordPlay(play: PlayEntity)
+
+    @Query(
+        """
+        SELECT s.* FROM songs s
+        INNER JOIN (
+            SELECT songId, MAX(playedAt) AS lastPlayed
+            FROM plays
+            GROUP BY songId
+        ) p ON p.songId = s.id
+        WHERE s.isMissing = 0 AND s.isDuplicate = 0
+        ORDER BY p.lastPlayed DESC
+        LIMIT :limit
+        """
+    )
+    fun observeRecentlyPlayedSongs(limit: Int = 15): Flow<List<SongEntity>>
+
+    @Query("SELECT * FROM playlists WHERE source = 'USER'")
+    suspend fun getAllUserPlaylists(): List<PlaylistEntity>
+
+    @Query("DELETE FROM playlist_entries WHERE playlistId IN (SELECT id FROM playlists WHERE source = 'USER')")
+    suspend fun deleteAllUserPlaylistEntries()
+
+    @Query("DELETE FROM playlists WHERE source = 'USER'")
+    suspend fun deleteAllUserPlaylists()
+
+    @Query("DELETE FROM likes")
+    suspend fun deleteAllLikes()
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertLikes(likes: List<LikeEntity>)
+
+    @Transaction
+    suspend fun replaceUserBackupData(
+        likes: List<LikeEntity>,
+        playlists: List<PlaylistEntity>,
+        entries: List<PlaylistEntryEntity>
+    ) {
+        deleteAllLikes()
+        deleteAllUserPlaylistEntries()
+        deleteAllUserPlaylists()
+        if (likes.isNotEmpty()) insertLikes(likes)
+        if (playlists.isNotEmpty()) insertPlaylists(playlists)
+        if (entries.isNotEmpty()) insertPlaylistEntries(entries)
+    }
+
     @Transaction
     suspend fun deleteUserPlaylist(playlistId: String) {
         deleteAllEntriesForPlaylist(playlistId)

@@ -2,6 +2,7 @@ package com.downtify.player.playback
 
 import android.app.PendingIntent
 import android.content.Intent
+import android.os.Bundle
 import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -39,6 +40,12 @@ class DowntifyPlaybackService : MediaSessionService() {
                 }
             }
 
+            override fun onAudioSessionIdChanged(audioSessionId: Int) {
+                mediaSession?.setSessionExtras(
+                    Bundle().apply { putInt("audio_session_id", audioSessionId) }
+                )
+            }
+
             override fun onPlayerError(error: PlaybackException) {
                 consecutiveErrors++
                 val total = player.mediaItemCount
@@ -66,6 +73,9 @@ class DowntifyPlaybackService : MediaSessionService() {
         mediaSession = MediaSession.Builder(this, player)
             .setSessionActivity(sessionActivity)
             .build()
+        mediaSession?.setSessionExtras(
+            Bundle().apply { putInt("audio_session_id", player.audioSessionId) }
+        )
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? {

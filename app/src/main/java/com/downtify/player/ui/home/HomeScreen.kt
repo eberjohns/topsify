@@ -35,16 +35,19 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.downtify.player.data.db.AlbumSummary
 import com.downtify.player.data.db.PlaylistSummary
+import com.downtify.player.data.db.SongEntity
 import com.downtify.player.ui.components.CoverArt
 
 @Composable
 fun HomeScreen(
     likedCount: Int,
+    recentlyPlayed: List<SongEntity>,
     playlists: List<PlaylistSummary>,
     albums: List<AlbumSummary>,
     storageUnavailable: Boolean,
     onOpenSettings: () -> Unit,
     onOpenLikedSongs: () -> Unit,
+    onPlayRecentSong: (songs: List<SongEntity>, index: Int) -> Unit,
     onOpenPlaylist: (String) -> Unit,
     onOpenAlbum: (album: String, primaryArtist: String) -> Unit,
     modifier: Modifier = Modifier
@@ -62,7 +65,7 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Downtify",
+                    text = "Topsify",
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -170,6 +173,51 @@ fun HomeScreen(
                         }
                         if (rowItems.size == 1) {
                             Spacer(Modifier.weight(1f))
+                        }
+                    }
+                }
+            }
+        }
+
+        if (recentlyPlayed.isNotEmpty()) {
+            item {
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    text = "Recently played",
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                )
+                LazyRow(
+                    contentPadding = PaddingValues(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(recentlyPlayed.size, key = { idx -> "recent_${recentlyPlayed[idx].id}" }) { idx ->
+                        val song = recentlyPlayed[idx]
+                        Column(
+                            modifier = Modifier
+                                .width(124.dp)
+                                .clickable { onPlayRecentSong(recentlyPlayed, idx) }
+                        ) {
+                            CoverArt(
+                                coverPath = song.coverPath,
+                                contentDescription = song.title,
+                                modifier = Modifier.size(124.dp),
+                                cornerRadius = 8.dp
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            Text(
+                                text = song.title,
+                                style = MaterialTheme.typography.bodyMedium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = song.primaryArtist,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                     }
                 }

@@ -25,6 +25,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.Equalizer
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
@@ -79,6 +80,8 @@ fun FullPlayerScreen(
     onCycleRepeat: () -> Unit,
     onOpenQueue: () -> Unit,
     onOpenSleepTimer: () -> Unit,
+    onOpenSpeedPicker: () -> Unit,
+    onOpenEqualizer: () -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -343,6 +346,25 @@ fun FullPlayerScreen(
                 Text(
                     text = "Lyrics",
                     color = if (showLyrics) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            TextButton(onClick = onOpenSpeedPicker) {
+                Text(
+                    text = "${state.playbackSpeed}x",
+                    color = if (kotlin.math.abs(state.playbackSpeed - 1.0f) > 0.01f) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    }
+                )
+            }
+
+            TextButton(onClick = onOpenEqualizer) {
+                Icon(
+                    imageVector = Icons.Rounded.Equalizer,
+                    contentDescription = "Equalizer",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
